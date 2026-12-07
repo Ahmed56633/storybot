@@ -14,6 +14,9 @@ EFFECTS = "none, rain, snow, dust, sparkle, embers, fog, light"
 
 SCHEMA = """Return ONLY JSON with this exact shape:
 {
+  "outline": ["1 HOOK: ...", "2 SETUP: who/where/what they want", "3 CONFLICT: the insult, problem or test",
+              "4 TURN: the surprise or twist that changes everything", "5 RESULT: consequence, regret, reward",
+              "6 MORAL: the lesson"],
   "title": "catchy title in %(lang)s, max 55 characters, no hashtags, no 'part' word",
   "title_roman": "the same title in Roman Urdu / Hinglish letters (for search), max 60 characters",
   "length": "short, medium or long - whatever this story really needs",
@@ -44,8 +47,11 @@ RULES = """STORY RULES
 - Family friendly: no gore, no detailed violence, no sexual content, no hate, nothing dangerous.
 - Everyone is always fully and modestly dressed (shalwar kameez, kurta, dupatta, sari, school uniform, coat...). Never shirtless or revealing.
 - Written in simple, everyday spoken %(lang)s that families in Pakistan and India understand. Short sentences. Use "..." for dramatic pauses.
+- First plan the story in "outline" (6 beats), then write segments that follow the outline in order.
+- The story must make complete sense: every surprise is explained, nothing random or magical unless the story type is magical, and the ending clearly resolves the conflict. A viewer must understand exactly what happened and why.
 - First segment = a hook that stops scrolling (a shocking moment, a question or a mystery), not a slow intro.
-- Real emotions: humiliation, tears, surprise, joy. A strong twist near the end. Last segment = the moral in one line.
+- Real emotions: humiliation, tears, surprise, joy. A strong, believable twist near the end.
+- The LAST segment is spoken by the narrator and is the moral in one line (in Urdu, start it with "سبق:").
 - Mix narration with several short spoken lines by the characters (each under 14 words).
 - Choose the length the story needs:
   short = %(short_w)s words and %(short_s)s scenes; medium = %(medium_w)s words and %(medium_s)s scenes; long = %(long_w)s words and %(long_s)s scenes.
@@ -180,8 +186,12 @@ def _clean(story, cfg, max_scenes):
     if len(segs) < 4 or n < 5:
         raise ValueError("story too short")
     words = sum(len(x["text"].split()) for x in segs)
-    if words < cfg["lengths"]["short"]["words"][0] * 0.75:
+    if words < cfg["lengths"]["short"]["words"][0] * 0.85:
         raise ValueError(f"story too short ({words} words)")
+    if segs[-1]["speaker"] != "narrator":
+        segs.append({"speaker": "narrator", "text": story.get("moral") or "", "scene": n - 1})
+        if not segs[-1]["text"]:
+            raise ValueError("story has no moral at the end")
     story["segments"] = segs
     story["words"] = words
     tags = [h if h.startswith("#") else "#" + h for h in story.get("hashtags", [])]
@@ -192,9 +202,10 @@ def _clean(story, cfg, max_scenes):
 
 
 POLISH = """You are a senior Urdu script editor for a popular Pakistani story channel.
-Improve ONLY the spoken lines of this story so they sound like natural, fluent, emotional everyday Urdu
-(as people speak in Pakistan): fix grammar, gender agreement, wrong words, awkward or machine-like phrases,
-and make the story logic clear. Keep the same plot, characters, number of segments, speakers and scene numbers.
+Improve the spoken lines of this story so they sound like natural, fluent, emotional everyday Urdu
+(as people speak in Pakistan): fix grammar, gender agreement, wrong words, awkward or machine-like phrases.
+Also fix the story logic: if any line is confusing, random or unexplained, rewrite it so the story makes complete
+sense and the ending clearly resolves what happened. The last segment must be the narrator's moral starting with "سبق:". Keep the same plot, characters, number of segments, speakers and scene numbers.
 Keep the hook strong and the last line as the moral. Write in Urdu script only (no English words unless
 everyone uses them, like school or mobile).
 
