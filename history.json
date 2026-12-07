@@ -1,1 +1,22 @@
-{"stories": []}
+{
+ "stories": [
+  {
+   "date": "2026-12-07T13:12+00:00",
+   "title": "Second Chance",
+   "moral": "Forgiveness is the key to new beginnings",
+   "names": [
+    "Akira"
+   ],
+   "place": "Ravenwood Forest, a dense woodland at the edge of a small town",
+   "genre": "second chances",
+   "setting": "forest at the edge of a town",
+   "voices": [
+    "af_bella",
+    "af_sarah",
+    "bm_daniel",
+    "bm_fable"
+   ],
+   "uploads": {}
+  }
+ ]
+}
