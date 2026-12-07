@@ -73,9 +73,27 @@
     "ur-PK-AsadNeural"
    ],
    "uploads": {}
+  },
+  {
+   "date": "2026-12-07T20:47+00:00",
+   "title": "چائے کی دکان پر بدتمیزی کا بدلہ",
+   "moral": "انصاف ہمیشہ اپنا راستہ ڈھونڈ لیتا ہے",
+   "names": [
+    "علی",
+    "بابا جان"
+   ],
+   "place": "Sahilpur - a dusty roadside tea dhaba on a lonely highway",
+   "genre": "disrespect and karma: someone insults a poor person, an elder, a worker or a stranger, then learns a hard lesson",
+   "setting": "small roadside tea dhaba on a highway",
+   "voices": [
+    "ur-IN-SalmanNeural",
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {}
   }
  ],
  "neurons": {
-  "2026-12-07": 7120
+  "2026-12-07": 8080
  }
 }
