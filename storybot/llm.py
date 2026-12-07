@@ -64,16 +64,19 @@ def _github(prompt, cfg):
     key = os.environ.get("GITHUB_TOKEN")
     if not key:
         raise RuntimeError("no GITHUB_TOKEN")
-    last = None
+    gh_headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+    errors = []
     for model in cfg["llm"]["github_models"]:
-        try:
-            return _openai_style("https://models.github.ai/inference/chat/completions", key, model, prompt,
-                                 max_tokens=4000, extra_headers={
-                                     "Accept": "application/vnd.github+json",
-                                     "X-GitHub-Api-Version": "2022-11-28"})
-        except Exception as e:  # noqa: BLE001
-            last = e
-    raise RuntimeError(last)
+        # new endpoint first, then the older Azure-hosted GitHub Models endpoint
+        for url, name, hdr in (
+            ("https://models.github.ai/inference/chat/completions", model, gh_headers),
+            ("https://models.inference.ai.azure.com/chat/completions", model.split("/")[-1], {}),
+        ):
+            try:
+                return _openai_style(url, key, name, prompt, max_tokens=4000, extra_headers=hdr)
+            except Exception as e:  # noqa: BLE001
+                errors.append(str(e)[:150])
+    raise RuntimeError(" | ".join(errors))
 
 
 def _groq(prompt, cfg):
