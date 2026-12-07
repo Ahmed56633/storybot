@@ -49,7 +49,7 @@ instagram_share_to_feed: true
 
 # Text AI models, tried in order (all official APIs)
 llm:
-  gemini_models: [gemini-flash-latest, gemini-3.8-flash, gemini-3.5-flash]
+  gemini_models: [gemini-flash-latest, gemini-4-hydrogen, gemini-3.8-flash, gemini-3.5-flash]
   github_models: [openai/gpt-4.1, openai/gpt-4.1-mini]
   groq_models: [openai/gpt-oss-120b, llama-3.3-70b-versatile]
 
