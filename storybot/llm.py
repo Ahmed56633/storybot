@@ -4,6 +4,7 @@ Order (first one that works is used):
   1. Google Gemini            (official, free tier)          - GEMINI_API_KEY
   2. GitHub Models (OpenAI)   (official, free in Actions)    - GITHUB_TOKEN (automatic)
   3. Groq (Llama / GPT-OSS)   (official, free tier, optional)- GROQ_API_KEY
+  4. Cloudflare Workers AI    (official, same free account as the pictures) - CF_ACCOUNT_ID + CF_API_TOKEN
 """
 import json
 import os
@@ -26,23 +27,35 @@ def _gemini(prompt, cfg):
         })
         if r.status_code == 200:
             return r.json()["candidates"][0]["content"]["parts"][0]["text"]
-        last = f"{model}: {r.status_code} {r.text[:200]}"
+        last = f"{model}: {r.status_code} {r.text[:400]}"
     raise RuntimeError(last)
 
 
-def _openai_style(url, key, model, prompt):
-    r = requests.post(url, timeout=180, headers={"Authorization": f"Bearer {key}"}, json={
+def _openai_style(url, key, model, prompt, json_mode=True, max_tokens=None):
+    body = {
         "model": model,
         "temperature": 1.0,
-        "response_format": {"type": "json_object"},
         "messages": [
             {"role": "system", "content": "You are a professional short-story writer. Reply with JSON only."},
             {"role": "user", "content": prompt},
         ],
-    })
+    }
+    if json_mode:
+        body["response_format"] = {"type": "json_object"}
+    if max_tokens:
+        body["max_tokens"] = max_tokens
+    r = requests.post(url, timeout=180, headers={"Authorization": f"Bearer {key}"}, json=body)
     if r.status_code != 200:
-        raise RuntimeError(f"{model}: {r.status_code} {r.text[:200]}")
-    return r.json()["choices"][0]["message"]["content"]
+        raise RuntimeError(f"{model}: {r.status_code} {r.text[:300]}")
+    try:
+        data = r.json()
+    except ValueError:
+        raise RuntimeError(f"{model}: not JSON reply: {r.text[:300]}")
+    choice = (data.get("choices") or [{}])[0]
+    content = (choice.get("message") or {}).get("content") or ""
+    if "{" not in content:
+        raise RuntimeError(f"{model}: no JSON in answer (finish={choice.get('finish_reason')}): {content[:200]!r}")
+    return content
 
 
 def _github(prompt, cfg):
@@ -71,14 +84,31 @@ def _groq(prompt, cfg):
     raise RuntimeError(last)
 
 
-PROVIDERS = [("Gemini", _gemini), ("GitHub Models", _github), ("Groq", _groq)]
+def _cloudflare(prompt, cfg):
+    acc, key = os.environ.get("CF_ACCOUNT_ID"), os.environ.get("CF_API_TOKEN")
+    if not (acc and key):
+        raise RuntimeError("no Cloudflare keys")
+    url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/v1/chat/completions"
+    last = None
+    for model in cfg["llm"]["cloudflare_models"]:
+        try:
+            return _openai_style(url, key, model, prompt, json_mode=False, max_tokens=4000)
+        except Exception as e:  # noqa: BLE001
+            last = e
+    raise RuntimeError(last)
+
+
+PROVIDERS = [("Gemini", _gemini), ("GitHub Models", _github), ("Groq", _groq), ("Cloudflare", _cloudflare)]
 
 
 def _parse(text):
     text = text.strip()
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
     start, end = text.find("{"), text.rfind("}")
-    return json.loads(text[start:end + 1])
+    try:
+        return json.loads(text[start:end + 1])
+    except ValueError as e:
+        raise RuntimeError(f"bad JSON ({e}): {text[:150]!r} ... {text[-150:]!r}")
 
 
 def ask_json(prompt, cfg, rounds=2):
@@ -91,6 +121,6 @@ def ask_json(prompt, cfg, rounds=2):
                 print(f"  text AI: {name}")
                 return data
             except Exception as e:  # noqa: BLE001
-                errors.append(f"{name}: {str(e)[:160]}")
+                errors.append(f"{name}: {str(e)[:400]}")
         time.sleep(30 * (rnd + 1))
     raise RuntimeError("All text AI providers failed:\n" + "\n".join(errors))

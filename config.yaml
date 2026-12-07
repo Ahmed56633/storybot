@@ -52,6 +52,7 @@ llm:
   gemini_models: [gemini-flash-latest, gemini-4-hydrogen, gemini-3.8-flash, gemini-3.5-flash]
   github_models: [openai/gpt-4.1, openai/gpt-4.1-mini]
   groq_models: [openai/gpt-oss-120b, llama-3.3-70b-versatile]
+  cloudflare_models: ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/openai/gpt-oss-120b"]
 
 images:
   gemini_image_models: [gemini-3.1-flash-image, gemini-2.5-flash-image]
