@@ -33,7 +33,7 @@ RULES = """STORY RULES
 - Clear, emotional, high quality writing in simple English (age 12+). Short sentences.
 - The FIRST segment is a hook that stops scrolling (a shocking moment, a question or a mystery) - not a slow introduction.
 - Mix narration with 2-5 short spoken lines by the characters (dialogue makes it feel real). Each spoken line is under 15 words.
-- Total spoken words across all segments: about {words}.
+- LENGTH IS IMPORTANT: total spoken words across all segments must be between {words} and {words_max} (about 50-60 seconds). Write 10-16 segments. Count the words before answering.
 - Every segment's "scene" is the index of the picture shown while it is spoken. Scenes go in order; every scene index 0..{last} is used.
 
 PICTURE RULES (for every image_prompt)
@@ -74,7 +74,7 @@ Write ONE new story in English.
 Genre: {mix['genre']}. Setting: {mix['setting']}. Era: {mix['era']}.
 {series}
 
-{RULES.format(words=cfg['words_per_video'], n=n, last=n - 1, style=mix['style'])}
+{RULES.format(words=cfg['words_per_video'], words_max=int(cfg['words_per_video'] * 1.2), n=n, last=n - 1, style=mix['style'])}
 UNIQUENESS - the story, characters and place must be completely new:
 - Do not reuse these past titles: {avoid['titles']}
 - Do not reuse these character names: {avoid['names']}
@@ -107,7 +107,7 @@ What already happened:
 
 Start with a 1-sentence hook that reminds viewers what happened, then continue. {ending}
 
-{RULES.format(words=cfg['words_per_video'], n=n, last=n - 1, style=series['style'])}
+{RULES.format(words=cfg['words_per_video'], words_max=int(cfg['words_per_video'] * 1.2), n=n, last=n - 1, style=series['style'])}
 {SCHEMA}
 Keep "title" exactly: {series['title']}"""
 
@@ -129,6 +129,9 @@ def _clean(story, cfg):
                      "scene": max(0, min(int(s.get("scene", 0)), len(story["scenes"]) - 1))})
     if len(segs) < 3 or len(story["scenes"]) < 3:
         raise ValueError("story too short")
+    words = sum(len(x["text"].split()) for x in segs)
+    if words < cfg["words_per_video"] * 0.7:
+        raise ValueError(f"story too short ({words} words)")
     # scenes must move forward in time
     for i in range(1, len(segs)):
         segs[i]["scene"] = max(segs[i]["scene"], segs[i - 1]["scene"])
@@ -140,11 +143,22 @@ def _clean(story, cfg):
     return story
 
 
+def _ask_story(prompt, cfg, tries=3):
+    last = None
+    for _ in range(tries):
+        try:
+            return _clean(ask_json(prompt, cfg), cfg)
+        except ValueError as e:
+            last = e
+            print(f"  story rejected ({e}), asking again...")
+    raise RuntimeError(f"Could not get a good story: {last}")
+
+
 def write_story(cfg, history):
     series = history.get("active_series")
     if series and series["next_part"] <= series["parts"]:
         print(f"  continuing series: {series['title']} (part {series['next_part']}/{series['parts']})")
-        story = _clean(ask_json(_part_prompt(cfg, series), cfg), cfg)
+        story = _ask_story(_part_prompt(cfg, series), cfg)
         # force the same cast so looks and voices stay identical
         known = {c["id"]: c for c in series["characters"]}
         story["characters"] = [known.get(c["id"], c) for c in story["characters"]]
@@ -158,7 +172,7 @@ def write_story(cfg, history):
     if random.random() < cfg["series"]["chance"]:
         parts = random.randint(cfg["series"]["min_parts"], cfg["series"]["max_parts"])
     for attempt in range(3):
-        story = _clean(ask_json(_new_prompt(cfg, history, mix, parts), cfg), cfg)
+        story = _ask_story(_new_prompt(cfg, history, mix, parts), cfg)
         problem = is_repeat(history, story)
         if not problem:
             break
