@@ -134,7 +134,14 @@ def main():
         print("5/5 Uploading...")
         if post_at:
             _wait_until(post_at, cfg)
-        order = [n for n, on in cfg["platforms"].items() if on]
+        need = {"youtube": "YT_REFRESH_TOKEN", "facebook": "FB_PAGE_TOKEN", "instagram": "IG_USER_ID",
+                "tiktok": "TIKTOK_REFRESH_TOKEN"}
+        order = [n for n, on in cfg["platforms"].items() if on and os.environ.get(need.get(n, ""), "")]
+        skipped = [n for n, on in cfg["platforms"].items() if on and n not in order]
+        if skipped:
+            print(f"  not connected yet (no keys), skipping: {', '.join(skipped)}")
+        if not order:
+            post_at = None
         random.shuffle(order)
         lo, hi = cfg["schedule"]["platform_gap_minutes"]
         for k, name in enumerate(order):
