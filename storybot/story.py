@@ -23,7 +23,7 @@ SCHEMA = """Return ONLY JSON with this exact shape:
   "characters": [
     {"id": "c1", "name": "name in %(lang)s", "name_roman": "name in Latin letters",
      "gender": "male or female", "age_group": "child, teen, young adult, adult or elderly",
-     "look": "in English: face, skin tone, hair, build, clothing - very specific"}
+     "look": "in English: face, skin tone, hair, build, modest culturally appropriate South Asian clothing - very specific"}
   ],
   "scenes": [
     {"shot": "in English, max 30 words: who does what, emotion, camera angle", "characters": ["c1"],
@@ -42,6 +42,7 @@ SCHEMA = """Return ONLY JSON with this exact shape:
 RULES = """STORY RULES
 - 100%% original. Never retell an existing film, drama, book, folk tale or real event. No real people, brands or religious figures. Do not quote scripture.
 - Family friendly: no gore, no detailed violence, no sexual content, no hate, nothing dangerous.
+- Everyone is always fully and modestly dressed (shalwar kameez, kurta, dupatta, sari, school uniform, coat...). Never shirtless or revealing.
 - Written in simple, everyday spoken %(lang)s that families in Pakistan and India understand. Short sentences. Use "..." for dramatic pauses.
 - First segment = a hook that stops scrolling (a shocking moment, a question or a mystery), not a slow intro.
 - Real emotions: humiliation, tears, surprise, joy. A strong twist near the end. Last segment = the moral in one line.
@@ -284,6 +285,7 @@ def picture_prompt(story, scene):
         parts.append(f"Characters: {who}")
     parts.append(f"Setting: {story.get('place', '')}, {story.get('setting', '')}, {story.get('era', '')}")
     parts.append(story["style"])
+    parts.append("everyone fully and modestly clothed, family friendly")
     parts.append("vertical 9:16 composition, main subject centered, absolutely no text, no letters, "
                  "no signs, no writing, no watermark")
     return ". ".join(p for p in parts if p)

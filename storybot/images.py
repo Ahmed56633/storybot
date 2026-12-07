@@ -9,6 +9,7 @@ Order (first one that works is used, per picture):
 """
 import base64
 import io
+import re
 import os
 import time
 
@@ -127,6 +128,9 @@ def make_images(story, cfg, out_dir, start_refs=None):
     W, H = cfg["images"]["width"], cfg["images"]["height"]
     os.makedirs(out_dir, exist_ok=True)
     looks = {c["id"]: c for c in story["characters"]}
+    for c in story["characters"]:          # never let a look describe bare skin
+        c["look"] = re.sub(r"\b(shirtless|bare[- ]chested|topless|no shirt|naked|bikini)\b", "fully clothed",
+                           c.get("look", ""), flags=re.I)
     refs = dict(start_refs or {})
     paths = []
     for i, scene in enumerate(story["scenes"]):
