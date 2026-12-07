@@ -31,7 +31,7 @@ def _gemini(prompt, cfg):
     raise RuntimeError(last)
 
 
-def _openai_style(url, key, model, prompt, json_mode=True, max_tokens=None):
+def _openai_style(url, key, model, prompt, json_mode=True, max_tokens=None, extra_headers=None):
     body = {
         "model": model,
         "temperature": 1.0,
@@ -44,7 +44,9 @@ def _openai_style(url, key, model, prompt, json_mode=True, max_tokens=None):
         body["response_format"] = {"type": "json_object"}
     if max_tokens:
         body["max_tokens"] = max_tokens
-    r = requests.post(url, timeout=180, headers={"Authorization": f"Bearer {key}"}, json=body)
+    headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+    headers.update(extra_headers or {})
+    r = requests.post(url, timeout=180, headers=headers, json=body)
     if r.status_code != 200:
         raise RuntimeError(f"{model}: {r.status_code} {r.text[:300]}")
     try:
@@ -65,7 +67,10 @@ def _github(prompt, cfg):
     last = None
     for model in cfg["llm"]["github_models"]:
         try:
-            return _openai_style("https://models.github.ai/inference/chat/completions", key, model, prompt)
+            return _openai_style("https://models.github.ai/inference/chat/completions", key, model, prompt,
+                                 max_tokens=4000, extra_headers={
+                                     "Accept": "application/vnd.github+json",
+                                     "X-GitHub-Api-Version": "2022-11-28"})
         except Exception as e:  # noqa: BLE001
             last = e
     raise RuntimeError(last)

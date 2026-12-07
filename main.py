@@ -66,6 +66,9 @@ def main():
 
     with open(os.path.join(ROOT, "config.yaml"), encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
+    keys = ["GEMINI_API_KEY", "GITHUB_TOKEN", "GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN", "HF_TOKEN",
+            "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "FB_PAGE_ID", "FB_PAGE_TOKEN", "IG_USER_ID"]
+    print("Keys found: " + ", ".join(f"{k}={'yes' if os.environ.get(k) else 'NO'}" for k in keys))
     history = hist.load()
     post_at = _slot_deadline(cfg, datetime.now(timezone.utc)) if args.random_wait else None
     out_dir = os.path.join(ROOT, "output")
