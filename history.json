@@ -55,9 +55,27 @@
     "ur-PK-UzmaNeural"
    ],
    "uploads": {}
+  },
+  {
+   "date": "2026-12-07T20:40+00:00",
+   "title": "ریگستان میں غرور کا زوال",
+   "moral": "غرور کے سائے میں انسان خود کو کھو دیتا ہے۔",
+   "names": [
+    "سید وحید",
+    "حبیب"
+   ],
+   "place": "Dhulpur – a desert village surrounded by sand dunes and a small oasis",
+   "genre": "pride before a fall: an arrogant rich person loses everything and is helped by the one they mocked",
+   "setting": "desert village with sand dunes",
+   "voices": [
+    "ur-IN-GulNeural",
+    "ur-IN-SalmanNeural",
+    "ur-PK-AsadNeural"
+   ],
+   "uploads": {}
   }
  ],
  "neurons": {
-  "2026-12-07": 4280
+  "2026-12-07": 7120
  }
 }
