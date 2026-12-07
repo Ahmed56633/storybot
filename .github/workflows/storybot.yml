@@ -76,6 +76,18 @@ jobs:
             python main.py
           fi
 
+      - name: Publish latest video + story to the 'preview' branch
+        if: success()
+        run: |
+          if [ -f output/short.mp4 ]; then
+            mkdir -p /tmp/prev && cp output/* /tmp/prev/
+            ffmpeg -y -loglevel error -i output/short.mp4 -vf "fps=1/4,scale=216:-1,tile=6x3" -frames:v 1 /tmp/prev/contact_sheet.jpg || true
+            cd /tmp/prev
+            git init -q && git checkout -q -b preview
+            git add . && git -c user.name=storybot -c user.email=storybot@users.noreply.github.com commit -qm "latest video preview (run ${{ github.run_number }})"
+            git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" preview
+          fi
+
       - name: Keep a copy of the video (3 days)
         if: always()
         uses: actions/upload-artifact@v4

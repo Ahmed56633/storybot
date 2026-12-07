@@ -137,5 +137,6 @@ def ask_json(prompt, cfg, rounds=2):
                 return data
             except Exception as e:  # noqa: BLE001
                 errors.append(f"{name}: {str(e)[:400]}")
+                print(f"  text AI {name} skipped: {str(e)[:160]}")
         time.sleep(30 * (rnd + 1))
     raise RuntimeError("All text AI providers failed:\n" + "\n".join(errors))
