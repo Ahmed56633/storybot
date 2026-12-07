@@ -7,6 +7,8 @@ import requests
 
 def display_title(story):
     t = story["title"]
+    if story.get("title_roman"):
+        t = f"{t} | {story['title_roman']}"
     if story.get("parts", 1) > 1:
         t = f"{t} (Part {story['part']}/{story['parts']})"
     return t
@@ -46,8 +48,8 @@ def youtube(video, story, cfg):
             "description": _caption(story, 4900, with_title=False),
             "tags": story.get("tags", [])[:15],
             "categoryId": "24",  # Entertainment
-            "defaultLanguage": "en",
-            "defaultAudioLanguage": "en",
+            "defaultLanguage": story.get("lang_code", "ur"),
+            "defaultAudioLanguage": story.get("lang_code", "ur"),
         },
         "status": {
             "privacyStatus": cfg.get("youtube_privacy", "private"),

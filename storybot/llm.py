@@ -100,13 +100,16 @@ def _cloudflare(prompt, cfg):
     last = None
     for model in cfg["llm"]["cloudflare_models"]:
         try:
-            return _openai_style(url, key, model, prompt, json_mode=False, max_tokens=4000)
+            return _openai_style(url, key, model, prompt, json_mode=False, max_tokens=7000)
         except Exception as e:  # noqa: BLE001
             last = e
     raise RuntimeError(last)
 
 
-PROVIDERS = [("Gemini", _gemini), ("GitHub Models", _github), ("Groq", _groq), ("Cloudflare", _cloudflare)]
+PROVIDERS_BY_NAME = {"gemini": ("Gemini", _gemini), "github": ("GitHub Models", _github),
+                     "groq": ("Groq", _groq), "cloudflare": ("Cloudflare", _cloudflare)}
+DEFAULT_ORDER = ["github", "cloudflare", "groq", "gemini"]
+USED = {"cloudflare_calls": 0}
 
 
 def _parse(text):
@@ -122,11 +125,15 @@ def _parse(text):
 def ask_json(prompt, cfg, rounds=2):
     """Ask the text AI for JSON. Tries every provider, twice, before giving up."""
     errors = []
+    order = cfg.get("llm", {}).get("order", DEFAULT_ORDER)
+    providers = [PROVIDERS_BY_NAME[k] for k in order if k in PROVIDERS_BY_NAME]
     for rnd in range(rounds):
-        for name, fn in PROVIDERS:
+        for name, fn in providers:
             try:
                 data = _parse(fn(prompt, cfg))
                 print(f"  text AI: {name}")
+                if name == "Cloudflare":
+                    USED["cloudflare_calls"] += 1
                 return data
             except Exception as e:  # noqa: BLE001
                 errors.append(f"{name}: {str(e)[:400]}")

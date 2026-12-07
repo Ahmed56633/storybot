@@ -1,144 +1,136 @@
 # ============================================================
 #  StoryBot settings - change these anytime, no coding needed
+#  100% FREE setup: no card, no paid service anywhere.
 # ============================================================
 
-language: English
+language: urdu            # urdu | english
 
-# Spoken words per video (~130 words = about 50-55 seconds)
-words_per_video: 130
-
-# Pictures per video
-scenes_per_video: 8
+# Length is decided by each story (short / medium / long). Shorts can be at most 3 minutes;
+# a story that needs more is split into parts.
+lengths:                  # spoken words (Urdu ~2.4 words per second)
+  short:  {words: [140, 200], scenes: [12, 16]}   # ~1 - 1.5 min
+  medium: {words: [200, 300], scenes: [16, 22]}   # ~1.5 - 2.2 min
+  long:   {words: [300, 380], scenes: [20, 26]}   # ~2.2 - 2.8 min
 
 # Series: some stories come in parts (Part 1, Part 2, ...) with the SAME characters,
 # voices, place and look. A new story always gets everything new.
 series:
-  chance: 0.35        # 35% of new stories become a series
+  chance: 0.25
   min_parts: 2
-  max_parts: 4
+  max_parts: 3
 
-# Posting times - different every day, like a real person.
-# Each slot is a time window (Pakistan time). The bot posts at a random minute and second
-# inside each window, so no two days look the same. 3 day + 3 night videos.
+# Story types that are trending now (checked with real YouTube data, Dec 2026)
+patterns:
+  - "hidden identity: a person everyone looked down on turns out to be rich, powerful or important"
+  - "disrespect and karma: someone insults a poor person, an elder, a worker or a stranger, then learns a hard lesson"
+  - "family drama: saas-bahu, sons and parents, siblings, an inheritance test, a secret in the family"
+  - "kindness rewarded: a small act of kindness comes back in an unexpected, emotional way"
+  - "magical moral fable: a magical object or creature tests a kind person and a greedy person"
+  - "test of honesty: someone finds money or a valuable thing and chooses honesty"
+  - "rags to riches: a poor child or worker rises through hard work and patience"
+  - "children and grandparents: children teach selfish adults a lesson about respecting elders"
+  - "pride before a fall: an arrogant rich person loses everything and is helped by the one they mocked"
+
+# Posting times - 2 in the day, 2 at night, at a random minute/second inside each window.
 schedule:
   utc_offset_hours: 5
-  slots:                       # start (PKT) and window length in minutes
-    - {start: "08:30", minutes: 210}   # morning   08:30 - 12:00
-    - {start: "12:00", minutes: 210}   # afternoon 12:00 - 15:30
-    - {start: "15:30", minutes: 240}   # evening   15:30 - 19:30
-    - {start: "19:30", minutes: 180}   # night     19:30 - 22:30
-    - {start: "22:30", minutes: 180}   # late      22:30 - 01:30
-    - {start: "01:30", minutes: 180}   # very late 01:30 - 04:30
-  safety_margin_minutes: 45    # time kept free at the end of a window for making + uploading
-  platform_gap_minutes: [2, 14]  # random wait between posting to each platform
+  slots:                               # start (PKT) and window length in minutes
+    - {start: "11:00", minutes: 180}   # day     11:00 - 14:00
+    - {start: "16:00", minutes: 180}   # day     16:00 - 19:00
+    - {start: "20:00", minutes: 180}   # night   20:00 - 23:00
+    - {start: "23:00", minutes: 180}   # night   23:00 - 02:00
+  safety_margin_minutes: 50
+  platform_gap_minutes: [2, 14]
+
+# Free picture budget (Cloudflare Workers AI gives 10,000 free "neurons" a day).
+budget:
+  daily_neurons: 9000          # keep a little below the real 10,000 limit
+  neurons_per_image: 80        # estimate for one 640x1136 FLUX.2 klein picture
+  neurons_per_story: 700       # estimate for writing one story with Cloudflare AI
+  videos_per_day: 4
+  min_scenes: 10               # below this the bot waits for tomorrow instead of making a weak video
+
+images:
+  width: 640
+  height: 1136
+  gemini_image_models: [gemini-3.1-flash-image, gemini-2.5-flash-image]
+
+# Video look
+render:
+  fps: 30
+  parallax: true               # 3D effect from a depth map (free open model, runs inside GitHub)
+  captions: true               # Urdu captions on screen
+  crossfade_frames: 8
 
 # Where to upload. Set false to switch a platform off.
 platforms:
   youtube: true
   facebook: true
   instagram: true
-  tiktok: false        # turn on after your TikTok app is set up
+  tiktok: false
 
-# Who can see new uploads.
-#   YouTube: public | unlisted | private
-#   TikTok:  SELF_ONLY until TikTok approves (audits) your app, then PUBLIC_TO_EVERYONE
 youtube_privacy: private      # change to public after checking your first few videos
 tiktok_privacy: SELF_ONLY
-facebook_publish: true        # false = saves as draft on your Page
+facebook_publish: true
 instagram_share_to_feed: true
 
-# Text AI models, tried in order (all official APIs)
+# Text AI, tried in order (all free)
 llm:
-  gemini_models: [gemini-flash-latest, gemini-4-hydrogen, gemini-3.8-flash, gemini-3.5-flash]
   github_models: [openai/gpt-4.1, openai/gpt-4.1-mini]
+  cloudflare_models: ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"]
   groq_models: [openai/gpt-oss-120b, llama-3.3-70b-versatile]
-  cloudflare_models: ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/openai/gpt-oss-120b"]
-
-images:
-  gemini_image_models: [gemini-3.1-flash-image, gemini-2.5-flash-image]
+  gemini_models: [gemini-flash-latest]
 
 voice:
-  gemini_tts_models: [gemini-3.8-flash-tts, gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts]
+  gemini_tts_models: [gemini-2.5-flash-preview-tts]
 
-# Meta Graph API version (Facebook + Instagram)
 graph_version: v23.0
-
-# Background music is composed fresh by code for every video (no copyright risk)
-music_volume: 0.14
-
-# Variety pools - every video gets a random mix, and past stories are never repeated
-genres:
-  - moral fable
-  - family drama
-  - kindness and its reward
-  - greed and its price
-  - friendship and betrayal
-  - rags to riches
-  - honesty test
-  - mystery with a moral twist
-  - wise old teacher
-  - karma comes back
-  - courage against the odds
-  - forgiveness
-  - patience pays off
-  - pride before a fall
-  - unexpected hero
-  - sacrifice for family
-  - a secret revealed
-  - second chances
-  - jealousy and its lesson
-  - loyalty of an animal
+music_volume: 0.13
+sfx_volume: 0.35
 
 settings:
-  - small desert village
-  - busy modern city
-  - mountain village in winter
-  - fishing town by the sea
-  - royal palace in an ancient kingdom
-  - farm in the countryside
-  - old bazaar full of shops
-  - school and its playground
-  - hospital at night
-  - train journey across the country
-  - forest at the edge of a town
-  - riverside village during monsoon
-  - small roadside tea stall
-  - rich family's mansion
-  - island community
-  - snowy northern town
-  - busy airport
-  - old library
-  - construction site in a growing city
-  - caravan crossing the desert
+  - small village in Punjab with mustard fields
+  - busy old bazaar in Lahore
+  - modern apartment in Karachi
+  - mountain village in the north with snow peaks
+  - fishing village by the sea
+  - royal palace of an ancient kingdom
+  - desert village with sand dunes
+  - rich family's mansion with a big garden
+  - small roadside tea dhaba on a highway
+  - government hospital at night
+  - school in a small town
+  - railway station and a long train journey
+  - riverside village during monsoon rain
+  - magical forest with glowing plants
+  - big corporate office tower in a modern city
+  - wedding house full of guests and lights
+  - farm with buffaloes and a well
+  - ancient city with domes and minarets
 
 eras:
   - present day
+  - present day
   - 1990s
-  - 1970s
-  - 1950s
-  - medieval times
-  - ancient times
-  - early 1900s
+  - old times of kings and queens
+  - timeless fairy-tale world
 
 visual_styles:
-  - cinematic photorealistic film still, dramatic lighting, 35mm lens, rich detail
-  - cinematic photorealistic film still, golden hour warm light, shallow depth of field
-  - cinematic photorealistic film still, moody blue night lighting, soft haze
-  - cinematic photorealistic film still, soft natural daylight, muted earthy colors
-  - hyperrealistic film still, high contrast, deep shadows, rich colors
-  - cinematic photorealistic film still, overcast diffused light, emotional atmosphere
+  - cinematic photorealistic film still, warm golden light, rich colors, South Asian setting
+  - cinematic photorealistic film still, dramatic lighting, deep shadows, emotional mood
+  - glossy 3D animated movie style, vibrant colors, soft lighting, Pixar-like characters
+  - colorful Bollywood fantasy CGI style, magical glow, high detail
+  - cinematic photorealistic film still, soft natural daylight, muted earthy tones
 
-# Colour grades (ffmpeg) - one picked per video
 looks:
-  - "eq=contrast=1.06:saturation=1.08:gamma=0.98"
-  - "eq=contrast=1.08:saturation=0.95,colorbalance=rs=0.04:bs=-0.04"
-  - "eq=contrast=1.05:saturation=1.05,colorbalance=rs=-0.03:bs=0.05"
-  - "eq=contrast=1.1:saturation=1.0:brightness=-0.02"
+  - "eq=contrast=1.06:saturation=1.10:gamma=0.98"
+  - "eq=contrast=1.08:saturation=1.0,colorbalance=rs=0.04:bs=-0.03"
+  - "eq=contrast=1.05:saturation=1.06,colorbalance=rs=-0.02:bs=0.04"
 
-caption_colors:      # highlight colours (ASS BGR hex)
-  - "00D7FF"         # yellow
-  - "00FF7F"         # green
-  - "FFC000"         # light blue
-  - "7F7FFF"         # pink
-  - "00A5FF"         # orange
-  - "FF66CC"         # purple
+caption_colors:      # ASS BGR hex: white, yellow, green, light blue, pink, orange
+  - "FFFFFF"
+  - "00E5FF"
+  - "7FFF7F"
+  - "FFD27F"
+  - "B48CFF"
+  - "40B0FF"

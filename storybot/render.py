@@ -1,0 +1,505 @@
+"""Turns still pictures into a lively vertical video, for free.
+
+- 3D effect: a free open depth model (Depth Anything V2 Small, Apache-2.0) tells which parts of a
+  picture are near and far; the camera then moves and near things shift more than far things.
+- 2-3 different shots from every picture (wide, push-in to the face, close-up drift, pan, tilt).
+- Atmosphere effects drawn by code: rain, snow, dust, magic sparkles, embers, fog, light glow.
+- Smooth crossfades between pictures, whoosh and ambience sounds, Urdu (Nastaliq) captions.
+"""
+import json
+import math
+import os
+import random
+import re
+import subprocess
+import wave
+
+import cv2
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FONTS = os.path.join(ROOT, "fonts")
+RW, RH = 720, 1280          # render size (upscaled to 1080x1920 at the end)
+OW, OH = 1080, 1920         # final size
+SRC_SCALE = 1.2             # source picture is made 20% bigger than the frame (room to move)
+SR = 44100
+
+
+def run(cmd, **kw):
+    p = subprocess.run(cmd, capture_output=True, text=True, **kw)
+    if p.returncode != 0:
+        raise RuntimeError("ffmpeg failed:\n" + p.stderr[-2500:])
+    return p
+
+
+def duration(path):
+    out = run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", path]).stdout
+    return float(json.loads(out)["format"]["duration"])
+
+
+# ---------------------------------------------------------------- depth
+
+_DEPTH = {"pipe": None, "failed": False}
+
+
+def depth_map(img_bgr):
+    """Near = 1, far = 0. Uses Depth Anything V2 Small; falls back to a simple guess."""
+    h, w = img_bgr.shape[:2]
+    if not _DEPTH["failed"]:
+        try:
+            if _DEPTH["pipe"] is None:
+                from transformers import pipeline
+                _DEPTH["pipe"] = pipeline("depth-estimation",
+                                          model="depth-anything/Depth-Anything-V2-Small-hf", device=-1)
+            from PIL import Image
+            out = _DEPTH["pipe"](Image.fromarray(cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB)))
+            d = out["predicted_depth"]
+            d = d.squeeze().cpu().numpy() if hasattr(d, "cpu") else np.asarray(d)
+            d = cv2.resize(d.astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
+            lo, hi = np.percentile(d, 2), np.percentile(d, 98)
+            d = np.clip((d - lo) / max(hi - lo, 1e-6), 0, 1)
+            return cv2.GaussianBlur(d, (0, 0), 3)
+        except Exception as e:  # noqa: BLE001
+            print(f"  depth model unavailable ({str(e)[:120]}), using simple depth")
+            _DEPTH["failed"] = True
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    d = 0.35 + 0.5 * (yy / h)
+    d += 0.35 * np.exp(-(((xx - w / 2) / (0.28 * w)) ** 2 + ((yy - 0.55 * h) / (0.3 * h)) ** 2))
+    return np.clip(d, 0, 1).astype(np.float32)
+
+
+def subject_point(depth):
+    """Where the main subject (nearest big thing) is - used for close-ups."""
+    h, w = depth.shape
+    thr = np.percentile(depth, 82)
+    ys, xs = np.where(depth >= thr)
+    if len(xs) < 50:
+        return w / 2, h * 0.42
+    return float(np.median(xs)), float(np.percentile(ys, 30))   # upper part of subject = face
+
+
+# ---------------------------------------------------------------- shots
+
+def _ease(t):
+    return t * t * (3 - 2 * t)
+
+
+def plan_shots(dur, subj, src_w, src_h, rng, first_kind=None):
+    kmax = src_w / RW                      # whole picture width visible
+    if dur < 3.2:
+        n = 1
+    elif dur < 6.5:
+        n = 2
+    else:
+        n = 3
+    lens = [dur / n] * n
+    wides = ["establish", "pan", "pull_out", "tilt"]
+    closes = ["push_subject", "closeup_drift", "tilt"]
+    kinds = [first_kind or rng.choice(wides)] + [rng.choice(closes) for _ in range(n - 1)]
+    sx, sy = subj
+    shots = []
+    for kind, L in zip(kinds, lens):
+        A = rng.uniform(10, 18) * rng.choice([-1, 1])        # parallax strength (source px)
+        if kind == "establish":
+            k0, k1 = kmax * 0.98, kmax * 0.88
+            c0 = (src_w / 2, src_h / 2)
+            c1 = (src_w / 2 + rng.uniform(-20, 20), src_h / 2 + rng.uniform(-20, 20))
+            p0, p1 = (-A, 0), (A, 0)
+        elif kind == "pull_out":
+            k0, k1 = kmax * 0.7, kmax * 0.95
+            c0, c1 = (sx, sy), (src_w / 2, src_h / 2)
+            p0, p1 = (0, -A * 0.6), (0, A * 0.6)
+        elif kind == "pan":
+            k0 = k1 = kmax * 0.78
+            span = (src_w - RW * k0) / 2
+            d = rng.choice([-1, 1])
+            c0, c1 = (src_w / 2 - d * span * 0.9, src_h / 2), (src_w / 2 + d * span * 0.9, src_h / 2)
+            p0, p1 = (d * A, 0), (-d * A, 0)
+        elif kind == "tilt":
+            k0 = k1 = kmax * 0.8
+            span = (src_h - RH * k0) / 2
+            d = rng.choice([-1, 1])
+            c0, c1 = (src_w / 2, src_h / 2 - d * span * 0.85), (src_w / 2, src_h / 2 + d * span * 0.85)
+            p0, p1 = (0, d * A * 0.7), (0, -d * A * 0.7)
+        elif kind == "push_subject":
+            k0, k1 = kmax * 0.85, kmax * 0.6
+            c0, c1 = (src_w / 2, src_h / 2), (sx, sy)
+            p0, p1 = (-A * 0.5, 0), (A * 0.5, 0)
+        else:  # closeup_drift
+            k0, k1 = kmax * 0.58, kmax * 0.54
+            c0 = (sx - rng.uniform(15, 30), sy)
+            c1 = (sx + rng.uniform(15, 30), sy - rng.uniform(0, 15))
+            p0, p1 = (A, 0), (-A, 0)
+        shots.append({"kind": kind, "dur": L, "k": (k0, k1), "c": (c0, c1), "p": (p0, p1)})
+    return shots
+
+
+def _clamp_center(cx, cy, k, src_w, src_h):
+    hw, hh = RW * k / 2, RH * k / 2
+    cx = min(max(cx, hw), src_w - hw)
+    cy = min(max(cy, hh), src_h - hh)
+    return cx, cy
+
+
+class Camera:
+    def __init__(self, src, depth):
+        self.src, self.depth = src, depth
+        self.h, self.w = src.shape[:2]
+        u = np.arange(RW, dtype=np.float32) - RW / 2
+        v = np.arange(RH, dtype=np.float32) - RH / 2
+        self.U, self.V = np.meshgrid(u, v)
+        self.d0 = float(np.median(depth))
+
+    def frame(self, shot, t):
+        e = _ease(t)
+        k = shot["k"][0] + (shot["k"][1] - shot["k"][0]) * e
+        cx = shot["c"][0][0] + (shot["c"][1][0] - shot["c"][0][0]) * e
+        cy = shot["c"][0][1] + (shot["c"][1][1] - shot["c"][0][1]) * e
+        cx, cy = _clamp_center(cx, cy, k, self.w, self.h)
+        px = shot["p"][0][0] + (shot["p"][1][0] - shot["p"][0][0]) * e
+        py = shot["p"][0][1] + (shot["p"][1][1] - shot["p"][0][1]) * e
+        bx = self.U * k + cx
+        by = self.V * k + cy
+        if px or py:
+            d = cv2.remap(self.depth, bx, by, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT) - self.d0
+            bx = bx + px * d
+            by = by + py * d
+        return cv2.remap(self.src, bx, by, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+
+
+# ---------------------------------------------------------------- effects
+
+class Effect:
+    def __init__(self, kind, rng):
+        self.kind, self.rng = kind, rng
+        n = {"rain": 230, "snow": 160, "dust": 70, "sparkle": 55, "embers": 70}.get(kind, 0)
+        self.x = rng.uniform(0, RW, n)
+        self.y = rng.uniform(0, RH, n)
+        self.s = rng.uniform(0.6, 1.4, n)
+        self.ph = rng.uniform(0, 6.28, n)
+        if kind == "fog":
+            noise = rng.random((RH // 8, RW // 4)).astype(np.float32)
+            noise = cv2.resize(noise, (RW * 2, RH), interpolation=cv2.INTER_CUBIC)
+            self.fog = cv2.GaussianBlur(noise, (0, 0), 40)
+            self.fog = (self.fog - self.fog.min()) / (np.ptp(self.fog) + 1e-6)
+
+    def apply(self, img, f):
+        k = self.kind
+        if k == "rain":
+            img = (img * np.array([1.0, 0.95, 0.88], np.float32)).astype(np.uint8)  # cooler, darker
+            ov = img.copy()
+            self.y = (self.y + 38 * self.s) % (RH + 60)
+            for x, y, s in zip(self.x, self.y, self.s):
+                cv2.line(ov, (int(x), int(y - 60)), (int(x + 8 * s), int(y - 60 + 34 * s)),
+                         (225, 220, 210), 1, cv2.LINE_AA)
+            return cv2.addWeighted(ov, 0.45, img, 0.55, 0)
+        if k == "snow":
+            ov = img.copy()
+            self.y = (self.y + 2.2 * self.s) % RH
+            xs = (self.x + 12 * np.sin(f * 0.04 + self.ph)) % RW
+            for x, y, s in zip(xs, self.y, self.s):
+                cv2.circle(ov, (int(x), int(y)), int(1 + 2 * s), (255, 255, 255), -1, cv2.LINE_AA)
+            return cv2.addWeighted(ov, 0.7, img, 0.3, 0)
+        if k in ("dust", "sparkle", "embers"):
+            layer = np.zeros_like(img)
+            if k == "dust":
+                self.x = (self.x + 0.4 * self.s) % RW
+                self.y = (self.y - 0.25 * self.s) % RH
+                a = 0.5 + 0.5 * np.sin(f * 0.07 + self.ph)
+                for x, y, s, al in zip(self.x, self.y, self.s, a):
+                    c = int(150 * al)
+                    cv2.circle(layer, (int(x), int(y)), int(1 + s), (c, c + 10, c + 25), -1, cv2.LINE_AA)
+            elif k == "sparkle":
+                self.y = (self.y - 0.6 * self.s) % RH
+                a = np.clip(np.sin(f * 0.15 + self.ph), 0, 1)
+                for x, y, s, al in zip(self.x, self.y, self.s, a):
+                    r = int(2 + 7 * al * s)
+                    col = (int(255 * al), int(240 * al), int(180 * al))
+                    cv2.line(layer, (int(x - r), int(y)), (int(x + r), int(y)), col, 1, cv2.LINE_AA)
+                    cv2.line(layer, (int(x), int(y - r)), (int(x), int(y + r)), col, 1, cv2.LINE_AA)
+                    cv2.circle(layer, (int(x), int(y)), max(1, r // 3), col, -1, cv2.LINE_AA)
+            else:  # embers
+                self.y = (self.y - 2.0 * self.s) % RH
+                xs = (self.x + 6 * np.sin(f * 0.08 + self.ph)) % RW
+                a = 0.55 + 0.45 * np.sin(f * 0.3 + self.ph)
+                for x, y, s, al in zip(xs, self.y, self.s, a):
+                    cv2.circle(layer, (int(x), int(y)), int(1 + 1.6 * s), (40 * al, 140 * al, 255 * al),
+                               -1, cv2.LINE_AA)
+            layer = cv2.GaussianBlur(layer, (0, 0), 1.2)
+            return cv2.add(img, layer)
+        if k == "fog":
+            off = int(f * 1.5) % RW
+            fog = self.fog[:, off:off + RW]
+            a = (0.28 * fog)[..., None]
+            return (img * (1 - a) + 235 * a).astype(np.uint8)
+        if k == "light":
+            yy, xx = np.ogrid[0:RH, 0:RW]
+            cx = RW * (0.3 + 0.4 * (0.5 + 0.5 * math.sin(f * 0.02)))
+            g = np.exp(-(((xx - cx) / (RW * 0.6)) ** 2 + ((yy - RH * 0.25) / (RH * 0.45)) ** 2))
+            a = (0.22 * g)[..., None]
+            return np.clip(img + a * np.array([120, 200, 255], np.float32), 0, 255).astype(np.uint8)
+        return img
+
+
+# ---------------------------------------------------------------- timing
+
+def scene_plan(seg_times, n_scenes, total):
+    starts = {}
+    for s in seg_times:
+        starts.setdefault(s["scene"], s["start"])
+    order = sorted(k for k in starts if k < n_scenes) or [0]
+    starts[order[0]] = 0.0
+    out = []
+    for i, sc in enumerate(order):
+        end = starts[order[i + 1]] if i + 1 < len(order) else total
+        out.append([sc, end - starts.get(sc, 0.0)])
+    merged = []
+    for sc, d in out:
+        if merged and d < 1.4:
+            merged[-1][1] += d
+        else:
+            merged.append([sc, d])
+    return merged
+
+
+# ---------------------------------------------------------------- video frames
+
+def render_frames(images, plan, effects, fps, xfade, out_path, use_depth=True):
+    rng = np.random.default_rng(random.randint(0, 1 << 30))
+    pyrng = random.Random(random.randint(0, 1 << 30))
+    proc = subprocess.Popen(
+        ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24",
+         "-s", f"{RW}x{RH}", "-r", str(fps), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
+         "-crf", "17", "-pix_fmt", "yuv420p", out_path], stdin=subprocess.PIPE)
+    carry = []          # frames from the previous scene used for the crossfade
+    total_frames = 0
+    for idx, (sc, dur) in enumerate(plan):
+        img = cv2.imread(images[sc])
+        src_w, src_h = int(RW * SRC_SCALE), int(RH * SRC_SCALE)
+        h, w = img.shape[:2]
+        scale = max(src_w / w, src_h / h)
+        img = cv2.resize(img, (int(w * scale + 0.5), int(h * scale + 0.5)), interpolation=cv2.INTER_LANCZOS4)
+        y0, x0 = (img.shape[0] - src_h) // 2, (img.shape[1] - src_w) // 2
+        img = img[y0:y0 + src_h, x0:x0 + src_w]
+        depth = depth_map(img) if use_depth else np.full(img.shape[:2], 0.5, np.float32)
+        cam = Camera(img, depth)
+        shots = plan_shots(dur, subject_point(depth), src_w, src_h, pyrng,
+                           first_kind="establish" if idx == 0 else None)
+        eff = Effect(effects[sc] if sc < len(effects) else "none", rng)
+        frames_needed = int(round(dur * fps))
+        produced = 0
+        g = 0
+        for si, shot in enumerate(shots):
+            n = int(round(shot["dur"] * fps)) if si < len(shots) - 1 else frames_needed - produced
+            n = max(n, 1)
+            extra = xfade if (si == len(shots) - 1 and idx < len(plan) - 1) else 0
+            for j in range(n + extra):
+                t = min(j / max(n - 1, 1), 1.0)
+                fr = cam.frame(shot, t)
+                fr = eff.apply(fr, g)
+                g += 1
+                if j >= n:                       # tail frames for the next crossfade
+                    carry.append(fr)
+                    continue
+                if carry and produced < len(carry):
+                    a = (produced + 1) / (len(carry) + 1)
+                    fr = cv2.addWeighted(fr, a, carry[produced], 1 - a, 0)
+                proc.stdin.write(fr.tobytes())
+                produced += 1
+        carry = carry[-xfade:] if idx < len(plan) - 1 else []
+        total_frames += produced
+        print(f"  picture {idx + 1}/{len(plan)}: {len(shots)} shot(s), {dur:.1f}s, effect={eff.kind}")
+    proc.stdin.close()
+    proc.wait()
+    if proc.returncode != 0:
+        raise RuntimeError("frame encoding failed")
+    return total_frames / fps
+
+
+# ---------------------------------------------------------------- sound effects
+
+def _noise(n, rng):
+    return rng.standard_normal(n).astype(np.float32)
+
+
+def _lp(x, cutoff):
+    from scipy.signal import butter, lfilter
+    b, a = butter(2, cutoff / (SR / 2))
+    return lfilter(b, a, x).astype(np.float32)
+
+
+def _bp(x, lo, hi):
+    from scipy.signal import butter, lfilter
+    b, a = butter(2, [lo / (SR / 2), hi / (SR / 2)], btype="band")
+    return lfilter(b, a, x).astype(np.float32)
+
+
+def make_sfx(plan, effects, total, path):
+    rng = np.random.default_rng(random.randint(0, 1 << 30))
+    out = np.zeros(int(SR * (total + 1)), np.float32)
+    t = 0.0
+    for i, (sc, dur) in enumerate(plan):
+        s = int(t * SR)
+        if i > 0:   # whoosh on every picture change
+            n = int(0.45 * SR)
+            w = _bp(_noise(n, rng), 300, 3000)
+            env = np.sin(np.linspace(0, math.pi, n)) ** 2
+            out[max(s - n // 2, 0):max(s - n // 2, 0) + n] += (w * env * 0.18)[:len(out[max(s - n // 2, 0):max(s - n // 2, 0) + n])]
+        kind = effects[sc] if sc < len(effects) else "none"
+        n = int(dur * SR)
+        fade = np.minimum(1, np.minimum(np.arange(n) / (0.4 * SR), (n - np.arange(n)) / (0.4 * SR)))
+        if kind == "rain":
+            amb = _lp(_noise(n, rng), 2500) * 0.25
+        elif kind in ("fog", "snow"):
+            mod = 0.5 + 0.5 * np.sin(np.linspace(0, dur * 0.8, n) + rng.uniform(0, 6))
+            amb = _lp(_noise(n, rng), 600) * 0.3 * mod
+        elif kind == "embers":
+            amb = np.zeros(n, np.float32)
+            clicks = rng.integers(0, n, int(dur * 25))
+            amb[clicks] = rng.uniform(0.2, 0.6, len(clicks))
+            amb = _bp(amb, 800, 6000) * 2
+        elif kind == "sparkle":
+            amb = np.zeros(n, np.float32)
+            for k in range(6):
+                st = int(rng.uniform(0, min(dur, 3)) * SR)
+                ln = int(0.6 * SR)
+                tt = np.arange(ln) / SR
+                tone = np.sin(2 * math.pi * rng.uniform(1500, 3200) * tt) * np.exp(-tt * 6) * 0.08
+                amb[st:st + ln] += tone[:len(amb[st:st + ln])]
+        elif kind == "light":
+            ln = min(n, int(1.2 * SR))
+            tt = np.arange(ln) / SR
+            amb = np.zeros(n, np.float32)
+            amb[:ln] = np.sin(2 * math.pi * (300 + 500 * tt) * tt) * np.sin(np.linspace(0, math.pi, ln)) * 0.06
+        else:
+            amb = None
+        if amb is not None:
+            out[s:s + n] += (amb * fade)[:len(out[s:s + n])]
+        t += dur
+    out = np.clip(out, -1, 1)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((out * 32767).astype(np.int16).tobytes())
+    return path
+
+
+# ---------------------------------------------------------------- captions
+
+def _t(t):
+    t = max(t, 0)
+    h, rem = divmod(t, 3600)
+    m, s = divmod(rem, 60)
+    return f"{int(h)}:{int(m):02d}:{s:05.2f}"
+
+
+def _clean(w):
+    return re.sub(r"[{}\\]", "", w)
+
+
+def _chunks(words, max_words=3):
+    chunks, cur = [], []
+    for w in words:
+        if cur and (w["speaker"] != cur[-1]["speaker"] or w["start"] - cur[-1]["end"] > 0.35):
+            chunks.append(cur)
+            cur = []
+        cur.append(w)
+        if len(cur) >= max_words or re.search(r"[.!?،۔؟,:]$", w["text"]):
+            chunks.append(cur)
+            cur = []
+    if cur:
+        chunks.append(cur)
+    return chunks
+
+
+def make_captions(words, story, total, path, palette, names, urdu, show_words=True):
+    part, parts = story.get("part", 1), story.get("parts", 1)
+    font = "UrduCaption" if urdu else "StoryCaption"
+    size, tsize = (92, 70) if urdu else (88, 62)
+    rl = "\u200f" if urdu else ""        # right-to-left mark keeps Urdu punctuation on the correct side
+    header = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {OW}
+PlayResY: {OH}
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,{font},{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,7,3,5,50,50,0,1
+Style: Name,{font},{int(size * 0.62)},&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,3,12,0,5,50,50,0,1
+Style: Title,{font},{tsize},&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,0,0,0,0,100,100,0,0,3,20,0,8,60,60,190,1
+Style: Badge,{font},{int(tsize * 0.75)},&H00000000,&H00000000,&H0000D7FF,&H0000D7FF,0,0,0,0,100,100,0,0,3,14,0,8,60,60,95,1
+Style: End,{font},{int(tsize * 1.1)},&H00FFFFFF,&H00FFFFFF,&H00000000,&HB4000000,0,0,0,0,100,100,0,0,3,26,0,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    ev = [f"Dialogue: 2,{_t(0)},{_t(3.4)},Title,,0,0,0,,{{\\fad(150,300)}}{rl}{_clean(story['title'])}{rl}"]
+    if parts > 1:
+        badge = f"{rl}قسط {part}{rl}" if urdu else f"PART {part} OF {parts}"
+        ev.append(f"Dialogue: 3,{_t(0)},{_t(3.4)},Badge,,0,0,0,,{{\\fad(150,300)}}{badge}")
+        if part < parts:
+            end = (f"{rl}اگلی قسط جلد آ رہی ہے{rl}\\N{rl}فالو کریں تاکہ رہ نہ جائے{rl}" if urdu
+                   else f"PART {part + 1} COMES NEXT\\NFOLLOW SO YOU DON'T MISS IT")
+            ev.append(f"Dialogue: 4,{_t(total - 2.6)},{_t(total)},End,,0,0,0,,"
+                      f"{{\\fad(250,0)\\pos({OW // 2},{OH // 2})}}{end}")
+    if show_words:
+        y = int(OH * 0.70)
+        for chunk in _chunks(words, 3 if urdu else 3):
+            spk = chunk[0]["speaker"]
+            col = palette.get(spk, "FFFFFF")
+            st, en = chunk[0]["start"], chunk[-1]["end"] + 0.12
+            text = " ".join(_clean(w["text"]) for w in chunk)
+            if not urdu:
+                text = text.upper()
+            if spk != "narrator" and names.get(spk):
+                ev.append(f"Dialogue: 1,{_t(st)},{_t(en)},Name,,0,0,0,,"
+                          f"{{\\pos({OW // 2},{y - 125})\\3c&H{col}&\\4c&H{col}&}}{rl}{_clean(names[spk])}{rl}")
+            ev.append(f"Dialogue: 0,{_t(st)},{_t(en)},Cap,,0,0,0,,"
+                      f"{{\\pos({OW // 2},{y})\\c&H{col}&\\fscx88\\fscy88\\t(0,110,\\fscx100\\fscy100)}}{rl}{text}{rl}")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(header + "\n".join(ev) + "\n")
+
+
+# ---------------------------------------------------------------- final assembly
+
+def build_video(images, voice_path, music_path, words, seg_times, story, cast, cfg, work, out_path):
+    urdu = cfg.get("language", "urdu").lower() == "urdu"
+    rc = cfg.get("render", {})
+    fps = rc.get("fps", 30)
+    tail = 2.8 if story.get("part", 1) < story.get("parts", 1) else 1.3
+    total = duration(voice_path) + tail
+    effects = [sc.get("effect", "none") for sc in story["scenes"]]
+    plan = scene_plan(seg_times, len(images), total)
+
+    raw = os.path.join(work, "frames.mp4")
+    render_frames(images, plan, effects, fps, rc.get("crossfade_frames", 8), raw,
+                  use_depth=rc.get("parallax", True))
+    sfx = make_sfx(plan, effects, total, os.path.join(work, "sfx.wav"))
+
+    palette_pool = cfg["caption_colors"][1:]
+    random.shuffle(palette_pool)
+    palette = {"narrator": cfg["caption_colors"][0]}
+    for i, spk in enumerate(s for s in cast if s != "narrator"):
+        palette[spk] = palette_pool[i % len(palette_pool)]
+    names = {c["id"]: c["name"] for c in story["characters"]}
+    subs = os.path.join(work, "captions.ass")
+    make_captions(words, story, total, subs, palette, names, urdu, rc.get("captions", True))
+
+    look = random.choice(cfg["looks"])
+    vol, svol = cfg.get("music_volume", 0.13), cfg.get("sfx_volume", 0.35)
+    fc = (f"[0:v]scale={OW}:{OH}:flags=lanczos,unsharp=5:5:0.6,{look},vignette=PI/5,"
+          f"noise=alls=4:allf=t,ass={subs}:fontsdir={FONTS},format=yuv420p[v];"
+          f"[1:a]aresample=44100,apad,atrim=0:{total:.2f},asplit=2[vo1][vo2];"
+          f"[2:a]aresample=44100,volume={vol},atrim=0:{total:.2f}[mu];"
+          f"[mu][vo1]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[duck];"
+          f"[3:a]aresample=44100,volume={svol},atrim=0:{total:.2f}[fx];"
+          f"[vo2][duck][fx]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-i", voice_path, "-i", music_path, "-i", sfx,
+         "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}",
+         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(fps),
+         "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart", out_path])
+    print(f"  video ready ({total:.1f}s, {len(plan)} pictures)")
+    return out_path

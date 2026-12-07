@@ -1,20 +1,20 @@
-# StoryBot — roz 6 English story shorts, free, auto upload
+# StoryBot — roz 4 Urdu kahaniyan, 100% free, auto upload
 
-Har run mein ye system khud:
-1. **Kahani:** Google Gemini (official) nayi kahani likhta hai. Backup: GitHub Models (OpenAI GPT-4.1, GitHub ke andar free, koi key nahi), phir Groq (optional).
-2. **Har cheez nayi:** kahani, characters ke naam aur shakal, jagah, zamana, tasveeron ka style, awaazein aur music har video mein naye. Pichli tamam kahaniyan `history.json` mein yaad rehti hain; dobara jaisi kahani ya naam aaye to bot use reject karke nayi likhwata hai.
-3. **Series (Part 1, 2, 3...):** kuch kahaniyan 2–4 parts mein aati hain. Har part mein wahi characters, wahi shakal, wahi awaazein aur wahi jagah; har part cliffhanger par khatam, aakhri part mein moral. Series khatam hote hi agli kahani mein sab kuch naya.
-4. **Tasveerein:** Cloudflare Workers AI – FLUX.2 [klein] (official, free 10,000 neurons/day, seedhi 9:16). Pehli tasveer ko reference bana kar baqi tasveeron mein character ki shakal ek jaisi rakhi jati hai. Backups: Gemini image → Hugging Face FLUX → Cloudflare FLUX.1.
-5. **Awaazein:** Kokoro-82M (open model, Apache 2.0 licence, commercial use allowed, GitHub ke andar chalta hai, kisi website par depend nahi). Narrator aur har bolne wale character ki alag awaaz, umar ke hisaab se (bachcha, buzurg). Do awaazon ko mila kar har dafa nayi awaaz bhi banti hai. Backup: Google Gemini TTS.
-6. **Music:** har video ke liye code khud naya music compose karta hai, kahani ke mood (udaas, suspense, khushi...) ke hisaab se. Kuch download nahi hota, is liye copyright ya Content ID ka koi khatra nahi. Awaaz aate hi music khud dheema ho jata hai.
-7. **Video:** 1080x1920, smooth camera movement, transitions, film color grade, bade captions, bolne wale character ka naam, "Part 2 comes next" ending.
-8. **Upload:** YouTube Shorts, Facebook Reels, Instagram Reels (TikTok baad mein). AI label khud lagta hai (YouTube "altered or synthetic content", TikTok "AI-generated").
-9. **Schedule (insaan jaisa):** roz 6 videos, 3 din aur 3 raat mein, lekin waqt har roz badalta hai. Har video aik "time window" ke andar kisi random minute aur second par post hoti hai (PKT):
-   - Din: 08:30–12:00, 12:00–15:30, 15:30–19:30
-   - Raat: 19:30–22:30, 22:30–01:30, 01:30–04:30
-   Har dafa platforms ki tarteeb bhi badalti hai, aur har platform ke darmiyan 2–14 minute ka random waqfa hota hai. Ye sab `config.yaml` → `schedule` mein badal sakte hain.
+Har run mein bot khud:
+1. **Kahani:** GitHub Models (free, koi key nahi) ya Cloudflare AI se **Urdu** mein nayi kahani likhta hai, abhi trend karne wale patterns par: gareeb nikla ameer, badtameezi ka sabaq, ghar ki kahaniyan, nekī ka phal, jaadu wali kahaniyan... Har dafa naye characters, jagah aur kahani (`history.json` sab yaad rakhta hai).
+2. **Lambai kahani ke hisaab se:** chhoti (~1–1.5 min), darmiyani (~1.5–2 min) ya lambi (~2–2.8 min). Bari kahani khud **qist (Part 1, 2, 3)** mein ban jati hai, wahi characters, wahi shakal, wahi awaazein.
+3. **Tasveerein:** Cloudflare FLUX.2 (free, 10,000 neurons/din). Pehli tasveer ko reference bana kar characters ki shakal ek jaisi rakhi jati hai. Bot roz ka free hisaab khud rakhta hai taake 4 videos limit mein rahein.
+4. **3D motion:** free open model (Depth Anything V2) se har tasveer mein aage/peeche ka andaza, phir camera 3D andaaz mein chalta hai. Har tasveer se 2–3 shots (door se, chehre par zoom, pan/tilt).
+5. **Effects:** barish, barf, dhool, jaadu ki chamak, chingariyan, dhund, roshni — kahani ke har scene ke hisaab se, saath whoosh aur mahaul ki awaazein.
+6. **Urdu awaazein:** Microsoft ki 4 free Urdu voices (2 Pakistani, 2 Indian), har character ki alag pitch/speed.
+7. **Music:** har video ke liye code khud naya music banata hai (copyright ka koi khatra nahi).
+8. **Urdu captions** khoobsurat Nastaliq font mein, bolne wale ka naam, title aur "qist" badge.
+9. **Upload:** YouTube, Facebook, Instagram (AI label ke saath).
+10. **Schedule:** roz 4 videos — din mein 11:00–14:00 aur 16:00–19:00, raat mein 20:00–23:00 aur 23:00–02:00 (PKT) — har dafa random minute/second par.
 
-Ek service band ho ya limit khatam ho to bot khud agli backup service use karta hai. Sab settings `config.yaml` mein hain.
+Sab settings `config.yaml` mein hain (language, lengths, schedule, patterns, captions on/off).
+
+**Zaroori keys (free):** `CF_ACCOUNT_ID`, `CF_API_TOKEN`. Kahani ke liye GitHub ka apna token khud kaam karta hai. Upload ke liye YouTube/Facebook keys (neeche steps).
 
 ---
 
@@ -73,9 +73,9 @@ TikTok Developer app + Content Posting API chahiye. Jab tak TikTok aapki app aud
 ---
 
 ## Test kaise karein
-1. Repo → **Actions** tab → "StoryBot - 6 shorts a day" → **Run workflow** → "Only make the video, do not upload" tick karein → Run.
+1. Repo → **Actions** tab → "StoryBot - 4 Urdu stories a day" → **Run workflow** → "Only make the video, do not upload" tick karein → Run.
 2. 5–10 minute baad run kholein → neeche **Artifacts** se video download karke dekhein.
-3. Pasand aaye to bina tick ke dobara chalayein (upload test). Uske baad ye roz khud 6 dafa chalega.
+3. Pasand aaye to bina tick ke dobara chalayein (upload test). Uske baad ye roz khud 4 dafa chalega.
 
 ## Monetization ke liye tips
 - `youtube_privacy: private` se shuru karein, pehli kuch videos dekh kar `public` karein.

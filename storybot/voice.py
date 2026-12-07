@@ -1,6 +1,8 @@
 """Voices: a different narrator and a different voice for every character, every story.
 
-Order:
+URDU: Microsoft Edge neural voices (free): 2 Pakistani + 2 Indian Urdu voices; each character
+      also gets its own pitch and speed, so no two characters sound the same.
+ENGLISH, in order:
   1. Kokoro-82M  (open model, Apache 2.0 licence = free for commercial use, runs inside GitHub,
                   no outside service that can shut down; 28 English voices + voice blending)
   2. Google Gemini TTS (official API, 30 voices)               - GEMINI_API_KEY
@@ -34,6 +36,10 @@ GEMINI_VOICES = {
              "Algenib", "Rasalgethi", "Alnilam", "Schedar", "Achird", "Zubenelgenubi", "Sadachbia",
              "Sadaltager"],
 }
+EDGE_URDU = {
+    "male": ["ur-PK-AsadNeural", "ur-IN-SalmanNeural"],
+    "female": ["ur-PK-UzmaNeural", "ur-IN-GulNeural"],
+}
 AGE_STYLE = {  # speed, pitch factor
     "child": (1.05, 1.18), "teen": (1.04, 1.07), "young adult": (1.0, 1.0),
     "adult": (0.98, 1.0), "elderly": (0.9, 0.94),
@@ -63,7 +69,41 @@ def _pick_voice(gender, used, recent, narrator=False):
     return voice, accent
 
 
-def cast_voices(story, history_recent, fixed=None):
+def _cast_urdu(story, fixed=None):
+    cast = dict(fixed or {})
+    looks = {c["id"]: c for c in story["characters"]}
+    speakers = ["narrator"] + list(dict.fromkeys(s["speaker"] for s in story["segments"]
+                                                 if s["speaker"] != "narrator"))
+    used = {}  # voice -> pitch offsets already taken
+    for c in cast.values():
+        used.setdefault(c["voice"], []).append(c.get("pitch_hz", 0))
+    for spk in speakers:
+        if spk in cast:
+            continue
+        if spk == "narrator":
+            gender, age = random.choice(["male", "female"]), "adult"
+        else:
+            c = looks[spk]
+            gender = "female" if c.get("gender", "").lower().startswith("f") else "male"
+            age = c.get("age_group", "adult").lower()
+        pool = EDGE_URDU[gender][:]
+        random.shuffle(pool)
+        free = [v for v in pool if v not in used]
+        voice = free[0] if free else min(pool, key=lambda v: len(used.get(v, [])))
+        taken = used.get(voice, [])
+        offsets = [0, -14, 12, -24, 20]
+        hz = next((o for o in offsets if all(abs(o - t) >= 10 for t in taken)), random.randint(-20, 20))
+        speed, pitch = AGE_STYLE.get(age, (1.0, 1.0))
+        speed *= random.uniform(0.97, 1.03)
+        used.setdefault(voice, []).append(hz)
+        cast[spk] = {"engine": "edge", "voice": voice, "pitch_hz": hz, "speed": round(speed, 3),
+                     "pitch": pitch, "lang": "ur", "gemini": "Kore" if gender == "female" else "Puck"}
+    return cast
+
+
+def cast_voices(story, history_recent, fixed=None, language="urdu"):
+    if language.lower() == "urdu":
+        return _cast_urdu(story, fixed)
     """Returns {speaker_id: {voice, lang, speed, pitch, gemini}} for narrator + every speaking character."""
     cast = dict(fixed or {})
     used = {p for c in cast.values() for p in c["voice"].split(",")}
@@ -121,6 +161,41 @@ def _kokoro(text, spec):
     if not chunks:
         raise RuntimeError("kokoro produced no audio")
     return np.concatenate(chunks).astype(np.float32), _merge_punct(words, text)
+
+
+async def _edge_stream(text, spec, path):
+    import edge_tts
+    rate = f"{int(round((spec.get('speed', 1.0) - 1) * 100)):+d}%"
+    pitch = f"{int(spec.get('pitch_hz', 0)):+d}Hz"
+    comm = edge_tts.Communicate(text, spec["voice"], rate=rate, pitch=pitch, boundary="WordBoundary")
+    words = []
+    with open(path, "wb") as f:
+        async for chunk in comm.stream():
+            if chunk["type"] == "audio":
+                f.write(chunk["data"])
+            elif chunk["type"] == "WordBoundary":
+                st = chunk["offset"] / 10_000_000
+                words.append({"text": chunk["text"], "start": st, "end": st + chunk["duration"] / 10_000_000})
+    return words
+
+
+def _edge(text, spec, tmp):
+    import asyncio
+    mp3 = tmp + ".mp3"
+    words = asyncio.run(_edge_stream(text, spec, mp3))
+    wav = tmp + ".wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-ac", "1", "-ar", str(SR), wav], check=True)
+    with wave.open(wav) as w:
+        audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+    # trim leading/trailing silence edge-tts adds, shifting word times
+    idx = np.where(np.abs(audio) > 0.01)[0]
+    if len(idx):
+        lead = max(idx[0] - int(0.03 * SR), 0)
+        audio = audio[lead:idx[-1] + int(0.08 * SR)]
+        words = [{**w, "start": w["start"] - lead / SR, "end": w["end"] - lead / SR} for w in words]
+    if not words:
+        words = _spread(text, 0.0, len(audio) / SR)
+    return audio, words
 
 
 def _gemini_tts(text, spec, cfg):
@@ -201,13 +276,28 @@ def make_voice(story, cast, cfg, out_path):
     prev = None
     for i, seg in enumerate(story["segments"]):
         spec = cast[seg["speaker"]]
-        try:
-            audio, w = _kokoro(seg["text"], spec)
-            engine_used.add("Kokoro")
-        except Exception as e:  # noqa: BLE001
-            print(f"  Kokoro failed ({str(e)[:100]}), using Gemini TTS")
-            audio, w = _gemini_tts(seg["text"], spec, cfg)
-            engine_used.add("Gemini TTS")
+        if spec.get("engine") == "edge":
+            audio, w = None, None
+            for attempt in range(3):
+                try:
+                    audio, w = _edge(seg["text"], spec, out_path + f".seg{i}")
+                    engine_used.add("Edge Urdu")
+                    break
+                except Exception as e:  # noqa: BLE001
+                    print(f"  Edge voice attempt {attempt + 1} failed: {str(e)[:120]}")
+                    import time
+                    time.sleep(5 * (attempt + 1))
+            if audio is None:
+                audio, w = _gemini_tts(seg["text"], spec, cfg)
+                engine_used.add("Gemini TTS")
+        else:
+            try:
+                audio, w = _kokoro(seg["text"], spec)
+                engine_used.add("Kokoro")
+            except Exception as e:  # noqa: BLE001
+                print(f"  Kokoro failed ({str(e)[:100]}), using Gemini TTS")
+                audio, w = _gemini_tts(seg["text"], spec, cfg)
+                engine_used.add("Gemini TTS")
         audio = _pitch(audio, spec["pitch"], out_path + f".seg{i}")
         peak = np.max(np.abs(audio)) or 1
         audio = audio / peak * 0.89
@@ -224,5 +314,6 @@ def make_voice(story, cast, cfg, out_path):
         t += dur
         prev = seg["speaker"]
     _write(out_path, np.concatenate(audio_parts))
-    print(f"  voices: {', '.join(f'{k}={v['voice']}' for k, v in cast.items())} ({'/'.join(engine_used)})")
+    desc = ", ".join(f"{k}={v['voice']}({v.get('pitch_hz', 0):+d}Hz)" for k, v in cast.items())
+    print(f"  voices: {desc} [{'/'.join(sorted(engine_used))}]")
     return words, seg_times

@@ -51,6 +51,27 @@ def is_repeat(history, story):
     return None
 
 
+def _utc_day():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
+def neurons_today(history):
+    return history.get("neurons", {}).get(_utc_day(), 0)
+
+
+def add_neurons(history, amount):
+    day = _utc_day()
+    nd = history.setdefault("neurons", {})
+    nd[day] = nd.get(day, 0) + int(amount)
+    for old in sorted(nd)[:-7]:      # keep one week
+        nd.pop(old, None)
+
+
+def runs_today(history):
+    day = _utc_day()
+    return sum(1 for s in history.get("stories", []) if s.get("date", "").startswith(day))
+
+
 def recent_voices(history, n=12):
     out = []
     for s in _singles(history)[-n:]:
@@ -76,7 +97,8 @@ def add(history, story, cast, results, ref_images):
         if part == 1:
             sid = uuid.uuid4().hex[:8]
             history["active_series"] = {
-                "id": sid, "title": story["title"], "parts": parts, "next_part": 2,
+                "id": sid, "title": story["title"], "title_roman": story.get("title_roman", ""),
+                "parts": parts, "next_part": 2,
                 "place": story.get("place", ""), "outline": story.get("series_outline", ""),
                 "characters": story["characters"], "cast": cast,
                 "genre": story["genre"], "setting": story["setting"],

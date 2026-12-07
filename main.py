@@ -1,4 +1,4 @@
-"""StoryBot: writes a new story, makes a vertical short and uploads it everywhere.
+"""StoryBot: writes a new story, makes a vertical video and uploads it everywhere - 100% free.
 
 Run:  python main.py              (make + upload)
       python main.py --no-upload  (make only, to check the video)
@@ -16,11 +16,13 @@ from datetime import datetime, timedelta, timezone
 import yaml
 
 from storybot import history as hist
+from storybot import images as images_mod
+from storybot import llm as llm_mod
 from storybot.images import make_images
 from storybot.music import compose
+from storybot.render import build_video
 from storybot.story import write_story
 from storybot.uploaders import UPLOADERS
-from storybot.video import build_video
 from storybot.voice import cast_voices, make_voice
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -41,64 +43,88 @@ def _slot_deadline(cfg, now_utc):
                 best = (start, end)
     if not best:
         return now_utc
-    start, end = best
-    latest = end - timedelta(minutes=sch["safety_margin_minutes"])
+    latest = best[1] - timedelta(minutes=sch["safety_margin_minutes"])
     if latest <= now:
         return now_utc
-    span = (latest - now).total_seconds()
-    return now_utc + timedelta(seconds=random.uniform(0, span))
+    return now_utc + timedelta(seconds=random.uniform(0, (latest - now).total_seconds()))
 
 
-def _wait_until(when):
+def _wait_until(when, cfg):
     secs = (when - datetime.now(timezone.utc)).total_seconds()
     if secs > 0:
-        local = when.astimezone(timezone(timedelta(hours=5)))
+        local = when.astimezone(timezone(timedelta(hours=cfg["schedule"]["utc_offset_hours"])))
         print(f"  waiting {secs / 60:.0f} min -> posting at {local:%H:%M:%S} PKT")
         time.sleep(secs)
+
+
+def _scene_budget(cfg, history):
+    """How many pictures this video may use, so all of today's videos fit in the free limit."""
+    b = cfg["budget"]
+    left = b["daily_neurons"] - hist.neurons_today(history)
+    videos_left = max(b["videos_per_day"] - hist.runs_today(history), 1)
+    per_video = left / videos_left - b["neurons_per_story"]
+    scenes = int(per_video // b["neurons_per_image"])
+    return min(scenes, cfg["lengths"]["long"]["scenes"][1]), left
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-upload", action="store_true")
-    ap.add_argument("--random-wait", action="store_true",
-                    help="post at a random moment inside the current time window")
+    ap.add_argument("--random-wait", action="store_true")
     args = ap.parse_args()
 
     with open(os.path.join(ROOT, "config.yaml"), encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
-    keys = ["GEMINI_API_KEY", "GITHUB_TOKEN", "GROQ_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN", "HF_TOKEN",
+    keys = ["GITHUB_TOKEN", "CF_ACCOUNT_ID", "CF_API_TOKEN", "GROQ_API_KEY", "GEMINI_API_KEY", "HF_TOKEN",
             "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "FB_PAGE_ID", "FB_PAGE_TOKEN", "IG_USER_ID"]
     print("Keys found: " + ", ".join(f"{k}={'yes' if os.environ.get(k) else 'NO'}" for k in keys))
     history = hist.load()
     post_at = _slot_deadline(cfg, datetime.now(timezone.utc)) if args.random_wait else None
+
+    max_scenes, left = _scene_budget(cfg, history)
+    print(f"Free picture budget: {left} neurons left today -> up to {max_scenes} pictures for this video")
+    if max_scenes < cfg["budget"]["min_scenes"]:
+        print("Not enough free picture budget left today. Skipping this run (no cost, tries again next slot).")
+        return
+
     out_dir = os.path.join(ROOT, "output")
     os.makedirs(out_dir, exist_ok=True)
     work = tempfile.mkdtemp(prefix="storybot_")
+    lang = cfg.get("language", "urdu")
 
     print("1/5 Writing the story...")
-    story = write_story(cfg, history)
+    story = write_story(cfg, history, max_scenes)
+    story["lang_code"] = "ur" if lang.lower() == "urdu" else "en"
     tag = f" - part {story['part']}/{story['parts']}" if story["parts"] > 1 else ""
-    print(f"  \"{story['title']}\"{tag} ({story['genre']}, {story['setting']}, {story['era']})")
+    print(f"  \"{story.get('title_roman') or story['title']}\"{tag} | {story.get('length')} | "
+          f"{story['words']} words | {len(story['scenes'])} scenes")
 
     series = history.get("active_series") if story.get("part", 1) > 1 else None
-    cast = cast_voices(story, hist.recent_voices(history), fixed=series["cast"] if series else None)
+    cast = cast_voices(story, hist.recent_voices(history), fixed=series["cast"] if series else None,
+                       language=lang)
     with open(os.path.join(out_dir, "story.json"), "w", encoding="utf-8") as f:
         json.dump({"story": story, "cast": cast}, f, ensure_ascii=False, indent=2)
 
-    print("2/5 Making pictures...")
-    start_refs = {}
-    if series:
-        start_refs = {cid: os.path.join(ROOT, p) for cid, p in series.get("refs", {}).items()
-                      if os.path.exists(os.path.join(ROOT, p))}
-    images, refs = make_images(story, cfg, os.path.join(work, "img"), start_refs)
+    try:
+        print("2/5 Making pictures...")
+        start_refs = {}
+        if series:
+            start_refs = {cid: os.path.join(ROOT, p) for cid, p in series.get("refs", {}).items()
+                          if os.path.exists(os.path.join(ROOT, p))}
+        pics, refs = make_images(story, cfg, os.path.join(work, "img"), start_refs)
+    finally:
+        b = cfg["budget"]
+        hist.add_neurons(history, images_mod.USED["cloudflare_images"] * b["neurons_per_image"]
+                         + llm_mod.USED["cloudflare_calls"] * b["neurons_per_story"])
+        hist.save(history)
 
     print("3/5 Recording voices...")
     voice_path = os.path.join(work, "voice.wav")
     words, seg_times = make_voice(story, cast, cfg, voice_path)
 
-    print("4/5 Composing music + building video...")
-    music_path = compose(story.get("mood", "warm"), seg_times[-1]["end"] + 4, os.path.join(work, "music.wav"))
-    video = build_video(images, voice_path, music_path, words, seg_times, story, cast, cfg, work,
+    print("4/5 Music, sound effects, 3D motion and captions...")
+    music_path = compose(story.get("mood", "warm"), seg_times[-1]["end"] + 5, os.path.join(work, "music.wav"))
+    video = build_video(pics, voice_path, music_path, words, seg_times, story, cast, cfg, work,
                         os.path.join(out_dir, "short.mp4"))
 
     results = {}
@@ -107,9 +133,9 @@ def main():
     else:
         print("5/5 Uploading...")
         if post_at:
-            _wait_until(post_at)
+            _wait_until(post_at, cfg)
         order = [n for n, on in cfg["platforms"].items() if on]
-        random.shuffle(order)  # a different platform goes first each time
+        random.shuffle(order)
         lo, hi = cfg["schedule"]["platform_gap_minutes"]
         for k, name in enumerate(order):
             if k and post_at:

@@ -15,7 +15,9 @@ import time
 import requests
 from PIL import Image, ImageFilter
 
-W, H = 768, 1344  # 9:16, multiples of 16; upscaled to 1080x1920 later
+W, H = 640, 1136  # 9:16, multiples of 16; set from config, upscaled later
+
+from .story import picture_prompt
 
 
 def _cf_url(model):
@@ -101,6 +103,8 @@ def cf_schnell(prompt, refs, cfg):
     return buf.getvalue()
 
 
+USED = {"cloudflare_images": 0}
+
 PROVIDERS = [("Cloudflare FLUX.2 klein", cf_klein), ("Gemini image", gemini_image),
              ("Hugging Face FLUX", hf_flux), ("Cloudflare FLUX.1 schnell", cf_schnell)]
 
@@ -119,6 +123,8 @@ def _is_valid(data):
 
 def make_images(story, cfg, out_dir, start_refs=None):
     """Returns (scene picture paths, {character_id: reference picture path})."""
+    global W, H
+    W, H = cfg["images"]["width"], cfg["images"]["height"]
     os.makedirs(out_dir, exist_ok=True)
     looks = {c["id"]: c for c in story["characters"]}
     refs = dict(start_refs or {})
@@ -126,12 +132,11 @@ def make_images(story, cfg, out_dir, start_refs=None):
     for i, scene in enumerate(story["scenes"]):
         cids = [c for c in scene.get("characters", []) if c in looks]
         ref_ids = [c for c in cids if c in refs][:4]
-        prompt = scene["image_prompt"]
+        prompt = picture_prompt(story, scene)
         if ref_ids:
             who = "; ".join(f"reference image {k} shows {looks[c]['name']}" for k, c in enumerate(ref_ids))
             prompt = (f"Use the reference images only to keep the same faces, hair and clothes ({who}). "
-                      f"New scene: {prompt}")
-        prompt += f" Vertical 9:16. {story['style']}. No text, no watermark."
+                      f"New scene: {prompt}")[:1990]
         path = os.path.join(out_dir, f"scene_{i:02d}.jpg")
         errors = []
         for attempt in range(2):
@@ -139,6 +144,8 @@ def make_images(story, cfg, out_dir, start_refs=None):
                 try:
                     im = _is_valid(fn(prompt, [refs[c] for c in ref_ids], cfg))
                     im.save(path, quality=95)
+                    if name.startswith("Cloudflare"):
+                        USED["cloudflare_images"] += 1
                     print(f"  picture {i + 1}/{len(story['scenes'])}: {name}")
                     break
                 except Exception as e:  # noqa: BLE001
