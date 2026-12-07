@@ -36,94 +36,28 @@
     "ur-PK-UzmaNeural"
    ],
    "uploads": {}
+  },
+  {
+   "date": "2026-12-07T20:28+00:00",
+   "title": "نقش قدموں کے نیچے چھپی امید (Part 2/2)",
+   "moral": "محنت سے تقدیر بدل سکتی ہے۔",
+   "names": [
+    "آصف",
+    "معلمہ زینت",
+    "ماں فاطمہ"
+   ],
+   "place": "چاندنی نگر - narrow dusty lanes surrounding a modest brick school",
+   "genre": "rags to riches: a poor child or worker rises through hard work and patience",
+   "setting": "school in a small town",
+   "voices": [
+    "ur-IN-GulNeural",
+    "ur-IN-SalmanNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {}
   }
  ],
  "neurons": {
-  "2026-12-07": 2140
- },
- "active_series": {
-  "id": "00f0e529",
-  "title": "نقش قدموں کے نیچے چھپی امید",
-  "title_roman": "Naqsh Qadamoon Ke Neeche Chipi Umeed",
-  "parts": 2,
-  "next_part": 2,
-  "place": "چاندنی نگر - narrow dusty lanes surrounding a modest brick school",
-  "outline": "Part 1: Asif, a poor child in Chandni Nagar, faces humiliation at school for not having a uniform. With his mother's support he finds a torn scholarship invitation that promises a life‑changing chance, but a crucial line is missing, leaving him on the brink of decision. Part 2: Asif works tirelessly, solves the mystery of the invitation, clears the financial hurdle, clinches the scholarship, and transforms his family's fate, showing that perseverance can rewrite destiny.",
-  "characters": [
-   {
-    "id": "c1",
-    "name": "آصف",
-    "name_roman": "Asif",
-    "gender": "male",
-    "age_group": "child",
-    "look": "round face, medium brown skin, short dark hair, thin, worn-out school uniform, scuffed shoes"
-   },
-   {
-    "id": "c2",
-    "name": "معلمہ زینت",
-    "name_roman": "Zeenat",
-    "gender": "female",
-    "age_group": "young adult",
-    "look": "soft eyes, olive skin, bun hair, sari with simple patterns, stern yet caring expression"
-   },
-   {
-    "id": "c3",
-    "name": "ماں فاطمہ",
-    "name_roman": "Fatima",
-    "gender": "female",
-    "age_group": "adult",
-    "look": "wrinkled face, dark complexion, hair tied back, plain cotton dress, hands always a little dirty"
-   }
-  ],
-  "cast": {
-   "narrator": {
-    "engine": "edge",
-    "voice": "ur-PK-UzmaNeural",
-    "pitch_hz": 0,
-    "speed": 0.954,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Kore"
-   },
-   "c1": {
-    "engine": "edge",
-    "voice": "ur-IN-SalmanNeural",
-    "pitch_hz": 0,
-    "speed": 1.078,
-    "pitch": 1.18,
-    "lang": "ur",
-    "gemini": "Puck"
-   },
-   "c3": {
-    "engine": "edge",
-    "voice": "ur-IN-GulNeural",
-    "pitch_hz": 0,
-    "speed": 1.006,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Kore"
-   },
-   "c2": {
-    "engine": "edge",
-    "voice": "ur-IN-GulNeural",
-    "pitch_hz": -14,
-    "speed": 0.996,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Kore"
-   }
-  },
-  "genre": "rags to riches: a poor child or worker rises through hard work and patience",
-  "setting": "school in a small town",
-  "era": "present day",
-  "style": "cinematic photorealistic film still, soft natural daylight, muted earthy tones",
-  "summaries": [
-   "In Part 1, poor boy Asif is humiliated for lacking a uniform, receives a torn scholarship invitation from his mother, and discovers a missing line that hints at a hidden opportunity. The video ends with a cliffhanger as he reads the unfinished promise."
-  ],
-  "refs": {
-   "c1": "series/00f0e529/c1.jpg",
-   "c3": "series/00f0e529/c3.jpg",
-   "c2": "series/00f0e529/c2.jpg"
-  }
+  "2026-12-07": 4280
  }
 }
