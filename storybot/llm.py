@@ -2,7 +2,6 @@
 
 Order (first one that works is used):
   1. Google Gemini            (official, free tier)          - GEMINI_API_KEY
-  2. GitHub Models (OpenAI)   (official, free in Actions)    - GITHUB_TOKEN (automatic)
   3. Groq (Llama / GPT-OSS)   (official, free tier, optional)- GROQ_API_KEY
   4. Cloudflare Workers AI    (official, same free account as the pictures) - CF_ACCOUNT_ID + CF_API_TOKEN
 """
@@ -108,7 +107,7 @@ def _cloudflare(prompt, cfg):
 
 PROVIDERS_BY_NAME = {"gemini": ("Gemini", _gemini), "github": ("GitHub Models", _github),
                      "groq": ("Groq", _groq), "cloudflare": ("Cloudflare", _cloudflare)}
-DEFAULT_ORDER = ["github", "cloudflare", "groq", "gemini"]
+DEFAULT_ORDER = ["groq", "cloudflare", "gemini"]
 USED = {"cloudflare_calls": 0}
 
 

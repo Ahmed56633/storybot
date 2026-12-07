@@ -5,6 +5,7 @@ prompt (character looks + place + style) is put together by code, so characters 
 in every picture and the AI's answer stays short.
 """
 import random
+import re
 
 from .history import avoid_lists, is_repeat
 from .llm import ask_json
@@ -49,7 +50,8 @@ RULES = """STORY RULES
   short = %(short_w)s words and %(short_s)s scenes; medium = %(medium_w)s words and %(medium_s)s scenes; long = %(long_w)s words and %(long_s)s scenes.
   Never use more than %(max_scenes)d scenes.
 - Every segment's "scene" is the index of the picture shown while it is spoken. Scenes go in order; use every scene; change the picture often (every 1-2 sentences).
-- Scene "shot": ONE visual moment. Vary the camera (close-up on a face, wide shot, low angle, over-the-shoulder, hands holding an object...). Do NOT describe the characters' looks there (that is added automatically). No text, signs or writing in the picture.
+- Scene "shot": ONE visual moment. Vary the camera (close-up on a face, wide shot, low angle, over-the-shoulder, hands holding an object...). Do NOT describe the characters' looks there (that is added automatically).
+- NEVER put readable things in a shot: no signs, boards, letters, documents with writing, screens, books with visible text, banners or "text of the moral". AI pictures cannot write Urdu. Show faces, actions and objects instead (an envelope, a closed book, a box).
 - "effect": the atmosphere effect for that scene (rain only if it rains in the story, sparkle for magic, embers for fire, dust for old rooms or roads, light for a happy reveal, else none).
 """
 
@@ -138,6 +140,16 @@ Start with a one-line hook reminding viewers what happened, then continue. {endi
 Keep "title" exactly: {series['title']}"""
 
 
+_TEXTY = re.compile(r"[^,.;]*\b(text|sign|signboard|board|letters?|written|writing|words?|painted|logo|banner|"
+                    r"poster|caption|title|inscription|label|newspaper|screen|fade to black)\b[^,.;]*[,.;]?", re.I)
+
+
+def _safe_shot(shot):
+    """Remove anything that would make the AI draw fake writing."""
+    clean = _TEXTY.sub("", shot).strip(" ,.;")
+    return clean if len(clean) > 12 else "close-up of the main character's face showing strong emotion, cinematic light"
+
+
 def _clean(story, cfg, max_scenes):
     for k in ("title", "segments", "scenes", "characters"):
         if not story.get(k):
@@ -149,7 +161,7 @@ def _clean(story, cfg, max_scenes):
         sc["characters"] = [c for c in sc.get("characters", []) if c in ids]
         if sc.get("effect") not in EFFECTS.replace(" ", "").split(","):
             sc["effect"] = "none"
-        sc["shot"] = sc.get("shot") or sc.get("image_prompt") or "a quiet moment"
+        sc["shot"] = _safe_shot(sc.get("shot") or sc.get("image_prompt") or "")
     segs = []
     for s in story["segments"]:
         text = (s.get("text") or "").strip()
@@ -178,11 +190,45 @@ def _clean(story, cfg, max_scenes):
     return story
 
 
+POLISH = """You are a senior Urdu script editor for a popular Pakistani story channel.
+Improve ONLY the spoken lines of this story so they sound like natural, fluent, emotional everyday Urdu
+(as people speak in Pakistan): fix grammar, gender agreement, wrong words, awkward or machine-like phrases,
+and make the story logic clear. Keep the same plot, characters, number of segments, speakers and scene numbers.
+Keep the hook strong and the last line as the moral. Write in Urdu script only (no English words unless
+everyone uses them, like school or mobile).
+
+Return ONLY JSON: {"title": "improved Urdu title", "segments": [{"speaker": "...", "text": "...", "scene": 0}, ...],
+"moral": "...", "description": "..."}
+
+STORY JSON:
+"""
+
+
+def _polish(story, cfg):
+    import json as _json
+    if not cfg.get("llm", {}).get("polish") or cfg.get("language", "urdu").lower() != "urdu":
+        return story
+    try:
+        slim = {k: story[k] for k in ("title", "moral", "description", "segments") if k in story}
+        out = ask_json(POLISH + _json.dumps(slim, ensure_ascii=False), cfg, rounds=1)
+        segs = out.get("segments") or []
+        if len(segs) >= len(story["segments"]) * 0.8:
+            story["segments"] = segs
+            for k in ("title", "moral", "description"):
+                if out.get(k):
+                    story[k] = out[k]
+            print("  Urdu polished")
+    except Exception as e:  # noqa: BLE001
+        print(f"  polish skipped: {str(e)[:120]}")
+    return story
+
+
 def _ask_story(prompt, cfg, max_scenes, tries=3):
     last = None
     for _ in range(tries):
         try:
-            return _clean(ask_json(prompt, cfg), cfg, max_scenes)
+            story = _clean(ask_json(prompt, cfg), cfg, max_scenes)
+            return _clean(_polish(story, cfg), cfg, max_scenes)
         except ValueError as e:
             last = e
             print(f"  story rejected ({e}), asking again...")
@@ -222,12 +268,22 @@ def write_story(cfg, history, max_scenes):
 def picture_prompt(story, scene):
     """Full English picture prompt: the shot + every character's fixed look + place + style."""
     looks = {c["id"]: c for c in story["characters"]}
-    who = "; ".join(f"{looks[c].get('name_roman') or 'person'}: {looks[c]['look']}"
-                    for c in scene.get("characters", []) if c in looks)
+    ages = {"child": "8-10 year old", "teen": "15 year old", "young adult": "22 year old",
+            "adult": "40 year old", "elderly": "70 year old"}
+
+    def person(c):
+        g = "girl" if c.get("gender", "").startswith("f") else "boy"
+        if c.get("age_group") not in ("child", "teen"):
+            g = "woman" if c.get("gender", "").startswith("f") else "man"
+        return (f"{c.get('name_roman') or 'person'} (a {ages.get(c.get('age_group'), '')} South Asian {g}): "
+                f"{c['look']}")
+
+    who = "; ".join(person(looks[c]) for c in scene.get("characters", []) if c in looks)
     parts = [scene["shot"]]
     if who:
         parts.append(f"Characters: {who}")
     parts.append(f"Setting: {story.get('place', '')}, {story.get('setting', '')}, {story.get('era', '')}")
     parts.append(story["style"])
-    parts.append("vertical 9:16 composition, main subject centered, no text, no letters, no watermark")
+    parts.append("vertical 9:16 composition, main subject centered, absolutely no text, no letters, "
+                 "no signs, no writing, no watermark")
     return ". ".join(p for p in parts if p)

@@ -74,11 +74,12 @@ tiktok_privacy: SELF_ONLY
 facebook_publish: true
 instagram_share_to_feed: true
 
-# Text AI, tried in order (all free)
+# Text AI, tried in order (all free). Groq first when GROQ_API_KEY is set (free, best Urdu we can get free).
 llm:
-  github_models: [openai/gpt-4.1, openai/gpt-4.1-mini]
+  order: [groq, cloudflare, gemini]
+  polish: true                 # second pass that corrects Urdu grammar and makes it sound natural
   cloudflare_models: ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"]
-  groq_models: [openai/gpt-oss-120b, llama-3.3-70b-versatile]
+  groq_models: [openai/gpt-oss-120b, moonshotai/kimi-k2-instruct, llama-3.3-70b-versatile]
   gemini_models: [gemini-flash-latest]
 
 voice:

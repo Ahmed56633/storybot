@@ -491,7 +491,7 @@ def build_video(images, voice_path, music_path, words, seg_times, story, cast, c
     look = random.choice(cfg["looks"])
     vol, svol = cfg.get("music_volume", 0.13), cfg.get("sfx_volume", 0.35)
     fc = (f"[0:v]scale={OW}:{OH}:flags=lanczos,unsharp=5:5:0.6,{look},vignette=PI/5,"
-          f"noise=alls=4:allf=t,ass={subs}:fontsdir={FONTS},format=yuv420p[v];"
+          f"noise=alls=2:allf=t,ass={subs}:fontsdir={FONTS},format=yuv420p[v];"
           f"[1:a]aresample=44100,apad,atrim=0:{total:.2f},asplit=2[vo1][vo2];"
           f"[2:a]aresample=44100,volume={vol},atrim=0:{total:.2f}[mu];"
           f"[mu][vo1]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[duck];"
@@ -499,7 +499,8 @@ def build_video(images, voice_path, music_path, words, seg_times, story, cast, c
           f"[vo2][duck][fx]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-i", voice_path, "-i", music_path, "-i", sfx,
          "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}",
-         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(fps),
+         "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-maxrate", "6M", "-bufsize", "12M",
+         "-pix_fmt", "yuv420p", "-r", str(fps),
          "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart", out_path])
     print(f"  video ready ({total:.1f}s, {len(plan)} pictures)")
     return out_path
