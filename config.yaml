@@ -5,6 +5,17 @@
 
 language: urdu            # urdu | english
 
+# Channel branding + SEO (same name on YouTube, Facebook, Instagram, TikTok)
+channel:
+  name: "Urdu Kahani Chaupal"
+  name_urdu: "اردو کہانی چوپال"
+  handle: "@KahaniChaupal"
+  watermark: true             # small @KahaniChaupal on the video
+  # always added to every post (from vidIQ search data: high searches, low competition)
+  keywords: [urdu kahani, urdu kahaniyan, sabaq amoz kahani, urdu moral story, emotional urdu kahani,
+             urdu story, kahaniyan, moral stories in urdu, kahani chaupal]
+  hashtags: ["#urdukahani", "#urdukahaniyan", "#sabaqamozkahani", "#urdumoralstory", "#kahanichaupal"]
+
 # Length is decided by each story (short / medium / long). Shorts can be at most 3 minutes;
 # a story that needs more is split into parts.
 lengths:                  # spoken words (Urdu ~2.4 words per second)

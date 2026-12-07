@@ -95,6 +95,16 @@ def main():
     print("1/5 Writing the story...")
     story = write_story(cfg, history, max_scenes)
     story["lang_code"] = "ur" if lang.lower() == "urdu" else "en"
+    ch = cfg.get("channel", {})
+    if ch:
+        tags = story.get("hashtags", [])
+        story["hashtags"] = list(dict.fromkeys([tags[0] if tags else "#shorts"] + ch.get("hashtags", []) + tags[1:]))
+        story["tags"] = list(dict.fromkeys(story.get("tags", []) + ch.get("keywords", [])))
+        if ch.get("watermark"):
+            story["watermark"] = ch.get("handle", "")
+        story["channel_line"] = (f"{ch.get('name_urdu', '')} | {ch.get('name', '')} {ch.get('handle', '')}\n"
+                                 "Roz nayi sabaq amoz Urdu kahaniyan. Follow karein!\n"
+                                 "Original story. Pictures, voices and music made with AI.")
     tag = f" - part {story['part']}/{story['parts']}" if story["parts"] > 1 else ""
     print(f"  \"{story.get('title_roman') or story['title']}\"{tag} | {story.get('length')} | "
           f"{story['words']} words | {len(story['scenes'])} scenes")

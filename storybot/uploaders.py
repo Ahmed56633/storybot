@@ -15,11 +15,11 @@ def display_title(story):
 
 
 def _caption(story, max_len=2000, with_title=True):
-    tags = " ".join(story.get("hashtags", [])[:12])
+    tags = " ".join(story.get("hashtags", [])[:15])
     parts = [display_title(story)] if with_title else []
     moral = story.get("moral", "") if story.get("part", 1) == story.get("parts", 1) else ""
     parts += [story.get("description", ""), f"Moral: {moral}" if moral else "",
-              "Original story. Pictures, voices and music made with AI.", tags]
+              story.get("channel_line", "Original story. Pictures, voices and music made with AI."), tags]
     return "\n\n".join(p for p in parts if p)[:max_len]
 
 
@@ -46,7 +46,7 @@ def youtube(video, story, cfg):
         "snippet": {
             "title": title,
             "description": _caption(story, 4900, with_title=False),
-            "tags": story.get("tags", [])[:15],
+            "tags": story.get("tags", [])[:25],
             "categoryId": "24",  # Entertainment
             "defaultLanguage": story.get("lang_code", "ur"),
             "defaultAudioLanguage": story.get("lang_code", "ur"),

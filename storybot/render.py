@@ -431,12 +431,16 @@ Style: Cap,{font},{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100
 Style: Name,{font},{int(size * 0.62)},&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,3,12,0,5,50,50,0,1
 Style: Title,{font},{tsize},&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,0,0,0,0,100,100,0,0,3,20,0,8,60,60,190,1
 Style: Badge,{font},{int(tsize * 0.75)},&H00000000,&H00000000,&H0000D7FF,&H0000D7FF,0,0,0,0,100,100,0,0,3,14,0,8,60,60,95,1
+Style: Mark,StoryCaption,30,&H60FFFFFF,&H60FFFFFF,&H90000000,&H00000000,0,0,0,0,100,100,1,0,1,2,0,9,0,40,60,1
 Style: End,{font},{int(tsize * 1.1)},&H00FFFFFF,&H00FFFFFF,&H00000000,&HB4000000,0,0,0,0,100,100,0,0,3,26,0,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = [f"Dialogue: 2,{_t(0)},{_t(3.4)},Title,,0,0,0,,{{\\fad(150,300)}}{rl}{_clean(story['title'])}{rl}"]
+    handle = story.get("watermark")
+    if handle:
+        ev.append(f"Dialogue: 5,{_t(0)},{_t(total)},Mark,,0,0,0,,{handle}")
     if parts > 1:
         badge = f"{rl}قسط {part}{rl}" if urdu else f"PART {part} OF {parts}"
         ev.append(f"Dialogue: 3,{_t(0)},{_t(3.4)},Badge,,0,0,0,,{{\\fad(150,300)}}{badge}")
