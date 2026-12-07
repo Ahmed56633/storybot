@@ -9,12 +9,12 @@ language: urdu            # urdu | english
 channel:
   name: "Urdu Kahani Chaupal"
   name_urdu: "اردو کہانی چوپال"
-  handle: "@KahaniChaupal"
-  watermark: true             # small @KahaniChaupal on the video
+  handle: "@UrduKahaniChaupal"
+  watermark: true             # small @UrduKahaniChaupal on the video
   # always added to every post (from vidIQ search data: high searches, low competition)
   keywords: [urdu kahani, urdu kahaniyan, sabaq amoz kahani, urdu moral story, emotional urdu kahani,
-             urdu story, kahaniyan, moral stories in urdu, kahani chaupal]
-  hashtags: ["#urdukahani", "#urdukahaniyan", "#sabaqamozkahani", "#urdumoralstory", "#kahanichaupal"]
+             urdu story, kahaniyan, moral stories in urdu, urdu kahani chaupal, kahani chaupal]
+  hashtags: ["#urdukahani", "#urdukahaniyan", "#sabaqamozkahani", "#urdumoralstory", "#urdukahanichaupal"]
 
 # Length is decided by each story (short / medium / long). Shorts can be at most 3 minutes;
 # a story that needs more is split into parts.
