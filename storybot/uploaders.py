@@ -1,0 +1,202 @@
+"""Uploads the finished short to YouTube, Facebook, Instagram and TikTok using their official free APIs."""
+import os
+import time
+
+import requests
+
+
+def display_title(story):
+    t = story["title"]
+    if story.get("parts", 1) > 1:
+        t = f"{t} (Part {story['part']}/{story['parts']})"
+    return t
+
+
+def _caption(story, max_len=2000, with_title=True):
+    tags = " ".join(story.get("hashtags", [])[:12])
+    parts = [display_title(story)] if with_title else []
+    moral = story.get("moral", "") if story.get("part", 1) == story.get("parts", 1) else ""
+    parts += [story.get("description", ""), f"Moral: {moral}" if moral else "",
+              "Original story. Pictures, voices and music made with AI.", tags]
+    return "\n\n".join(p for p in parts if p)[:max_len]
+
+
+# ---------------- YouTube ----------------
+
+def youtube(video, story, cfg):
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+
+    creds = Credentials(
+        None,
+        refresh_token=os.environ["YT_REFRESH_TOKEN"],
+        client_id=os.environ["YT_CLIENT_ID"],
+        client_secret=os.environ["YT_CLIENT_SECRET"],
+        token_uri="https://oauth2.googleapis.com/token",
+        scopes=["https://www.googleapis.com/auth/youtube.upload"],
+    )
+    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    title = display_title(story)[:90]
+    if "#shorts" not in title.lower():
+        title = f"{title} #shorts"[:100]
+    body = {
+        "snippet": {
+            "title": title,
+            "description": _caption(story, 4900, with_title=False),
+            "tags": story.get("tags", [])[:15],
+            "categoryId": "24",  # Entertainment
+            "defaultLanguage": "en",
+            "defaultAudioLanguage": "en",
+        },
+        "status": {
+            "privacyStatus": cfg.get("youtube_privacy", "private"),
+            "selfDeclaredMadeForKids": False,
+            "containsSyntheticMedia": True,  # honest AI label (YouTube policy)
+        },
+    }
+    media = MediaFileUpload(video, mimetype="video/mp4", chunksize=-1, resumable=True)
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
+    resp = None
+    while resp is None:
+        _, resp = req.next_chunk()
+    return f"https://youtube.com/shorts/{resp['id']}"
+
+
+# ---------------- Facebook Page Reels ----------------
+
+def facebook(video, story, cfg):
+    v = cfg.get("graph_version", "v23.0")
+    page = os.environ["FB_PAGE_ID"]
+    token = os.environ["FB_PAGE_TOKEN"]
+    size = os.path.getsize(video)
+
+    r = requests.post(f"https://graph.facebook.com/{v}/{page}/video_reels",
+                      data={"upload_phase": "start", "access_token": token}, timeout=60)
+    r.raise_for_status()
+    vid = r.json()["video_id"]
+
+    with open(video, "rb") as f:
+        r = requests.post(f"https://rupload.facebook.com/video-upload/{v}/{vid}",
+                          headers={"Authorization": f"OAuth {token}", "offset": "0",
+                                   "file_size": str(size)},
+                          data=f, timeout=600)
+    r.raise_for_status()
+
+    r = requests.post(f"https://graph.facebook.com/{v}/{page}/video_reels", data={
+        "upload_phase": "finish", "video_id": vid, "access_token": token,
+        "video_state": "PUBLISHED" if cfg.get("facebook_publish", True) else "DRAFT",
+        "title": display_title(story)[:100],
+        "description": _caption(story, 2000),
+    }, timeout=60)
+    r.raise_for_status()
+    return f"https://www.facebook.com/reel/{vid}"
+
+
+# ---------------- Instagram Reels ----------------
+
+def instagram(video, story, cfg):
+    v = cfg.get("graph_version", "v23.0")
+    ig = os.environ["IG_USER_ID"]
+    token = os.environ.get("IG_TOKEN") or os.environ["FB_PAGE_TOKEN"]
+    size = os.path.getsize(video)
+
+    r = requests.post(f"https://graph.facebook.com/{v}/{ig}/media", data={
+        "media_type": "REELS", "upload_type": "resumable",
+        "caption": _caption(story, 2200),
+        "share_to_feed": "true" if cfg.get("instagram_share_to_feed", True) else "false",
+        "access_token": token,
+    }, timeout=60)
+    r.raise_for_status()
+    container = r.json()["id"]
+
+    with open(video, "rb") as f:
+        r = requests.post(f"https://rupload.facebook.com/ig-api-upload/{v}/{container}",
+                          headers={"Authorization": f"OAuth {token}", "offset": "0",
+                                   "file_size": str(size)},
+                          data=f, timeout=600)
+    r.raise_for_status()
+
+    for _ in range(60):  # wait up to ~10 min for Instagram to process
+        s = requests.get(f"https://graph.facebook.com/{v}/{container}",
+                         params={"fields": "status_code,status", "access_token": token},
+                         timeout=30).json()
+        code = s.get("status_code")
+        if code == "FINISHED":
+            break
+        if code in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram processing failed: {s}")
+        time.sleep(10)
+    else:
+        raise RuntimeError("Instagram took too long to process the video")
+
+    r = requests.post(f"https://graph.facebook.com/{v}/{ig}/media_publish",
+                      data={"creation_id": container, "access_token": token}, timeout=60)
+    r.raise_for_status()
+    return f"instagram media {r.json().get('id')}"
+
+
+# ---------------- TikTok ----------------
+
+TT = "https://open.tiktokapis.com/v2"
+
+
+def _tiktok_token():
+    r = requests.post(f"{TT}/oauth/token/", data={
+        "client_key": os.environ["TIKTOK_CLIENT_KEY"],
+        "client_secret": os.environ["TIKTOK_CLIENT_SECRET"],
+        "grant_type": "refresh_token",
+        "refresh_token": os.environ["TIKTOK_REFRESH_TOKEN"],
+    }, headers={"Content-Type": "application/x-www-form-urlencoded"}, timeout=60)
+    r.raise_for_status()
+    data = r.json()
+    if "access_token" not in data:
+        raise RuntimeError(f"TikTok token refresh failed: {data}")
+    return data["access_token"]
+
+
+def tiktok(video, story, cfg):
+    token = _tiktok_token()
+    h = {"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8"}
+    size = os.path.getsize(video)
+
+    info = requests.post(f"{TT}/post/publish/creator_info/query/", headers=h, timeout=60).json()
+    options = info.get("data", {}).get("privacy_level_options", [])
+    privacy = cfg.get("tiktok_privacy", "SELF_ONLY")
+    if options and privacy not in options:
+        privacy = "SELF_ONLY" if "SELF_ONLY" in options else options[0]
+
+    title = f"{display_title(story)} {' '.join(story.get('hashtags', [])[:6])}"[:2200]
+    r = requests.post(f"{TT}/post/publish/video/init/", headers=h, json={
+        "post_info": {
+            "title": title, "privacy_level": privacy,
+            "disable_comment": False, "disable_duet": False, "disable_stitch": False,
+            "is_aigc": True,  # honest AI-generated label
+        },
+        "source_info": {"source": "FILE_UPLOAD", "video_size": size,
+                        "chunk_size": size, "total_chunk_count": 1},
+    }, timeout=60).json()
+    if r.get("error", {}).get("code") not in (None, "ok"):
+        raise RuntimeError(f"TikTok init failed: {r}")
+    publish_id = r["data"]["publish_id"]
+    upload_url = r["data"]["upload_url"]
+
+    with open(video, "rb") as f:
+        up = requests.put(upload_url, data=f, timeout=600, headers={
+            "Content-Type": "video/mp4", "Content-Length": str(size),
+            "Content-Range": f"bytes 0-{size - 1}/{size}"})
+    up.raise_for_status()
+
+    for _ in range(40):
+        s = requests.post(f"{TT}/post/publish/status/fetch/", headers=h,
+                          json={"publish_id": publish_id}, timeout=30).json()
+        status = s.get("data", {}).get("status")
+        if status == "PUBLISH_COMPLETE":
+            return f"tiktok {publish_id} ({privacy})"
+        if status == "FAILED":
+            raise RuntimeError(f"TikTok publish failed: {s}")
+        time.sleep(10)
+    return f"tiktok {publish_id} (still processing, {privacy})"
+
+
+UPLOADERS = {"youtube": youtube, "facebook": facebook, "instagram": instagram, "tiktok": tiktok}

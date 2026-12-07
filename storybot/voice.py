@@ -1,0 +1,228 @@
+"""Voices: a different narrator and a different voice for every character, every story.
+
+Order:
+  1. Kokoro-82M  (open model, Apache 2.0 licence = free for commercial use, runs inside GitHub,
+                  no outside service that can shut down; 28 English voices + voice blending)
+  2. Google Gemini TTS (official API, 30 voices)               - GEMINI_API_KEY
+"""
+import base64
+import os
+import random
+import re
+import subprocess
+import wave
+
+import numpy as np
+import requests
+
+SR = 24000
+
+KOKORO = {
+    ("female", "a"): ["af_heart", "af_bella", "af_nicole", "af_aoede", "af_kore", "af_sarah",
+                      "af_nova", "af_sky", "af_jessica", "af_river", "af_alloy"],
+    ("male", "a"): ["am_michael", "am_fenrir", "am_puck", "am_echo", "am_eric", "am_liam",
+                    "am_onyx", "am_adam"],
+    ("female", "b"): ["bf_emma", "bf_isabella", "bf_alice", "bf_lily"],
+    ("male", "b"): ["bm_george", "bm_fable", "bm_lewis", "bm_daniel"],
+}
+NARRATOR_BEST = {"female": ["af_heart", "af_bella", "bf_emma", "af_nicole"],
+                 "male": ["am_michael", "bm_george", "am_fenrir", "bm_fable", "am_onyx"]}
+GEMINI_VOICES = {
+    "female": ["Zephyr", "Kore", "Leda", "Aoede", "Callirrhoe", "Autonoe", "Despina", "Erinome",
+               "Laomedeia", "Achernar", "Gacrux", "Pulcherrima", "Vindemiatrix", "Sulafat"],
+    "male": ["Puck", "Charon", "Fenrir", "Orus", "Enceladus", "Iapetus", "Umbriel", "Algieba",
+             "Algenib", "Rasalgethi", "Alnilam", "Schedar", "Achird", "Zubenelgenubi", "Sadachbia",
+             "Sadaltager"],
+}
+AGE_STYLE = {  # speed, pitch factor
+    "child": (1.05, 1.18), "teen": (1.04, 1.07), "young adult": (1.0, 1.0),
+    "adult": (0.98, 1.0), "elderly": (0.9, 0.94),
+}
+
+
+# ---------------- casting ----------------
+
+def _pick_voice(gender, used, recent, narrator=False):
+    accent = random.choice(["a", "a", "b"])
+    pool = [v for v in KOKORO[(gender, accent)] if v not in used]
+    if not pool:
+        pool = [v for k, vs in KOKORO.items() if k[0] == gender for v in vs if v not in used]
+    fresh = [v for v in pool if v not in recent] or pool
+    if narrator:
+        best = [v for v in NARRATOR_BEST[gender] if v in fresh]
+        main = random.choice(best or fresh)
+    else:
+        main = random.choice(fresh)
+    accent = main[0]
+    voice = main
+    # blend with a second voice of the same accent -> a brand-new unique voice
+    if random.random() < 0.6:
+        others = [v for v in KOKORO[(gender, accent)] if v != main and v not in used]
+        if others:
+            voice = f"{main},{random.choice(others)}"
+    return voice, accent
+
+
+def cast_voices(story, history_recent, fixed=None):
+    """Returns {speaker_id: {voice, lang, speed, pitch, gemini}} for narrator + every speaking character."""
+    cast = dict(fixed or {})
+    used = {p for c in cast.values() for p in c["voice"].split(",")}
+    gem_used = {c["gemini"] for c in cast.values()}
+    looks = {c["id"]: c for c in story["characters"]}
+    speakers = ["narrator"] + list(dict.fromkeys(s["speaker"] for s in story["segments"]
+                                                 if s["speaker"] != "narrator"))
+    for spk in speakers:
+        if spk in cast:
+            continue
+        if spk == "narrator":
+            gender, age = random.choice(["male", "female"]), "adult"
+        else:
+            c = looks[spk]
+            gender = "female" if c.get("gender", "").lower().startswith("f") else "male"
+            age = c.get("age_group", "adult").lower()
+        voice, lang = _pick_voice(gender, used, history_recent, narrator=spk == "narrator")
+        used.update(voice.split(","))
+        speed, pitch = AGE_STYLE.get(age, (1.0, 1.0))
+        speed *= random.uniform(0.96, 1.04)
+        gpool = [v for v in GEMINI_VOICES[gender] if v not in gem_used]
+        gem = random.choice(gpool or GEMINI_VOICES[gender])
+        gem_used.add(gem)
+        cast[spk] = {"voice": voice, "lang": lang, "speed": round(speed, 3),
+                     "pitch": pitch, "gemini": gem}
+    return cast
+
+
+# ---------------- engines ----------------
+
+_PIPES = {}
+
+
+def _kokoro(text, spec):
+    from kokoro import KPipeline  # loaded only when needed
+    lang = spec["lang"]
+    if lang not in _PIPES:
+        _PIPES[lang] = KPipeline(lang_code=lang, repo_id="hexgrad/Kokoro-82M")
+    pipe = _PIPES[lang]
+    chunks, words, offset = [], [], 0.0
+    for res in pipe(text, voice=spec["voice"], speed=spec["speed"], split_pattern=r"\n+"):
+        audio = res.audio.cpu().numpy() if hasattr(res.audio, "cpu") else np.asarray(res.audio)
+        dur = len(audio) / SR
+        toks = getattr(res, "tokens", None) or []
+        got = [t for t in toks if getattr(t, "start_ts", None) is not None and t.text.strip()
+               and re.search(r"\w", t.text)]
+        if got:
+            for t in got:
+                words.append({"text": t.text, "start": offset + t.start_ts,
+                              "end": offset + (t.end_ts or t.start_ts + 0.2)})
+        else:
+            words += _spread(res.graphemes, offset, dur)
+        chunks.append(audio)
+        offset += dur
+    if not chunks:
+        raise RuntimeError("kokoro produced no audio")
+    return np.concatenate(chunks).astype(np.float32), _merge_punct(words, text)
+
+
+def _gemini_tts(text, spec, cfg):
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        raise RuntimeError("no GEMINI_API_KEY")
+    last = None
+    for model in cfg["voice"]["gemini_tts_models"]:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        r = requests.post(url, headers={"x-goog-api-key": key}, timeout=120, json={
+            "contents": [{"parts": [{"text": f"Read this like an audiobook storyteller: {text}"}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
+                "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": spec["gemini"]}}}},
+        })
+        if r.status_code == 200:
+            b64 = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]
+            pcm = np.frombuffer(base64.b64decode(b64), dtype=np.int16).astype(np.float32) / 32768
+            return pcm, _spread(text, 0.0, len(pcm) / SR)
+        last = f"{model}: {r.status_code} {r.text[:150]}"
+    raise RuntimeError(last)
+
+
+def _spread(text, offset, dur):
+    """Estimate word timings when the engine gives none."""
+    ws = text.split()
+    if not ws:
+        return []
+    total = sum(len(w) + 2 for w in ws)
+    t, out = offset + 0.05, []
+    usable = max(dur - 0.1, 0.1)
+    for w in ws:
+        d = usable * (len(w) + 2) / total
+        out.append({"text": w, "start": t, "end": t + d * 0.92})
+        t += d
+    return out
+
+
+def _merge_punct(words, text):
+    """Kokoro gives punctuation as separate tokens; glue it back so captions read naturally."""
+    out = []
+    for w in words:
+        if out and not re.search(r"\w", w["text"]):
+            out[-1]["text"] += w["text"]
+        else:
+            out.append(dict(w))
+    return out
+
+
+def _pitch(audio, factor, tmp):
+    if abs(factor - 1.0) < 0.01:
+        return audio
+    a, b = tmp + "_in.wav", tmp + "_out.wav"
+    _write(a, audio)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", a, "-af",
+                    f"asetrate={int(SR * factor)},aresample={SR},atempo={1 / factor:.4f}", b], check=True)
+    with wave.open(b) as w:
+        out = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+    return out
+
+
+def _write(path, audio):
+    pcm = (np.clip(audio, -1, 1) * 32767).astype(np.int16)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(pcm.tobytes())
+
+
+# ---------------- whole story ----------------
+
+def make_voice(story, cast, cfg, out_path):
+    """Speaks every segment with its speaker's voice. Returns (words, segment_times)."""
+    audio_parts, words, seg_times = [], [], []
+    t = 0.25
+    audio_parts.append(np.zeros(int(SR * 0.25), dtype=np.float32))
+    engine_used = set()
+    prev = None
+    for i, seg in enumerate(story["segments"]):
+        spec = cast[seg["speaker"]]
+        try:
+            audio, w = _kokoro(seg["text"], spec)
+            engine_used.add("Kokoro")
+        except Exception as e:  # noqa: BLE001
+            print(f"  Kokoro failed ({str(e)[:100]}), using Gemini TTS")
+            audio, w = _gemini_tts(seg["text"], spec, cfg)
+            engine_used.add("Gemini TTS")
+        audio = _pitch(audio, spec["pitch"], out_path + f".seg{i}")
+        peak = np.max(np.abs(audio)) or 1
+        audio = audio / peak * 0.89
+        gap = 0.18 if seg["speaker"] == prev else 0.42
+        if i:
+            audio_parts.append(np.zeros(int(SR * gap), dtype=np.float32))
+            t += gap
+        dur = len(audio) / SR
+        for x in w:
+            words.append({"text": x["text"], "start": t + x["start"], "end": t + x["end"],
+                          "speaker": seg["speaker"]})
+        seg_times.append({"start": t, "end": t + dur, "scene": seg["scene"], "speaker": seg["speaker"]})
+        audio_parts.append(audio)
+        t += dur
+        prev = seg["speaker"]
+    _write(out_path, np.concatenate(audio_parts))
+    print(f"  voices: {', '.join(f'{k}={v['voice']}' for k, v in cast.items())} ({'/'.join(engine_used)})")
+    return words, seg_times

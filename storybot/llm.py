@@ -1,0 +1,96 @@
+"""Text AI with automatic backup.
+
+Order (first one that works is used):
+  1. Google Gemini            (official, free tier)          - GEMINI_API_KEY
+  2. GitHub Models (OpenAI)   (official, free in Actions)    - GITHUB_TOKEN (automatic)
+  3. Groq (Llama / GPT-OSS)   (official, free tier, optional)- GROQ_API_KEY
+"""
+import json
+import os
+import re
+import time
+
+import requests
+
+
+def _gemini(prompt, cfg):
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        raise RuntimeError("no GEMINI_API_KEY")
+    last = None
+    for model in cfg["llm"]["gemini_models"]:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        r = requests.post(url, headers={"x-goog-api-key": key}, timeout=180, json={
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 1.0, "responseMimeType": "application/json"},
+        })
+        if r.status_code == 200:
+            return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+        last = f"{model}: {r.status_code} {r.text[:200]}"
+    raise RuntimeError(last)
+
+
+def _openai_style(url, key, model, prompt):
+    r = requests.post(url, timeout=180, headers={"Authorization": f"Bearer {key}"}, json={
+        "model": model,
+        "temperature": 1.0,
+        "response_format": {"type": "json_object"},
+        "messages": [
+            {"role": "system", "content": "You are a professional short-story writer. Reply with JSON only."},
+            {"role": "user", "content": prompt},
+        ],
+    })
+    if r.status_code != 200:
+        raise RuntimeError(f"{model}: {r.status_code} {r.text[:200]}")
+    return r.json()["choices"][0]["message"]["content"]
+
+
+def _github(prompt, cfg):
+    key = os.environ.get("GITHUB_TOKEN")
+    if not key:
+        raise RuntimeError("no GITHUB_TOKEN")
+    last = None
+    for model in cfg["llm"]["github_models"]:
+        try:
+            return _openai_style("https://models.github.ai/inference/chat/completions", key, model, prompt)
+        except Exception as e:  # noqa: BLE001
+            last = e
+    raise RuntimeError(last)
+
+
+def _groq(prompt, cfg):
+    key = os.environ.get("GROQ_API_KEY")
+    if not key:
+        raise RuntimeError("no GROQ_API_KEY")
+    last = None
+    for model in cfg["llm"]["groq_models"]:
+        try:
+            return _openai_style("https://api.groq.com/openai/v1/chat/completions", key, model, prompt)
+        except Exception as e:  # noqa: BLE001
+            last = e
+    raise RuntimeError(last)
+
+
+PROVIDERS = [("Gemini", _gemini), ("GitHub Models", _github), ("Groq", _groq)]
+
+
+def _parse(text):
+    text = text.strip()
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
+    start, end = text.find("{"), text.rfind("}")
+    return json.loads(text[start:end + 1])
+
+
+def ask_json(prompt, cfg, rounds=2):
+    """Ask the text AI for JSON. Tries every provider, twice, before giving up."""
+    errors = []
+    for rnd in range(rounds):
+        for name, fn in PROVIDERS:
+            try:
+                data = _parse(fn(prompt, cfg))
+                print(f"  text AI: {name}")
+                return data
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"{name}: {str(e)[:160]}")
+        time.sleep(30 * (rnd + 1))
+    raise RuntimeError("All text AI providers failed:\n" + "\n".join(errors))

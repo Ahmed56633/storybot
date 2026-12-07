@@ -1,0 +1,143 @@
+# ============================================================
+#  StoryBot settings - change these anytime, no coding needed
+# ============================================================
+
+language: English
+
+# Spoken words per video (~130 words = about 50-55 seconds)
+words_per_video: 130
+
+# Pictures per video
+scenes_per_video: 8
+
+# Series: some stories come in parts (Part 1, Part 2, ...) with the SAME characters,
+# voices, place and look. A new story always gets everything new.
+series:
+  chance: 0.35        # 35% of new stories become a series
+  min_parts: 2
+  max_parts: 4
+
+# Posting times - different every day, like a real person.
+# Each slot is a time window (Pakistan time). The bot posts at a random minute and second
+# inside each window, so no two days look the same. 3 day + 3 night videos.
+schedule:
+  utc_offset_hours: 5
+  slots:                       # start (PKT) and window length in minutes
+    - {start: "08:30", minutes: 210}   # morning   08:30 - 12:00
+    - {start: "12:00", minutes: 210}   # afternoon 12:00 - 15:30
+    - {start: "15:30", minutes: 240}   # evening   15:30 - 19:30
+    - {start: "19:30", minutes: 180}   # night     19:30 - 22:30
+    - {start: "22:30", minutes: 180}   # late      22:30 - 01:30
+    - {start: "01:30", minutes: 180}   # very late 01:30 - 04:30
+  safety_margin_minutes: 45    # time kept free at the end of a window for making + uploading
+  platform_gap_minutes: [2, 14]  # random wait between posting to each platform
+
+# Where to upload. Set false to switch a platform off.
+platforms:
+  youtube: true
+  facebook: true
+  instagram: true
+  tiktok: false        # turn on after your TikTok app is set up
+
+# Who can see new uploads.
+#   YouTube: public | unlisted | private
+#   TikTok:  SELF_ONLY until TikTok approves (audits) your app, then PUBLIC_TO_EVERYONE
+youtube_privacy: private      # change to public after checking your first few videos
+tiktok_privacy: SELF_ONLY
+facebook_publish: true        # false = saves as draft on your Page
+instagram_share_to_feed: true
+
+# Text AI models, tried in order (all official APIs)
+llm:
+  gemini_models: [gemini-flash-latest, gemini-3.8-flash, gemini-3.5-flash]
+  github_models: [openai/gpt-4.1, openai/gpt-4.1-mini]
+  groq_models: [openai/gpt-oss-120b, llama-3.3-70b-versatile]
+
+images:
+  gemini_image_models: [gemini-3.1-flash-image, gemini-2.5-flash-image]
+
+voice:
+  gemini_tts_models: [gemini-3.8-flash-tts, gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts]
+
+# Meta Graph API version (Facebook + Instagram)
+graph_version: v23.0
+
+# Background music is composed fresh by code for every video (no copyright risk)
+music_volume: 0.14
+
+# Variety pools - every video gets a random mix, and past stories are never repeated
+genres:
+  - moral fable
+  - family drama
+  - kindness and its reward
+  - greed and its price
+  - friendship and betrayal
+  - rags to riches
+  - honesty test
+  - mystery with a moral twist
+  - wise old teacher
+  - karma comes back
+  - courage against the odds
+  - forgiveness
+  - patience pays off
+  - pride before a fall
+  - unexpected hero
+  - sacrifice for family
+  - a secret revealed
+  - second chances
+  - jealousy and its lesson
+  - loyalty of an animal
+
+settings:
+  - small desert village
+  - busy modern city
+  - mountain village in winter
+  - fishing town by the sea
+  - royal palace in an ancient kingdom
+  - farm in the countryside
+  - old bazaar full of shops
+  - school and its playground
+  - hospital at night
+  - train journey across the country
+  - forest at the edge of a town
+  - riverside village during monsoon
+  - small roadside tea stall
+  - rich family's mansion
+  - island community
+  - snowy northern town
+  - busy airport
+  - old library
+  - construction site in a growing city
+  - caravan crossing the desert
+
+eras:
+  - present day
+  - 1990s
+  - 1970s
+  - 1950s
+  - medieval times
+  - ancient times
+  - early 1900s
+
+visual_styles:
+  - cinematic photorealistic film still, dramatic lighting, 35mm lens, rich detail
+  - cinematic photorealistic film still, golden hour warm light, shallow depth of field
+  - cinematic photorealistic film still, moody blue night lighting, soft haze
+  - cinematic photorealistic film still, soft natural daylight, muted earthy colors
+  - hyperrealistic film still, high contrast, deep shadows, rich colors
+  - cinematic photorealistic film still, overcast diffused light, emotional atmosphere
+
+# Colour grades (ffmpeg) - one picked per video
+looks:
+  - "eq=contrast=1.06:saturation=1.08:gamma=0.98"
+  - "eq=contrast=1.08:saturation=0.95,colorbalance=rs=0.04:bs=-0.04"
+  - "eq=contrast=1.05:saturation=1.05,colorbalance=rs=-0.03:bs=0.05"
+  - "eq=contrast=1.1:saturation=1.0:brightness=-0.02"
+
+caption_colors:      # highlight colours (ASS BGR hex)
+  - "00D7FF"         # yellow
+  - "00FF7F"         # green
+  - "FFC000"         # light blue
+  - "7F7FFF"         # pink
+  - "00A5FF"         # orange
+  - "FF66CC"         # purple
