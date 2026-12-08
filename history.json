@@ -111,10 +111,27 @@
    "uploads": {
     "youtube": "https://youtube.com/shorts/kL_ZoTQKZGg"
    }
+  },
+  {
+   "date": "2026-12-08T16:05+00:00",
+   "title": "رات کے ہسپتال میں سچائی کا امتحان",
+   "moral": "سچائی کے راستے پر ہر قدم پر رحمت ملتی ہے",
+   "names": [
+    "ڈاکٹر سائرہ",
+    "نرس فائزہ"
+   ],
+   "place": "Shifa General Hospital, a dimly lit government hospital corridor at night",
+   "genre": "test of honesty: someone finds money or a valuable thing and chooses honesty",
+   "setting": "government hospital at night",
+   "voices": [
+    "ur-IN-GulNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {}
   }
  ],
  "neurons": {
   "2026-12-07": 8080,
-  "2026-12-08": 0
+  "2026-12-08": 1440
  }
 }
