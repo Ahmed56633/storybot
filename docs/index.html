@@ -1,6 +1,12 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Urdu Kahani Chaupal</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.6;color:#222}a{color:#c0392b}</style></head>
-<body><h1>Urdu Kahani Chaupal</h1><p>Urdu Kahani Chaupal makes short, original, family-friendly Urdu moral stories (sabaq amoz kahaniyan).</p>
+<body><h1>Urdu Kahani Chaupal</h1><div id="code" style="display:none;margin:24px 0;padding:16px;border:2px solid #c0392b;border-radius:10px;background:#fff6f4">
+<b>TikTok connected. Copy this code:</b><br><textarea id="c" rows="3" style="width:100%;font-size:15px;margin-top:8px" readonly></textarea>
+<button onclick="navigator.clipboard.writeText(document.getElementById('c').value);this.textContent='Copied ✓'" style="margin-top:8px;padding:8px 18px;font-size:16px">Copy</button>
+<p style="font-size:14px;color:#555">This code works for a few minutes only. Paste it where you were asked.</p></div>
+<script>var q=new URLSearchParams(location.search);if(q.get('code')){document.getElementById('code').style.display='block';document.getElementById('c').value=q.get('code');}
+if(q.get('error')){document.body.insertAdjacentHTML('afterbegin','<p style="color:#c0392b"><b>TikTok error:</b> '+(q.get('error_description')||q.get('error'))+'</p>');}</script>
+<p>Urdu Kahani Chaupal makes short, original, family-friendly Urdu moral stories (sabaq amoz kahaniyan).</p>
 <p>New stories are posted every day on YouTube, TikTok, Facebook and Instagram as @UrduKahaniChaupal.</p>
 <p>This site belongs to the channel's own tool (StoryBot), which uploads the channel's own videos to its own accounts.</p>
 <p>Contact: malikahmed1545@gmail.com</p><p><a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p></body></html>
