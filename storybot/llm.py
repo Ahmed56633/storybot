@@ -30,7 +30,7 @@ def _gemini(prompt, cfg):
     raise RuntimeError(last)
 
 
-def _openai_style(url, key, model, prompt, json_mode=True, max_tokens=None, extra_headers=None):
+def _openai_style(url, key, model, prompt, json_mode=True, max_tokens=None, extra_headers=None, extra_body=None):
     body = {
         "model": model,
         "temperature": 1.0,
@@ -43,6 +43,7 @@ def _openai_style(url, key, model, prompt, json_mode=True, max_tokens=None, extr
         body["response_format"] = {"type": "json_object"}
     if max_tokens:
         body["max_tokens"] = max_tokens
+    body.update(extra_body or {})
     headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
     headers.update(extra_headers or {})
     r = requests.post(url, timeout=180, headers=headers, json=body)
@@ -78,17 +79,54 @@ def _github(prompt, cfg):
     raise RuntimeError(" | ".join(errors))
 
 
+_GROQ_SKIP = ("whisper", "guard", "tts", "orpheus", "compound", "safeguard", "prompt-guard", "playai")
+_GROQ_LIKE = ("gpt-oss", "kimi", "qwen", "llama-4", "deepseek", "mistral", "llama")
+_GROQ_LIVE = {}
+
+
+def _groq_models(cfg, key):
+    """Configured models that still exist, then any other big chat model Groq offers now
+    (Groq retires models often, so we never depend on one name)."""
+    if "list" not in _GROQ_LIVE:
+        try:
+            r = requests.get("https://api.groq.com/openai/v1/models", timeout=30,
+                             headers={"Authorization": f"Bearer {key}"})
+            _GROQ_LIVE["list"] = [m["id"] for m in r.json().get("data", [])] if r.status_code == 200 else []
+        except Exception:  # noqa: BLE001
+            _GROQ_LIVE["list"] = []
+    live = _GROQ_LIVE["list"]
+    wanted = cfg["llm"]["groq_models"]
+    if not live:
+        return wanted
+    out = [m for m in wanted if m in live]
+    extra = [m for m in live if m not in out and any(k in m for k in _GROQ_LIKE)
+             and not any(k in m for k in _GROQ_SKIP)]
+    return out + sorted(extra, key=lambda m: [k in m for k in _GROQ_LIKE].index(True))
+
+
 def _groq(prompt, cfg):
     key = os.environ.get("GROQ_API_KEY")
     if not key:
         raise RuntimeError("no GROQ_API_KEY")
-    last = None
-    for model in cfg["llm"]["groq_models"]:
-        try:
-            return _openai_style("https://api.groq.com/openai/v1/chat/completions", key, model, prompt)
-        except Exception as e:  # noqa: BLE001
-            last = e
-    raise RuntimeError(last)
+    errors = []
+    for model in _groq_models(cfg, key):
+        extra = {"reasoning_effort": "low"} if "gpt-oss" in model else None
+        for attempt in range(2):
+            try:
+                return _openai_style("https://api.groq.com/openai/v1/chat/completions", key, model, prompt,
+                                     max_tokens=6000, extra_body=extra)
+            except Exception as e:  # noqa: BLE001
+                msg = str(e)
+                m = re.search(r"try again in (?:(\d+)m)?([\d.]+)s", msg)
+                if attempt == 0 and " 429 " in msg and m:
+                    wait = int(m.group(1) or 0) * 60 + float(m.group(2))
+                    if wait <= 75:
+                        print(f"  Groq {model} busy, waiting {wait:.0f}s")
+                        time.sleep(wait + 2)
+                        continue
+                errors.append(msg[:160])
+                break
+    raise RuntimeError(" | ".join(errors) or "no Groq model available")
 
 
 def _cloudflare(prompt, cfg):

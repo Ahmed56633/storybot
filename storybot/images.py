@@ -6,8 +6,12 @@ Order (first one that works is used, per picture):
   2. Google Gemini image (Nano Banana)          (official, works if your Gemini account has image quota)
   3. Hugging Face - FLUX.1 schnell              (official, small free monthly credit)       - HF_TOKEN
   4. Cloudflare Workers AI - FLUX.1 schnell     (official, square picture cropped to 9:16)
+  5. Pollinations (free, no key, one picture every ~46 s, small logo is cropped away)
+When a free daily quota is used up, that provider is skipped for the rest of the run.
 """
 import base64
+import random
+import urllib.parse
 import io
 import re
 import os
@@ -38,16 +42,28 @@ def _png512(path):
     return buf.getvalue()
 
 
+OUT = set()  # providers whose free daily quota is finished in this run
+
+
+def _cf_check(r):
+    if r.status_code == 200:
+        return
+    if r.status_code == 429 and "daily free allocation" in r.text:
+        OUT.add("cloudflare")
+    raise RuntimeError(f"{r.status_code} {r.text[:200]}")
+
+
 def cf_klein(prompt, refs, cfg):
     if not os.environ.get("CF_API_TOKEN"):
         raise RuntimeError("no CF_API_TOKEN")
+    if "cloudflare" in OUT:
+        raise RuntimeError("free daily quota used up")
     files = {"prompt": (None, prompt[:2000]), "width": (None, str(W)), "height": (None, str(H))}
     for i, path in enumerate(refs[:4]):
         files[f"input_image_{i}"] = (f"ref{i}.png", _png512(path), "image/png")
     r = requests.post(_cf_url("@cf/black-forest-labs/flux-2-klein-4b"), headers=_cf_headers(),
                       files=files, timeout=180)
-    if r.status_code != 200:
-        raise RuntimeError(f"{r.status_code} {r.text[:200]}")
+    _cf_check(r)
     return base64.b64decode(r.json()["result"]["image"])
 
 
@@ -55,6 +71,8 @@ def gemini_image(prompt, refs, cfg):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise RuntimeError("no GEMINI_API_KEY")
+    if "gemini" in OUT:
+        raise RuntimeError("no free Gemini image quota")
     parts = [{"inline_data": {"mime_type": "image/png", "data": base64.b64encode(_png512(p)).decode()}}
              for p in refs[:3]]
     parts.append({"text": prompt})
@@ -71,6 +89,9 @@ def gemini_image(prompt, refs, cfg):
                 if data:
                     return base64.b64decode(data["data"])
         last = f"{model}: {r.status_code} {r.text[:150]}"
+        if r.status_code in (403, 429) and "free tier" in r.text.lower():
+            OUT.add("gemini")
+            break
     raise RuntimeError(last)
 
 
@@ -90,10 +111,11 @@ def hf_flux(prompt, refs, cfg):
 def cf_schnell(prompt, refs, cfg):
     if not os.environ.get("CF_API_TOKEN"):
         raise RuntimeError("no CF_API_TOKEN")
+    if "cloudflare" in OUT:
+        raise RuntimeError("free daily quota used up")
     r = requests.post(_cf_url("@cf/black-forest-labs/flux-1-schnell"), headers=_cf_headers(),
                       json={"prompt": prompt[:2000], "steps": 8}, timeout=180)
-    if r.status_code != 200:
-        raise RuntimeError(f"{r.status_code} {r.text[:200]}")
+    _cf_check(r)
     im = Image.open(io.BytesIO(base64.b64decode(r.json()["result"]["image"]))).convert("RGB")
     # square -> 9:16 centre crop
     w, h = im.size
@@ -104,10 +126,43 @@ def cf_schnell(prompt, refs, cfg):
     return buf.getvalue()
 
 
+_POLL = {"last": 0.0}
+
+
+def pollinations(prompt, refs, cfg):
+    """Free public endpoint: no key, one request at a time, at least 45 s apart, logo in a corner."""
+    pw, ph = 576, 1024  # 9:16 inside the free 768x768 pixel budget
+    url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:900], safe="")
+           + f"?width={pw}&height={ph}&seed={random.randint(1, 2_000_000_000)}")
+    for attempt in range(3):
+        wait = _POLL["last"] + 47 - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        try:
+            r = requests.get(url, timeout=300)
+        finally:
+            _POLL["last"] = time.time()
+        if r.status_code == 200 and r.headers.get("content-type", "").startswith("image"):
+            break
+        if r.status_code in (402, 429, 502, 503, 504):
+            time.sleep(min(int(r.headers.get("Retry-After", "50") or 50), 120))
+            continue
+        raise RuntimeError(f"{r.status_code} {r.text[:150]}")
+    else:
+        raise RuntimeError(f"{r.status_code} {r.text[:150]}")
+    im = Image.open(io.BytesIO(r.content)).convert("RGB")
+    w, h = im.size  # cut the edges so the small corner logo is gone, keep 9:16
+    im = im.crop((int(w * 0.04), int(h * 0.04), int(w * 0.96), int(h * 0.96))).resize((W, H), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=95)
+    return buf.getvalue()
+
+
 USED = {"cloudflare_images": 0}
 
 PROVIDERS = [("Cloudflare FLUX.2 klein", cf_klein), ("Gemini image", gemini_image),
-             ("Hugging Face FLUX", hf_flux), ("Cloudflare FLUX.1 schnell", cf_schnell)]
+             ("Hugging Face FLUX", hf_flux), ("Cloudflare FLUX.1 schnell", cf_schnell),
+             ("Pollinations", pollinations)]
 
 
 def _is_valid(data):

@@ -237,9 +237,12 @@ def _polish(story, cfg):
 
 def _ask_story(prompt, cfg, max_scenes, tries=3):
     last = None
-    for _ in range(tries):
+    for t in range(tries):
         try:
             story = _clean(ask_json(prompt, cfg), cfg, max_scenes)
+            want = cfg["lengths"].get(story.get("length"), {}).get("words", [0])[0]
+            if t < tries - 1 and story["words"] < want * 0.7:
+                raise ValueError(f"story shorter than its length ({story['words']} of {want}+ words)")
             return _clean(_polish(story, cfg), cfg, max_scenes)
         except ValueError as e:
             last = e
