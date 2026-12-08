@@ -91,6 +91,26 @@
     "ur-PK-UzmaNeural"
    ],
    "uploads": {}
+  },
+  {
+   "date": "2026-12-08T12:20+00:00",
+   "title": "غرور کی دھوپ اور حلیمہ کی چھاؤں",
+   "moral": "سبق: غرور کے سائے میں انسان خود کو کھو دیتا ہے",
+   "names": [
+    "نواب ظفر",
+    "حلیمہ"
+   ],
+   "place": "قبرستانی شہر - شاندار گنبد اور مناروں سے گھرا پرانی شہر",
+   "genre": "pride before a fall: an arrogant rich person loses everything and is helped by the one they mocked",
+   "setting": "ancient city with domes and minarets",
+   "voices": [
+    "ur-IN-GulNeural",
+    "ur-IN-SalmanNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "youtube": "https://youtube.com/shorts/kL_ZoTQKZGg"
+   }
   }
  ],
  "neurons": {
