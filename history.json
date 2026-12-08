@@ -128,6 +128,24 @@
     "ur-PK-UzmaNeural"
    ],
    "uploads": {}
+  },
+  {
+   "date": "2026-12-08T19:16+00:00",
+   "title": "چمکدار ڈبّی اور سچائی کا امتحان",
+   "moral": "سچائی سے دلوں میں خوشی اور اطمینان رہتا ہے",
+   "names": [
+    "حسین",
+    "بابو جان"
+   ],
+   "place": "Mahi Darya Village - a colorful fishing hamlet by the sea",
+   "genre": "test of honesty: someone finds money or a valuable thing and chooses honesty",
+   "setting": "fishing village by the sea",
+   "voices": [
+    "ur-IN-GulNeural",
+    "ur-IN-SalmanNeural",
+    "ur-PK-AsadNeural"
+   ],
+   "uploads": {}
   }
  ],
  "neurons": {
