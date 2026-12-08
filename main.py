@@ -138,8 +138,8 @@ def main():
                         os.path.join(out_dir, "short.mp4"))
 
     results = {}
-    if args.no_upload:
-        print("5/5 Skipping uploads (--no-upload)")
+    if args.no_upload or not cfg.get("upload_enabled", True):
+        print("5/5 Skipping uploads (--no-upload or upload_enabled: false)")
     else:
         print("5/5 Uploading...")
         need = {"youtube": "YT_REFRESH_TOKEN", "facebook": "FB_PAGE_TOKEN", "instagram": "IG_USER_ID",

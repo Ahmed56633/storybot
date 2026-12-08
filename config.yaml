@@ -5,6 +5,9 @@
 
 language: urdu            # urdu | english
 
+# Uploads paused until every account is connected. Set to true to start posting.
+upload_enabled: false
+
 # Channel branding + SEO (same name on YouTube, Facebook, Instagram, TikTok)
 channel:
   name: "Urdu Kahani Chaupal"
