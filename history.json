@@ -202,11 +202,144 @@
     "ur-PK-AsadNeural"
    ],
    "uploads": {}
+  },
+  {
+   "date": "2026-12-09T19:01+00:00",
+   "title": "سرسوں کے کھیتوں میں چھپی خاندانی کہانی (Part 1/3)",
+   "moral": "سبق: سچائی کے بغیر کوئی ورثہ باقی نہیں رہتا",
+   "names": [
+    "بابا رنجیت",
+    "سُرگندھ",
+    "عارف",
+    "مونا",
+    "دادی"
+   ],
+   "place": "Khetiwan Village – mustard fields surrounding a modest mud house",
+   "genre": "family drama: saas-bahu, sons and parents, siblings, an inheritance test, a secret in the family",
+   "setting": "small village in Punjab with mustard fields",
+   "voices": [
+    "ur-IN-GulNeural",
+    "ur-IN-SalmanNeural",
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {}
   }
  ],
  "neurons": {
   "2026-12-07": 8080,
   "2026-12-08": 1440,
-  "2026-12-09": 3440
+  "2026-12-09": 4560
+ },
+ "active_series": {
+  "id": "722e394e",
+  "title": "سرسوں کے کھیتوں میں چھپی خاندانی کہانی",
+  "title_roman": "Sarson ke Khetoun Mein Chupi Khandani Kahani",
+  "parts": 3,
+  "next_part": 2,
+  "place": "Khetiwan Village – mustard fields surrounding a modest mud house",
+  "outline": "Part 1: رازدار طومار اور خاندانی جھگڑا؛ Part 2: چھپی ہوئی ڈبے کی کھولائی اور سچائی کا سامنا؛ Part 3: سچائی کی روشنی میں خاندان کا اتحاد اور ورثے کا صحیح فیصلہ۔",
+  "characters": [
+   {
+    "id": "c1",
+    "name": "بابا رنجیت",
+    "name_roman": "Baba Ranjit",
+    "gender": "male",
+    "age_group": "elderly",
+    "look": "white beard, tanned skin, kurta pajama, sturdy build"
+   },
+   {
+    "id": "c2",
+    "name": "سُرگندھ",
+    "name_roman": "SurGandh",
+    "gender": "female",
+    "age_group": "adult",
+    "look": "dark hair in bun, warm complexion, dupatta over shalwar kameez"
+   },
+   {
+    "id": "c3",
+    "name": "عارف",
+    "name_roman": "Aref",
+    "gender": "male",
+    "age_group": "young adult",
+    "look": "short hair, light brown skin, simple shirt"
+   },
+   {
+    "id": "c4",
+    "name": "مونا",
+    "name_roman": "Mona",
+    "gender": "female",
+    "age_group": "young adult",
+    "look": "long hair, fair skin, colorful kurti"
+   },
+   {
+    "id": "c5",
+    "name": "دادی",
+    "name_roman": "Dadi",
+    "gender": "female",
+    "age_group": "elderly",
+    "look": "grey hair, soft eyes, modest sari"
+   }
+  ],
+  "cast": {
+   "narrator": {
+    "engine": "edge",
+    "voice": "ur-PK-AsadNeural",
+    "pitch_hz": 0,
+    "speed": 0.994,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Puck"
+   },
+   "c2": {
+    "engine": "edge",
+    "voice": "ur-PK-UzmaNeural",
+    "pitch_hz": 0,
+    "speed": 0.954,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Kore"
+   },
+   "c3": {
+    "engine": "edge",
+    "voice": "ur-IN-SalmanNeural",
+    "pitch_hz": 0,
+    "speed": 0.993,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Puck"
+   },
+   "c4": {
+    "engine": "edge",
+    "voice": "ur-IN-GulNeural",
+    "pitch_hz": 0,
+    "speed": 1.02,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Kore"
+   },
+   "c5": {
+    "engine": "edge",
+    "voice": "ur-PK-UzmaNeural",
+    "pitch_hz": -14,
+    "speed": 0.885,
+    "pitch": 0.94,
+    "lang": "ur",
+    "gemini": "Kore"
+   }
+  },
+  "genre": "family drama: saas-bahu, sons and parents, siblings, an inheritance test, a secret in the family",
+  "setting": "small village in Punjab with mustard fields",
+  "era": "present day",
+  "style": "colorful Bollywood fantasy CGI style, magical glow, high detail",
+  "summaries": [
+   "A mysterious old envelope reveals a secret clause about inheritance, causing a family clash, and a hidden key appears at the end."
+  ],
+  "refs": {
+   "c2": "series/722e394e/c2.jpg",
+   "c3": "series/722e394e/c3.jpg",
+   "c4": "series/722e394e/c4.jpg",
+   "c5": "series/722e394e/c5.jpg"
+  }
  }
 }
