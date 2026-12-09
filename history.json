@@ -183,96 +183,30 @@
     "ur-PK-AsadNeural"
    ],
    "uploads": {}
+  },
+  {
+   "date": "2026-12-09T16:51+00:00",
+   "title": "جادوئی ڈبّی اور دو دل (Part 2/2)",
+   "moral": "سچائی اور نیکی ہمیشہ جیتتی ہے",
+   "names": [
+    "سارا",
+    "ریحان",
+    "استاد"
+   ],
+   "place": "Rohani School - a modest town school with red bricks and a playground",
+   "genre": "magical moral fable: a magical object or creature tests a kind person and a greedy person",
+   "setting": "school in a small town",
+   "voices": [
+    "ur-IN-GulNeural",
+    "ur-IN-SalmanNeural",
+    "ur-PK-AsadNeural"
+   ],
+   "uploads": {}
   }
  ],
  "neurons": {
   "2026-12-07": 8080,
   "2026-12-08": 1440,
-  "2026-12-09": 2320
- },
- "active_series": {
-  "id": "46a8afde",
-  "title": "جادوئی ڈبّی اور دو دل",
-  "title_roman": "Jadooi Dabbi Aur Do Dil",
-  "parts": 2,
-  "next_part": 2,
-  "place": "Rohani School - a modest town school with red bricks and a playground",
-  "outline": "",
-  "characters": [
-   {
-    "id": "c1",
-    "name": "سارا",
-    "name_roman": "Sara",
-    "gender": "female",
-    "age_group": "teen",
-    "look": "light skin, long black hair in braid, slender, wearing school uniform with navy blazer"
-   },
-   {
-    "id": "c2",
-    "name": "ریحان",
-    "name_roman": "Rehan",
-    "gender": "male",
-    "age_group": "teen",
-    "look": "medium skin, short curly hair, average build, school uniform with green tie"
-   },
-   {
-    "id": "c3",
-    "name": "استاد",
-    "name_roman": "Ustad",
-    "gender": "male",
-    "age_group": "adult",
-    "look": "fair skin, greying beard, glasses, wearing white kurta and black pajama"
-   }
-  ],
-  "cast": {
-   "narrator": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": 0,
-    "speed": 0.963,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Puck"
-   },
-   "c1": {
-    "engine": "edge",
-    "voice": "ur-IN-GulNeural",
-    "pitch_hz": 0,
-    "speed": 1.064,
-    "pitch": 1.07,
-    "lang": "ur",
-    "gemini": "Kore"
-   },
-   "c2": {
-    "engine": "edge",
-    "voice": "ur-IN-SalmanNeural",
-    "pitch_hz": 0,
-    "speed": 1.021,
-    "pitch": 1.07,
-    "lang": "ur",
-    "gemini": "Puck"
-   },
-   "c3": {
-    "engine": "edge",
-    "voice": "ur-IN-SalmanNeural",
-    "pitch_hz": -14,
-    "speed": 0.992,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Puck"
-   }
-  },
-  "genre": "magical moral fable: a magical object or creature tests a kind person and a greedy person",
-  "setting": "school in a small town",
-  "era": "present day",
-  "style": "cinematic photorealistic film still, dramatic lighting, deep shadows, emotional mood",
-  "summaries": [
-   "Sara and Rehan discover a magical box that releases a bird testing their honesty; Sara's kindness is rewarded while Rehan's greed triggers a cliffhanger."
-  ],
-  "refs": {
-   "c1": "series/46a8afde/c1.jpg",
-   "c2": "series/46a8afde/c2.jpg",
-   "c3": "series/46a8afde/c3.jpg"
-  }
+  "2026-12-09": 3440
  }
 }
