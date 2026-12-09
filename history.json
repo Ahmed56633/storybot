@@ -146,10 +146,29 @@
     "ur-PK-AsadNeural"
    ],
    "uploads": {}
+  },
+  {
+   "date": "2026-12-09T07:43+00:00",
+   "title": "گاؤں کا سچائی کا امتحان",
+   "moral": "سچائی سے دلوں میں خوشی اور اطمینان رہتا ہے",
+   "names": [
+    "حسن",
+    "آمنہ"
+   ],
+   "place": "Basantpur – a tiny mustard‑field village with golden waves",
+   "genre": "test of honesty: someone finds money or a valuable thing and chooses honesty",
+   "setting": "small village in Punjab with mustard fields",
+   "voices": [
+    "ur-IN-SalmanNeural",
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {}
   }
  ],
  "neurons": {
   "2026-12-07": 8080,
-  "2026-12-08": 1440
+  "2026-12-08": 1440,
+  "2026-12-09": 1120
  }
 }
