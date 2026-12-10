@@ -268,12 +268,29 @@
     "ur-PK-UzmaNeural"
    ],
    "uploads": {}
+  },
+  {
+   "date": "2026-12-10T16:44+00:00",
+   "title": "سمندری ڈبّے کا راز",
+   "moral": "سبق: سچی محنت اور عزت کبھی بھی چھپی نہیں رہتی",
+   "names": [
+    "سجاد",
+    "نذیر"
+   ],
+   "place": "Miraaz Port - a tiny fishing village with colorful boats and salty breeze",
+   "genre": "hidden identity: a person everyone looked down on turns out to be rich, powerful or important",
+   "setting": "fishing village by the sea",
+   "voices": [
+    "ur-IN-SalmanNeural",
+    "ur-PK-AsadNeural"
+   ],
+   "uploads": {}
   }
  ],
  "neurons": {
   "2026-12-07": 8080,
   "2026-12-08": 1440,
   "2026-12-09": 4560,
-  "2026-12-10": 2800
+  "2026-12-10": 3920
  }
 }
