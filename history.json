@@ -285,12 +285,30 @@
     "ur-PK-AsadNeural"
    ],
    "uploads": {}
+  },
+  {
+   "date": "2026-12-10T19:30+00:00",
+   "title": "بادشاہی اسکول کا غرور اور نیا سیکھا سبق",
+   "moral": "سبق: غرور کے سائے میں انسان خود کو کھو دیتا ہے",
+   "names": [
+    "شاہد",
+    "نازک"
+   ],
+   "place": "Badshahi School – ancient stone courtyard, tall arches, dust‑filled air",
+   "genre": "pride before a fall: an arrogant rich person loses everything and is helped by the one they mocked",
+   "setting": "school in a small town",
+   "voices": [
+    "ur-IN-GulNeural",
+    "ur-IN-SalmanNeural",
+    "ur-PK-AsadNeural"
+   ],
+   "uploads": {}
   }
  ],
  "neurons": {
   "2026-12-07": 8080,
   "2026-12-08": 1440,
   "2026-12-09": 4560,
-  "2026-12-10": 3920
+  "2026-12-10": 5040
  }
 }
