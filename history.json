@@ -338,6 +338,24 @@
     "ur-PK-AsadNeural"
    ],
    "uploads": {}
+  },
+  {
+   "date": "2026-12-11T19:15+00:00",
+   "title": "نور کے جنگل میں غرور کا زوال",
+   "moral": "سبق: غرور کے سائے میں انسان خود کو کھو دیتا ہے۔",
+   "names": [
+    "شاہین",
+    "جِیسی"
+   ],
+   "place": "Jungle-e-Noor - glowing plants illuminate a timeless fairy‑tale forest",
+   "genre": "pride before a fall: an arrogant rich person loses everything and is helped by the one they mocked",
+   "setting": "magical forest with glowing plants",
+   "voices": [
+    "ur-IN-SalmanNeural",
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {}
   }
  ],
  "neurons": {
@@ -345,6 +363,6 @@
   "2026-12-08": 1440,
   "2026-12-09": 4560,
   "2026-12-10": 5040,
-  "2026-12-11": 2400
+  "2026-12-11": 3840
  }
 }
