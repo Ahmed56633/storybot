@@ -321,6 +321,23 @@
     "ur-PK-UzmaNeural"
    ],
    "uploads": {}
+  },
+  {
+   "date": "2026-12-11T16:39+00:00",
+   "title": "سرسوں کے کھیت کا جادوئی چراغ",
+   "moral": "نیکی ہمیشہ انعام پاتی ہے",
+   "names": [
+    "نصیر",
+    "فیاض"
+   ],
+   "place": "Chinar Dehat - a small mustard‑field village with golden waves and a winding mud road",
+   "genre": "magical moral fable: a magical object or creature tests a kind person and a greedy person",
+   "setting": "small village in Punjab with mustard fields",
+   "voices": [
+    "ur-IN-SalmanNeural",
+    "ur-PK-AsadNeural"
+   ],
+   "uploads": {}
   }
  ],
  "neurons": {
@@ -328,6 +345,6 @@
   "2026-12-08": 1440,
   "2026-12-09": 4560,
   "2026-12-10": 5040,
-  "2026-12-11": 960
+  "2026-12-11": 2400
  }
 }
