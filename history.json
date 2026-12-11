@@ -303,12 +303,31 @@
     "ur-PK-AsadNeural"
    ],
    "uploads": {}
+  },
+  {
+   "date": "2026-12-11T07:43+00:00",
+   "title": "ریگستان کا چھپا شہزادہ",
+   "moral": "سچائی اور محنت ہمیشہ اپنی قدر دکھاتی ہے",
+   "names": [
+    "زاہد",
+    "سیدہ"
+   ],
+   "place": "Sahra Deh - a small desert village surrounded by golden dunes",
+   "genre": "hidden identity: a person everyone looked down on turns out to be rich, powerful or important",
+   "setting": "desert village with sand dunes",
+   "voices": [
+    "ur-IN-GulNeural",
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {}
   }
  ],
  "neurons": {
   "2026-12-07": 8080,
   "2026-12-08": 1440,
   "2026-12-09": 4560,
-  "2026-12-10": 5040
+  "2026-12-10": 5040,
+  "2026-12-11": 960
  }
 }
