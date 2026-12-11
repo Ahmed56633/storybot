@@ -1,0 +1,317 @@
+{
+  "story": {
+    "outline": [
+      "1 HOOK: جادوئی جنگل کی روشنی میں امیر شاہین کا گھر بکھر رہا ہے...",
+      "2 SETUP: امیر شاہین، جادوئی جَنگَلِ نور میں رہتا ہے، سب سے زیادہ مال و طاقت چاہتا ہے",
+      "3 CONFLICT: وہ غریب جِیسی کو نیچا دکھاتا ہے جو پھولوں کو بچا رہی ہے",
+      "4 TURN: ایک جادوی جھلک میں اس کی تمام دولت غائب ہو جاتی ہے، اور وہ خود پھنس جاتا ہے",
+      "5 RESULT: جِیسی اس کی مدد کرتی ہے، شاہین اپنی غلطی سمجھتا ہے",
+      "6 MORAL: غرور کا زوال، نیکی کا صلہ"
+    ],
+    "title": "نور کے جنگل میں غرور کا زوال",
+    "title_roman": "Noor ke Jungle mein Ghurur ka Zawal",
+    "length": "medium",
+    "mood": "suspense",
+    "moral": "سبق: غرور کے سائے میں انسان خود کو کھو دیتا ہے۔",
+    "place": "Jungle-e-Noor - glowing plants illuminate a timeless fairy‑tale forest",
+    "characters": [
+      {
+        "id": "c1",
+        "name": "شاہین",
+        "name_roman": "Shahin",
+        "gender": "male",
+        "age_group": "young adult",
+        "look": "olive skin, short black hair, lean build, wearing a golden embroidered kurta and silk turban"
+      },
+      {
+        "id": "c2",
+        "name": "جِیسی",
+        "name_roman": "Jessi",
+        "gender": "female",
+        "age_group": "young adult",
+        "look": "fair skin, long wavy brown hair, modest green shalwar kameez, simple wooden sandals"
+      }
+    ],
+    "scenes": [
+      {
+        "shot": "Wide shot of glowing forest, eerie light, camera pans to a shattered golden mansion",
+        "characters": [],
+        "effect": "sparkle"
+      },
+      {
+        "shot": "Close‑up on Shahin's smug face, arms crossed, golden necklace glinting",
+        "characters": [
+          "c1"
+        ],
+        "effect": "none"
+      },
+      {
+        "shot": "Over‑the‑shoulder of Jessi collecting luminous flowers, gentle smile",
+        "characters": [
+          "c2"
+        ],
+        "effect": "sparkle"
+      },
+      {
+        "shot": "Low angle of Shahin laughing at Jessi, pointing finger",
+        "characters": [
+          "c1"
+        ],
+        "effect": "none"
+      },
+      {
+        "shot": "Close‑up of Jessi's eyes narrowing, shaking head",
+        "characters": [
+          "c2"
+        ],
+        "effect": "none"
+      },
+      {
+        "shot": "Wide shot of a sudden flash, golden coins vanish in air",
+        "characters": [],
+        "effect": "sparkle"
+      },
+      {
+        "shot": "Close‑up on Shahin's shocked expression, hand reaching for empty chest",
+        "characters": [
+          "c1"
+        ],
+        "effect": "none"
+      },
+      {
+        "shot": "Medium shot of Jessi stepping forward, offering hand",
+        "characters": [
+          "c2"
+        ],
+        "effect": "none"
+      },
+      {
+        "shot": "Close‑up of Jessi's hand holding a glowing seed",
+        "characters": [],
+        "effect": "sparkle"
+      },
+      {
+        "shot": "Shahin takes seed, tears start, camera tight on eyes",
+        "characters": [
+          "c1"
+        ],
+        "effect": "none"
+      },
+      {
+        "shot": "Wide shot of forest clearing, seed sprouts into a luminous tree restoring wealth",
+        "characters": [],
+        "effect": "light"
+      },
+      {
+        "shot": "Close‑up on Shahin kneeling, thanking Jessi",
+        "characters": [
+          "c1",
+          "c2"
+        ],
+        "effect": "none"
+      },
+      {
+        "shot": "Jessi smiling, modest nod",
+        "characters": [
+          "c2"
+        ],
+        "effect": "none"
+      },
+      {
+        "shot": "Pan up to glowing canopy, serene music",
+        "characters": [],
+        "effect": "light"
+      },
+      {
+        "shot": "Close‑up of Shahin's humbled face, soft smile",
+        "characters": [
+          "c1"
+        ],
+        "effect": "none"
+      },
+      {
+        "shot": "Jessi walking away, lantern in hand",
+        "characters": [
+          "c2"
+        ],
+        "effect": "none"
+      },
+      {
+        "shot": "Wide shot of forest returning to calm, sparkle fading",
+        "characters": [],
+        "effect": "none"
+      },
+      {
+        "shot": "close-up of the main character's face showing strong emotion, cinematic light",
+        "characters": [],
+        "effect": "none"
+      }
+    ],
+    "segments": [
+      {
+        "speaker": "narrator",
+        "text": "جادوئی نور کے جنگل میں ایک امیر رہتا تھا جس کا نام شاہین تھا…",
+        "scene": 0
+      },
+      {
+        "speaker": "narrator",
+        "text": "وہ ہر چیز کا مالک تھا لیکن دل میں غرور بسا ہوا تھا۔",
+        "scene": 1
+      },
+      {
+        "speaker": "narrator",
+        "text": "ایک دن جِیسی، ایک سادہ دل لڑکی، روشنی کے پھول اکٹھے کر رہی تھی۔",
+        "scene": 2
+      },
+      {
+        "speaker": "c1",
+        "text": "تمھارے جیسے غریب کو یہ جنگل کے پھول نہیں ملتے!",
+        "scene": 3
+      },
+      {
+        "speaker": "c2",
+        "text": "یہ پھول سب کے لیے ہیں، شکر کے ساتھ۔",
+        "scene": 4
+      },
+      {
+        "speaker": "narrator",
+        "text": "اچانک ایک جادوی چمک میں شاہین کی تمام دولت غائب ہو گئی۔",
+        "scene": 5
+      },
+      {
+        "speaker": "c1",
+        "text": "یہ کیا ہوا! میری سونے کی جوتا!؟",
+        "scene": 6
+      },
+      {
+        "speaker": "c2",
+        "text": "میں مدد کر سکتی ہوں، اگر تم سچ مچ اپنا رخ بدل دو۔",
+        "scene": 7
+      },
+      {
+        "speaker": "narrator",
+        "text": "جِیسی نے ایک روشن بیج پیش کیا۔",
+        "scene": 8
+      },
+      {
+        "speaker": "c1",
+        "text": "میں اس پر بھروسہ نہیں کرتا…",
+        "scene": 9
+      },
+      {
+        "speaker": "narrator",
+        "text": "بیج بو دیا گیا تو پورا جنگل نئی روشنی سے بھر گیا۔",
+        "scene": 10
+      },
+      {
+        "speaker": "c1",
+        "text": "تم نے میرا دل بچایا، شکریہ۔",
+        "scene": 11
+      },
+      {
+        "speaker": "c2",
+        "text": "نیکی کا پھل ہمیشہ ملتا ہے۔",
+        "scene": 12
+      },
+      {
+        "speaker": "narrator",
+        "text": "شاہین نے غرور چھوڑ دیا، جِیسی نے اسے سکھایا۔",
+        "scene": 13
+      },
+      {
+        "speaker": "c1",
+        "text": "اب میں کمزوروں کی مدد کروں گا۔",
+        "scene": 14
+      },
+      {
+        "speaker": "c2",
+        "text": "یہی تو اصل دولت ہے۔",
+        "scene": 15
+      },
+      {
+        "speaker": "narrator",
+        "text": "جنگل کی روشنی پھر سے سب کو گرما گئی۔",
+        "scene": 16
+      },
+      {
+        "speaker": "narrator",
+        "text": "سبق: غرور کے سائے میں انسان خود کو کھو دیتا ہے۔",
+        "scene": 17
+      }
+    ],
+    "part_summary": "A proud rich man loses his wealth in a magical forest and is saved by the humble girl he mocked, learning humility.",
+    "description": "جادوئی جنگل میں غرور کا زوال اور نیکی کا صلہ دیکھیں۔ کیا شاہین اپنی غلطی سے سیکھے گا؟",
+    "hashtags": [
+      "#shorts",
+      "#urdukahani",
+      "#urdukahaniyan",
+      "#sabaqamozkahani",
+      "#urdumoralstory",
+      "#urdukahanichaupal",
+      "#urdustory",
+      "#magicalforest",
+      "#prideandfall",
+      "#urdu"
+    ],
+    "tags": [
+      "urdu story",
+      "magical forest",
+      "pride before fall",
+      "urdu short",
+      "shorts",
+      "moral story",
+      "fantasy",
+      "humility",
+      "urdu narrative",
+      "viral story",
+      "urdu kahani",
+      "urdu kahaniyan",
+      "sabaq amoz kahani",
+      "urdu moral story",
+      "emotional urdu kahani",
+      "kahaniyan",
+      "moral stories in urdu",
+      "urdu kahani chaupal",
+      "kahani chaupal"
+    ],
+    "words": 170,
+    "genre": "pride before a fall: an arrogant rich person loses everything and is helped by the one they mocked",
+    "setting": "magical forest with glowing plants",
+    "era": "timeless fairy-tale world",
+    "style": "cinematic photorealistic film still, soft natural daylight, muted earthy tones",
+    "part": 1,
+    "parts": 1,
+    "lang_code": "ur",
+    "watermark": "@UrduKahaniChaupal",
+    "channel_line": "اردو کہانی چوپال | Urdu Kahani Chaupal @UrduKahaniChaupal\nRoz nayi sabaq amoz Urdu kahaniyan. Follow karein!\nOriginal story. Pictures, voices and music made with AI."
+  },
+  "cast": {
+    "narrator": {
+      "engine": "edge",
+      "voice": "ur-IN-SalmanNeural",
+      "pitch_hz": 0,
+      "speed": 0.994,
+      "pitch": 1.0,
+      "lang": "ur",
+      "gemini": "Puck"
+    },
+    "c1": {
+      "engine": "edge",
+      "voice": "ur-PK-AsadNeural",
+      "pitch_hz": 0,
+      "speed": 1.026,
+      "pitch": 1.0,
+      "lang": "ur",
+      "gemini": "Puck"
+    },
+    "c2": {
+      "engine": "edge",
+      "voice": "ur-PK-UzmaNeural",
+      "pitch_hz": 0,
+      "speed": 0.979,
+      "pitch": 1.0,
+      "lang": "ur",
+      "gemini": "Kore"
+    }
+  }
+}
