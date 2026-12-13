@@ -374,6 +374,30 @@
     "ur-PK-AsadNeural"
    ],
    "uploads": {}
+  },
+  {
+   "date": "2026-12-13T16:08+00:00",
+   "title": "قصر کا خفیہ راز",
+   "moral": "سبق: سچائی ہی خاندان کی بنیاد مضبوط کرتی ہے",
+   "names": [
+    "بادشاہ حیدر",
+    "ملکہ زہرا",
+    "شہزادہ امیر",
+    "امیر کی بیوی سارا",
+    "شہزادہ راشد",
+    "راشد کی ساس نازین",
+    "بہن کا بیٹا ارسلان"
+   ],
+   "place": "Shahi Qila - grand palace with marble halls and hidden chambers",
+   "genre": "family drama: saas-bahu, sons and parents, siblings, an inheritance test, a secret in the family",
+   "setting": "royal palace of an ancient kingdom",
+   "voices": [
+    "ur-IN-GulNeural",
+    "ur-IN-SalmanNeural",
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {}
   }
  ],
  "neurons": {
@@ -382,6 +406,6 @@
   "2026-12-09": 4560,
   "2026-12-10": 5040,
   "2026-12-11": 3840,
-  "2026-12-13": 1120
+  "2026-12-13": 2560
  }
 }
