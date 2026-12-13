@@ -356,6 +356,24 @@
     "ur-PK-UzmaNeural"
    ],
    "uploads": {}
+  },
+  {
+   "date": "2026-12-13T07:57+00:00",
+   "title": "باغ کی نیکی کا انعام",
+   "moral": "سبق: نیکی کا پھل ہمیشہ غیر متوقع مگر دل کو چھو لینے والے طریقے سے ملتا ہے",
+   "names": [
+    "فرہان",
+    "زینب"
+   ],
+   "place": "Shahi Bagh - grand mansion garden with marble pathways and ancient trees",
+   "genre": "kindness rewarded: a small act of kindness comes back in an unexpected, emotional way",
+   "setting": "rich family's mansion with a big garden",
+   "voices": [
+    "ur-IN-GulNeural",
+    "ur-IN-SalmanNeural",
+    "ur-PK-AsadNeural"
+   ],
+   "uploads": {}
   }
  ],
  "neurons": {
@@ -363,6 +381,7 @@
   "2026-12-08": 1440,
   "2026-12-09": 4560,
   "2026-12-10": 5040,
-  "2026-12-11": 3840
+  "2026-12-11": 3840,
+  "2026-12-13": 1120
  }
 }
