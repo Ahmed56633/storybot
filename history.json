@@ -398,6 +398,22 @@
     "ur-PK-UzmaNeural"
    ],
    "uploads": {}
+  },
+  {
+   "date": "2026-12-13T19:04+00:00",
+   "title": "باغ کا چھوٹا ہیرو",
+   "moral": "سبق: محنت سے ہر دروازہ کھل جاتا ہے",
+   "names": [
+    "احمد"
+   ],
+   "place": "Nawaz Garden – a sprawling mansion garden with marble pathways and blooming roses",
+   "genre": "rags to riches: a poor child or worker rises through hard work and patience",
+   "setting": "rich family's mansion with a big garden",
+   "voices": [
+    "ur-IN-SalmanNeural",
+    "ur-PK-AsadNeural"
+   ],
+   "uploads": {}
   }
  ],
  "neurons": {
@@ -406,6 +422,6 @@
   "2026-12-09": 4560,
   "2026-12-10": 5040,
   "2026-12-11": 3840,
-  "2026-12-13": 2560
+  "2026-12-13": 3680
  }
 }
