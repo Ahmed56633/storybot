@@ -22,7 +22,10 @@ def enabled():
 def _call(method, files=None, **params):
     """params go to Telegram as they are (including Telegram's own 'timeout' for long polling)."""
     http_timeout = int(params.get("timeout", 0)) + 30
-    url = API.format(token=os.environ["TELEGRAM_BOT_TOKEN"], method=method)
+    token = os.environ["TELEGRAM_BOT_TOKEN"].strip().strip('"').strip()
+    if token.lower().startswith("bot") and ":" in token:
+        token = token[3:]
+    url = API.format(token=token, method=method)
     for attempt in range(3):
         try:
             if files:
