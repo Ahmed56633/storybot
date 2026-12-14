@@ -8,6 +8,11 @@ language: urdu            # urdu | english
 # Uploads paused until every account is connected. Set to true to start posting.
 upload_enabled: false
 
+# Researcher + Competitor agents (free YouTube API key YT_API_KEY): once a day, trending themes only, never copies.
+research:
+  days: 14            # look at videos from the last 14 days
+  use_chance: 0.6     # 6 of 10 stories get a trending theme, the rest stay fully free-form
+
 # Approval agent (Telegram): every video is sent to the owner first; only Approve posts it.
 approval:
   enabled: true

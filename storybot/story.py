@@ -92,8 +92,24 @@ def _pick_mix(cfg, history):
         pattern, setting = random.choice(cfg["patterns"]), random.choice(cfg["settings"])
         if (pattern, setting) not in used:
             break
-    return {"genre": pattern, "setting": setting, "era": random.choice(cfg["eras"]),
-            "style": random.choice(cfg["visual_styles"])}
+    mix = {"genre": pattern, "setting": setting, "era": random.choice(cfg["eras"]),
+           "style": random.choice(cfg["visual_styles"])}
+    trends = cfg.get("_research", {})
+    if trends.get("themes") and random.random() < cfg.get("research", {}).get("use_chance", 0.6):
+        mix["trend"] = random.choice(trends["themes"])
+        if trends.get("hooks"):
+            mix["hook"] = random.choice(trends["hooks"])
+    return mix
+
+
+def _trend_lines(mix):
+    out = ""
+    if mix.get("trend"):
+        out += (f"Trending theme this week (inspiration only - write a completely original story; never copy any "
+                f"existing video's title, names, plot or lines): {mix['trend']}\n")
+    if mix.get("hook"):
+        out += f"Opening hook style that works now: {mix['hook']}\n"
+    return out
 
 
 def _new_prompt(cfg, history, mix, parts, max_scenes):
@@ -110,7 +126,7 @@ def _new_prompt(cfg, history, mix, parts, max_scenes):
 Write ONE new story.
 Story type: {mix['genre']}
 Setting: {mix['setting']}. Era: {mix['era']}.
-{series}
+{_trend_lines(mix)}{series}
 
 {_rules(cfg, lang, max_scenes)}
 UNIQUENESS - everything must be new:

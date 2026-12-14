@@ -17,6 +17,7 @@ import yaml
 
 from storybot import approval
 from storybot import history as hist
+from storybot import research
 from storybot import images as images_mod
 from storybot import llm as llm_mod
 from storybot.images import make_images
@@ -79,7 +80,7 @@ def main():
         cfg = yaml.safe_load(f)
     keys = ["GITHUB_TOKEN", "CF_ACCOUNT_ID", "CF_API_TOKEN", "GROQ_API_KEY", "GEMINI_API_KEY", "HF_TOKEN",
             "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "FB_PAGE_ID", "FB_PAGE_TOKEN", "IG_USER_ID",
-            "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"]
+            "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "YT_API_KEY"]
     print("Keys found: " + ", ".join(f"{k}={'yes' if os.environ.get(k) else 'NO'}" for k in keys))
     history = hist.load()
     post_at = _slot_deadline(cfg, datetime.now(timezone.utc)) if args.random_wait else None
@@ -94,6 +95,12 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     work = tempfile.mkdtemp(prefix="storybot_")
     lang = cfg.get("language", "urdu")
+
+    try:
+        cfg["_research"] = research.daily(cfg)
+    except Exception as e:  # noqa: BLE001  (research is a bonus: never stop the video)
+        print(f"  research skipped: {e}")
+        cfg["_research"] = research.load()
 
     print("1/5 Writing the story...")
     story = write_story(cfg, history, max_scenes)

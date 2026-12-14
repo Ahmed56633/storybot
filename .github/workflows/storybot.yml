@@ -69,6 +69,7 @@ jobs:
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: |
           if [ "${{ inputs.no_upload }}" = "true" ]; then
             python main.py --no-upload
@@ -103,7 +104,9 @@ jobs:
         run: |
           git config user.name "storybot"
           git config user.email "storybot@users.noreply.github.com"
-          git add history.json series/ 2>/dev/null || git add history.json
+          git add history.json
+          git add research.json 2>/dev/null || true
+          git add series/ 2>/dev/null || true
           git diff --cached --quiet || git commit -m "story history: run ${{ github.run_number }}"
           git pull --rebase -q || true
           git push -q || true
