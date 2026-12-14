@@ -10,25 +10,29 @@ FONTS = os.path.join(ROOT, "fonts")
 W, H = 1080, 1920
 
 
-def _pick(pics):
-    """First scene is the hook; if it is very dark or flat, take the liveliest of the first four."""
-    best, score = pics[0], -1.0
-    for i, p in enumerate(pics[:4]):
+def _pick(pics, variant=0):
+    """Pictures ranked: the hook scene first, then the liveliest (bright, contrasty) ones.
+    variant 0 = best, 1 = second best, ... (used when the owner asks for another thumbnail)."""
+    scored = []
+    for i, p in enumerate(pics):
         im = cv2.imread(p, cv2.IMREAD_GRAYSCALE)
         if im is None:
             continue
-        s = float(im.std()) + (25 if i == 0 else 0) - (40 if im.mean() < 45 else 0)
-        if s > score:
-            best, score = p, s
-    return best
+        s = float(im.std()) + (25 if i == 0 else 0) - (40 if im.mean() < 45 else 0) - i * 0.5
+        scored.append((s, p))
+    scored.sort(key=lambda x: -x[0])
+    return scored[variant % len(scored)][1] if scored else pics[0]
+
+
+COLORS = ["&H0000E1FF", "&H00FFFFFF", "&H0066FF66", "&H00FFD27F"]  # yellow, white, green, light blue
 
 
 def _esc(s):
     return str(s).replace("\\", "").replace("{", "(").replace("}", ")").replace("\n", " ")
 
 
-def make(pics, story, cfg, out_path, work):
-    src = cv2.imread(_pick(pics))
+def make(pics, story, cfg, out_path, work, variant=0):
+    src = cv2.imread(_pick(pics, variant))
     h, w = src.shape[:2]
     scale = max(W / w, H / h)
     big = cv2.resize(src, (int(w * scale + 0.5), int(h * scale + 0.5)), interpolation=cv2.INTER_CUBIC)
@@ -56,7 +60,7 @@ PlayResY: {H}
 WrapStyle: 0
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Big,{font},175,&H0000E1FF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,10,8,2,70,70,330,1
+Style: Big,{font},175,{COLORS[variant % len(COLORS)]},&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,10,8,2,70,70,330,1
 Style: Roman,StoryCaption,60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,5,3,2,70,70,215,1
 Style: Badge,{font},80,&H00000000,&H00000000,&H0000D7FF,&H0000D7FF,0,0,0,0,100,100,0,0,3,18,0,8,60,60,120,1
 Style: Mark,StoryCaption,42,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,3,2,2,60,60,110,1

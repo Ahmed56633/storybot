@@ -29,7 +29,7 @@ def _singles(history):
 
 def avoid_lists(history, limit=400):
     stories = _singles(history)[-limit:]
-    titles = list(dict.fromkeys(s["title"] for s in stories))
+    titles = list(dict.fromkeys([*(s["title"] for s in stories), *history.get("rejected_titles", [])]))
     names = sorted({n for s in stories for n in s.get("names", [])})
     places = list(dict.fromkeys(s.get("place", "").split(",")[0][:40] for s in stories if s.get("place")))
     morals = list(dict.fromkeys(s.get("moral", "") for s in stories[-150:] if s.get("moral")))

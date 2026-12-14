@@ -69,7 +69,10 @@ def _fmt(r):
 
 def _rules(cfg, lang, max_scenes):
     L = cfg["lengths"]
-    return RULES % {
+    notes = cfg.get("_owner_notes") or []
+    extra = ("\nCHANNEL OWNER'S NOTES (follow them, they were written in Roman Urdu/Urdu):\n- "
+             + "\n- ".join(notes) + "\n") if notes else ""
+    return extra + RULES % {
         "lang": lang, "max_scenes": max_scenes,
         "short_w": _fmt(L["short"]["words"]), "short_s": _fmt(L["short"]["scenes"]),
         "medium_w": _fmt(L["medium"]["words"]), "medium_s": _fmt(L["medium"]["scenes"]),

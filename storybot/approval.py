@@ -103,30 +103,40 @@ def notify(video, story, work, note):
               supports_streaming="true")
 
 
-def ask(video, story, work, wait_seconds, post_note):
-    """Returns 'approved', 'rejected' or 'timeout'."""
+HELP = ("Aap mujhe yahan likh bhi sakte hain:\n"
+        "• title: naya title  → isi video ka title badal dunga\n"
+        "• koi bhi aur baat (jaise \"awaaz dheemi karo\", \"kahani lambi ho\") → note kar lunga; aage ki "
+        "har kahani mein khayal rakhunga, aur 🔄 dabane par nayi video mein bhi.")
+
+
+def ask(video, story, work, wait_seconds, post_note, can_remake=True):
+    """Returns (decision, notes). decision: approved | rejected | timeout | thumbnail | remake | title:<text>.
+    notes: anything else the owner wrote while deciding."""
     chat = str(os.environ["TELEGRAM_CHAT_ID"]).strip()
     rid = uuid.uuid4().hex[:10]
-    keyboard = {"inline_keyboard": [[{"text": "✅ Approve", "callback_data": f"ok:{rid}"},
-                                     {"text": "❌ Reject", "callback_data": f"no:{rid}"}]]}
+    rows = [[{"text": "✅ Approve", "callback_data": f"ok:{rid}"}],
+            [{"text": "🖼️ Thumbnail badlo", "callback_data": f"th:{rid}"}]]
+    if can_remake:
+        rows[1].append({"text": "🔄 Nayi video banao", "callback_data": f"re:{rid}"})
+    rows.append([{"text": "❌ Aaj ye post na karo", "callback_data": f"no:{rid}"}])
+    keyboard = {"inline_keyboard": rows}
+    names = {"ok": "approved", "no": "rejected", "th": "thumbnail", "re": "remake"}
 
-    # forget old button presses so only answers to this video count
-    old = _call("getUpdates", offset=-1, timeout=0) or []
+    old = _call("getUpdates", offset=-1, timeout=0) or []  # only answers to THIS message count
     offset = old[-1]["update_id"] + 1 if old else None
-
     try:
         _preview_details(story)
     except Exception as e:  # noqa: BLE001
         print(f"  details not sent: {e}")
     with open(_small_copy(video, work), "rb") as f:
         msg = _call("sendVideo", files={"video": ("story.mp4", f, "video/mp4")}, chat_id=chat,
-                    caption=_caption(story, post_note), supports_streaming="true",
-                    reply_markup=json.dumps(keyboard))
+                    caption=_caption(story, post_note).replace(
+                        "✅ Approve = post karo     ❌ Reject = post na karo", "Neeche button dabayein 👇"),
+                    supports_streaming="true", reply_markup=json.dumps(keyboard))
     msg_id = msg["message_id"]
-    print(f"  sent to Telegram, waiting up to {wait_seconds / 60:.0f} min for Approve / Reject")
+    print(f"  sent to Telegram, waiting up to {wait_seconds / 60:.0f} min for an answer")
 
-    end = time.time() + wait_seconds
-    decision = None
+    end, decision, notes = time.time() + wait_seconds, None, []
     while time.time() < end and not decision:
         params = {"timeout": int(min(50, max(1, end - time.time()))),
                   "allowed_updates": ["callback_query", "message"]}
@@ -141,24 +151,43 @@ def ask(video, story, work, wait_seconds, post_note):
         for u in updates:
             offset = u["update_id"] + 1
             cq = u.get("callback_query")
-            if cq and str(cq.get("from", {}).get("id")) == chat and cq.get("data") in (f"ok:{rid}", f"no:{rid}"):
-                decision = "approved" if cq["data"].startswith("ok") else "rejected"
-                _call("answerCallbackQuery", callback_query_id=cq["id"],
-                      text="Approved ✅" if decision == "approved" else "Rejected ❌")
-                break
-            elif cq:
+            if cq:
+                key, _, r = (cq.get("data") or "").partition(":")
+                ok = str(cq.get("from", {}).get("id")) == chat and r == rid and key in names
                 try:
-                    _call("answerCallbackQuery", callback_query_id=cq["id"], text="Ye purani video hai.")
+                    _call("answerCallbackQuery", callback_query_id=cq["id"],
+                          text="Theek hai ✅" if ok else "Ye purani video hai.")
                 except Exception:  # noqa: BLE001
                     pass
+                if ok:
+                    decision = names[key]
+                    break
+                continue
+            m = u.get("message") or {}
+            text = (m.get("text") or "").strip()
+            if str(m.get("chat", {}).get("id")) != chat or not text:
+                continue
+            if text.startswith("/"):
+                send_text(HELP)
+                continue
+            low = text.lower()
+            if low.startswith(("title:", "title :", "ٹائٹل:", "عنوان:")):
+                decision = "title:" + text.split(":", 1)[1].strip()
+                break
+            notes.append(text[:300])
+            send_text("📝 Note kar liya. Aage ki kahaniyon mein iska khayal rakhunga.\n"
+                      "Isi video ke liye: 🔄 dabayein to is note ke saath nayi video banegi.")
 
     try:
-        _call("editMessageReplyMarkup", chat_id=chat, message_id=msg_id,
-              reply_markup={"inline_keyboard": []})
+        _call("editMessageReplyMarkup", chat_id=chat, message_id=msg_id, reply_markup={"inline_keyboard": []})
     except Exception:  # noqa: BLE001
         pass
     decision = decision or "timeout"
-    send_text({"approved": "✅ Approved. Video post ki ja rahi hai.",
-               "rejected": "❌ Rejected. Ye video post nahi hogi.",
-               "timeout": "⏰ Waqt khatam, jawab nahi mila. Ye video post nahi hogi."}[decision])
-    return decision
+    reply = {"approved": "✅ Approved. Waqt par charon platforms par post hogi.",
+             "rejected": "❌ Theek hai, ye video post nahi hogi.",
+             "timeout": "⏰ Waqt khatam, jawab nahi mila. Ye video post nahi hogi.",
+             "thumbnail": "🖼️ Naya thumbnail bana raha hun...",
+             "remake": ""}.get(decision, "✏️ Title badal diya. Naya preview aa raha hai...")
+    if reply:
+        send_text(reply)
+    return decision, notes

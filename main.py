@@ -51,11 +51,11 @@ def _slot_deadline(cfg, now_utc):
     return now_utc + timedelta(seconds=random.uniform(0, (latest - now).total_seconds()))
 
 
-def _wait_until(when, cfg):
+def _wait_until(when, cfg, what="posting"):
     secs = (when - datetime.now(timezone.utc)).total_seconds()
     if secs > 0:
         local = when.astimezone(timezone(timedelta(hours=cfg["schedule"]["utc_offset_hours"])))
-        print(f"  waiting {secs / 60:.0f} min -> posting at {local:%H:%M:%S} PKT")
+        print(f"  waiting {secs / 60:.0f} min -> {what} at {local:%H:%M:%S} PKT")
         time.sleep(secs)
 
 
@@ -102,59 +102,63 @@ def main():
         print(f"  research skipped: {e}")
         cfg["_research"] = research.load()
 
-    print("1/5 Writing the story...")
-    story = write_story(cfg, history, max_scenes)
-    story["lang_code"] = "ur" if lang.lower() == "urdu" else "en"
-    ch = cfg.get("channel", {})
-    if ch:
-        tags = story.get("hashtags", [])
-        story["hashtags"] = list(dict.fromkeys([tags[0] if tags else "#shorts"] + ch.get("hashtags", []) + tags[1:]))
-        story["tags"] = list(dict.fromkeys(story.get("tags", []) + ch.get("keywords", [])))
-        if ch.get("watermark"):
-            story["watermark"] = ch.get("handle", "")
-        story["channel_line"] = (f"{ch.get('name_urdu', '')} | {ch.get('name', '')} {ch.get('handle', '')}\n"
-                                 "Roz nayi sabaq amoz Urdu kahaniyan. Follow karein!\n"
-                                 "Original story. Pictures, voices and music made with AI.")
-    tag = f" - part {story['part']}/{story['parts']}" if story["parts"] > 1 else ""
-    print(f"  \"{story.get('title_roman') or story['title']}\"{tag} | {story.get('length')} | "
-          f"{story['words']} words | {len(story['scenes'])} scenes")
+    def make_video():
+        """Writes a story and makes the full video + thumbnail. Returns everything the rest needs."""
+        print("1/5 Writing the story...")
+        story = write_story(cfg, history, max_scenes)
+        story["lang_code"] = "ur" if lang.lower() == "urdu" else "en"
+        ch = cfg.get("channel", {})
+        if ch:
+            tags = story.get("hashtags", [])
+            story["hashtags"] = list(dict.fromkeys([tags[0] if tags else "#shorts"] + ch.get("hashtags", []) + tags[1:]))
+            story["tags"] = list(dict.fromkeys(story.get("tags", []) + ch.get("keywords", [])))
+            if ch.get("watermark"):
+                story["watermark"] = ch.get("handle", "")
+            story["channel_line"] = (f"{ch.get('name_urdu', '')} | {ch.get('name', '')} {ch.get('handle', '')}\n"
+                                     "Roz nayi sabaq amoz Urdu kahaniyan. Follow karein!\n"
+                                     "Original story. Pictures, voices and music made with AI.")
+        tag = f" - part {story['part']}/{story['parts']}" if story["parts"] > 1 else ""
+        print(f"  \"{story.get('title_roman') or story['title']}\"{tag} | {story.get('length')} | "
+              f"{story['words']} words | {len(story['scenes'])} scenes")
 
-    series = history.get("active_series") if story.get("part", 1) > 1 else None
-    cast = cast_voices(story, hist.recent_voices(history), fixed=series["cast"] if series else None,
-                       language=lang)
-    with open(os.path.join(out_dir, "story.json"), "w", encoding="utf-8") as f:
-        json.dump({"story": story, "cast": cast}, f, ensure_ascii=False, indent=2)
+        series = history.get("active_series") if story.get("part", 1) > 1 else None
+        cast = cast_voices(story, hist.recent_voices(history), fixed=series["cast"] if series else None,
+                           language=lang)
+        try:
+            print("2/5 Making pictures...")
+            start_refs = {}
+            if series:
+                start_refs = {cid: os.path.join(ROOT, p) for cid, p in series.get("refs", {}).items()
+                              if os.path.exists(os.path.join(ROOT, p))}
+            pics, refs = make_images(story, cfg, os.path.join(work, "img"), start_refs)
+        finally:
+            b = cfg["budget"]
+            hist.add_neurons(history, images_mod.USED["cloudflare_images"] * b["neurons_per_image"]
+                             + llm_mod.USED["cloudflare_calls"] * b["neurons_per_story"])
+            images_mod.USED["cloudflare_images"] = llm_mod.USED["cloudflare_calls"] = 0
+            hist.save(history)
 
-    try:
-        print("2/5 Making pictures...")
-        start_refs = {}
-        if series:
-            start_refs = {cid: os.path.join(ROOT, p) for cid, p in series.get("refs", {}).items()
-                          if os.path.exists(os.path.join(ROOT, p))}
-        pics, refs = make_images(story, cfg, os.path.join(work, "img"), start_refs)
-    finally:
-        b = cfg["budget"]
-        hist.add_neurons(history, images_mod.USED["cloudflare_images"] * b["neurons_per_image"]
-                         + llm_mod.USED["cloudflare_calls"] * b["neurons_per_story"])
-        hist.save(history)
+        print("3/5 Recording voices...")
+        voice_path = os.path.join(work, "voice.wav")
+        words, seg_times = make_voice(story, cast, cfg, voice_path)
 
-    print("3/5 Recording voices...")
-    voice_path = os.path.join(work, "voice.wav")
-    words, seg_times = make_voice(story, cast, cfg, voice_path)
+        print("4/5 Music, sound effects, 3D motion and captions...")
+        music_path = compose(story.get("mood", "warm"), seg_times[-1]["end"] + 5, os.path.join(work, "music.wav"))
+        video = build_video(pics, voice_path, music_path, words, seg_times, story, cast, cfg, work,
+                            os.path.join(out_dir, "short.mp4"))
+        story["seo"] = seo.build(story, cfg)
+        make_thumb(story, pics, 0)
+        return story, cast, video, pics, refs
 
-    print("4/5 Music, sound effects, 3D motion and captions...")
-    music_path = compose(story.get("mood", "warm"), seg_times[-1]["end"] + 5, os.path.join(work, "music.wav"))
-    video = build_video(pics, voice_path, music_path, words, seg_times, story, cast, cfg, work,
-                        os.path.join(out_dir, "short.mp4"))
-
-    story["seo"] = seo.build(story, cfg)
-    try:
-        story["_thumb"] = thumbnail.make(pics, story, cfg, os.path.join(out_dir, "thumbnail.jpg"), work)
-        print("  thumbnail ready")
-    except Exception as e:  # noqa: BLE001  (a missing thumbnail must not stop the video)
-        print(f"  thumbnail failed: {e}")
-    with open(os.path.join(out_dir, "story.json"), "w", encoding="utf-8") as f:
-        json.dump({"story": story, "cast": cast}, f, ensure_ascii=False, indent=2)
+    def make_thumb(story, pics, variant):
+        try:
+            story["_thumb"] = thumbnail.make(pics, story, cfg, os.path.join(out_dir, "thumbnail.jpg"), work,
+                                             variant=variant)
+            print(f"  thumbnail ready (version {variant + 1})")
+        except Exception as e:  # noqa: BLE001  (a missing thumbnail must not stop the video)
+            print(f"  thumbnail failed: {e}")
+        with open(os.path.join(out_dir, "story.json"), "w", encoding="utf-8") as f:
+            json.dump({"story": story}, f, ensure_ascii=False, indent=2)
 
     results = {}
     uploads_on = not args.no_upload and cfg.get("upload_enabled", True)
@@ -167,42 +171,68 @@ def main():
         order = [n for n in order if n not in ("facebook", "instagram")] + ["make_meta"]  # FB + IG via Make.com
     if not order:
         post_at = None
-
     acfg = cfg.get("approval", {})
-    if acfg.get("enabled", True) and approval.enabled():
-        print("Approval: asking the owner on Telegram...")
-        if uploads_on and order:
-            if post_at and post_at > datetime.now(timezone.utc):
-                local = post_at.astimezone(timezone(timedelta(hours=cfg["schedule"]["utc_offset_hours"])))
-                note = f"Approve karne par {local:%I:%M %p} (PKT) par post hogi: {', '.join(order)}"
-            else:
-                note = f"Approve karne par foran post hogi: {', '.join(order)}"
-        else:
-            note = "Abhi uploading band hai. Ye sirf check karne ke liye hai."
-        if not (uploads_on and order):
+    asking = acfg.get("enabled", True) and approval.enabled() and uploads_on and bool(order)
+    cfg["_owner_notes"] = history.get("owner_notes", [])[-8:]
+
+    story, cast, video, pics, refs = make_video()
+    remakes = thumb_variant = 0
+    if not asking:
+        if approval.enabled():
             try:
-                approval.notify(video, story, work, note)
+                approval.notify(video, story, work, "Abhi uploading band hai. Ye sirf check karne ke liye hai.")
                 print("  sent to Telegram for viewing (uploads are off, not waiting)")
             except Exception as e:  # noqa: BLE001
                 print(f"  Telegram send failed: {e}")
-            acfg = {**acfg, "skip_wait": True}
-        job_left = started + acfg.get("job_minutes", 290) * 60 - 30 * 60 - time.time()
-        wait = max(60, min(acfg.get("wait_minutes", 240) * 60, job_left))
-        if acfg.get("skip_wait"):
-            decision = "not asked (uploads off)"
-        else:
+        if uploads_on and acfg.get("required", True):
+            print("  approval is required but Telegram is not connected: not uploading")
+            uploads_on = False
+    else:
+        # send for approval about half an hour before the posting time
+        before = acfg.get("send_before_minutes", 30)
+        if post_at:
+            _wait_until(post_at - timedelta(minutes=before), cfg, what="sending for approval")
+        while True:
+            now = datetime.now(timezone.utc)
+            local = (post_at or now).astimezone(timezone(timedelta(hours=cfg["schedule"]["utc_offset_hours"])))
+            note = (f"Approve karne par {local:%I:%M %p} (PKT) par post hogi" if post_at and post_at > now
+                    else "Approve karne par foran post hogi") + ": YouTube, TikTok, Facebook, Instagram"
+            job_left = started + acfg.get("job_minutes", 290) * 60 - 25 * 60 - time.time()
+            wait = max(60, min(acfg.get("wait_minutes", 180) * 60, job_left))
             try:
-                decision = approval.ask(video, story, work, wait, note)
+                decision, notes = approval.ask(video, story, work, wait, note,
+                                               can_remake=job_left > 45 * 60 and remakes < acfg.get("max_remakes", 2))
             except Exception as e:  # noqa: BLE001
                 print(f"  Telegram approval failed: {e}")
-                decision = "error"
-        results["approval"] = decision
-        print(f"  approval: {decision}")
-        if decision != "approved":
-            uploads_on = False
-    elif uploads_on and acfg.get("required", True):
-        print("  approval is required but Telegram is not connected: not uploading")
-        uploads_on = False
+                decision, notes = "error", []
+            if notes:  # owner's messages: kept and used in every future story
+                history.setdefault("owner_notes", []).extend(notes)
+                history["owner_notes"] = history["owner_notes"][-20:]
+                cfg["_owner_notes"] = history["owner_notes"][-8:]
+                hist.save(history)
+            print(f"  approval: {decision}")
+            if decision == "thumbnail":
+                thumb_variant += 1
+                make_thumb(story, pics, thumb_variant)
+                continue
+            if decision.startswith("title:"):
+                new_title = decision[6:].strip()
+                story["seo"]["title"] = new_title[:100]
+                story["seo"]["youtube_title"] = (new_title if "#shorts" in new_title.lower()
+                                                 else f"{new_title[:91]} #shorts")
+                continue
+            if decision == "remake":
+                remakes += 1
+                history.setdefault("rejected_titles", []).append(story["title"])
+                history["rejected_titles"] = history["rejected_titles"][-40:]
+                approval.send_text("🔄 Theek hai, nayi video ban rahi hai (15-25 minute)...")
+                story, cast, video, pics, refs = make_video()
+                thumb_variant = 0
+                continue
+            results["approval"] = decision
+            if decision != "approved":
+                uploads_on = False
+            break
 
     if not uploads_on:
         print("5/5 Not uploading (uploads off, --no-upload, or not approved)")
