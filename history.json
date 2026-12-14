@@ -464,6 +464,29 @@
    "uploads": {
     "approval": "not asked (uploads off)"
    }
+  },
+  {
+   "date": "2026-12-14T16:43+00:00",
+   "title": "گنبدوں کی چھاؤں میں ہمدردی کا سبق",
+   "moral": "سبق: دل کی بات شیئر کرنے سے ہمدردی بڑھتی ہے",
+   "names": [
+    "سمیرا",
+    "فائزہ",
+    "دادا جان",
+    "حفیظ صاحب"
+   ],
+   "place": "Nazqa City - ancient city of domes and minarets, bustling market streets",
+   "genre": "children and grandparents: children teach selfish adults a lesson about respecting elders",
+   "setting": "ancient city with domes and minarets",
+   "voices": [
+    "ur-IN-GulNeural",
+    "ur-IN-SalmanNeural",
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "not asked (uploads off)"
+   }
   }
  ],
  "neurons": {
@@ -473,6 +496,6 @@
   "2026-12-10": 5040,
   "2026-12-11": 3840,
   "2026-12-13": 3680,
-  "2026-12-14": 4000
+  "2026-12-14": 5120
  }
 }
