@@ -544,8 +544,14 @@ def _chunks(words, max_words=3):
 
 def make_captions(words, story, total, path, palette, names, urdu, show_words=True):
     part, parts = story.get("part", 1), story.get("parts", 1)
-    font = "UrduCaption" if urdu else "StoryCaption"
-    size, tsize = (92, 70) if urdu else (88, 62)
+    # Urdu caption font changes from video to video (all free OFL fonts in fonts/)
+    choice = story.get("_caption_font") or random.choice(["lateef", "lateef", "gulzar", "nastaliq"])
+    story["_caption_font"] = choice
+    font, size = {"lateef": ("Lateef", 116), "gulzar": ("Gulzar", 116),
+                  "nastaliq": ("UrduCaption", 96)}[choice] if urdu else ("StoryCaption", 88)
+    bold = -1 if (urdu and choice == "lateef") else 0
+    tsize = 70 if urdu else 62
+    nfont = "Noto Naskh Arabic" if urdu else font
     rl = "\u200f" if urdu else ""        # right-to-left mark keeps Urdu punctuation on the correct side
     header = f"""[Script Info]
 ScriptType: v4.00+
@@ -556,12 +562,12 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{font},{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,7,3,5,50,50,0,1
-Style: Name,{font},{int(size * 0.62)},&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,3,12,0,5,50,50,0,1
-Style: Title,{font},{tsize},&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,0,0,0,0,100,100,0,0,3,20,0,8,60,60,190,1
-Style: Badge,{font},{int(tsize * 0.75)},&H00000000,&H00000000,&H0000D7FF,&H0000D7FF,0,0,0,0,100,100,0,0,3,14,0,8,60,60,95,1
+Style: Cap,{font},{size},&H00E6F5FF,&H00FFFFFF,&H00142846,&H96000000,{bold},0,0,0,100,100,0,0,1,8,4,5,50,50,0,1
+Style: Name,{nfont},{int(size * 0.72)},&H00000000,&H00000000,&H00FFFFFF,&H78000000,-1,0,0,0,100,100,0,0,3,8,3,5,50,50,0,1
+Style: Title,UrduCaption,{tsize},&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,0,0,0,0,100,100,0,0,3,20,0,8,60,60,190,1
+Style: Badge,UrduCaption,{int(tsize * 0.75)},&H00000000,&H00000000,&H0000D7FF,&H0000D7FF,0,0,0,0,100,100,0,0,3,14,0,8,60,60,95,1
 Style: Mark,StoryCaption,30,&H60FFFFFF,&H60FFFFFF,&H90000000,&H00000000,0,0,0,0,100,100,1,0,1,2,0,9,0,40,60,1
-Style: End,{font},{int(tsize * 1.1)},&H00FFFFFF,&H00FFFFFF,&H00000000,&HB4000000,0,0,0,0,100,100,0,0,3,26,0,5,60,60,0,1
+Style: End,UrduCaption,{int(tsize * 1.1)},&H00FFFFFF,&H00FFFFFF,&H00000000,&HB4000000,0,0,0,0,100,100,0,0,3,26,0,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -589,9 +595,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 text = text.upper()
             if spk != "narrator" and names.get(spk):
                 ev.append(f"Dialogue: 1,{_t(st)},{_t(en)},Name,,0,0,0,,"
-                          f"{{\\pos({OW // 2},{y - 125})\\3c&H{col}&\\4c&H{col}&}}{rl}{_clean(names[spk])}{rl}")
+                          f"{{\\pos({OW // 2},{y - 130})\\3c&H{col}&}}{rl}\\h{_clean(names[spk])}\\h{rl}")
+            colour = "" if spk == "narrator" else f"\\c&H{col}&\\3c&H101010&"
             ev.append(f"Dialogue: 0,{_t(st)},{_t(en)},Cap,,0,0,0,,"
-                      f"{{\\pos({OW // 2},{y})\\c&H{col}&\\fscx88\\fscy88\\t(0,110,\\fscx100\\fscy100)}}{rl}{text}{rl}")
+                      f"{{\\pos({OW // 2},{y})\\blur0.6{colour}\\fscx88\\fscy88\\t(0,110,\\fscx100\\fscy100)}}"
+                      f"{rl}{text}{rl}")
     with open(path, "w", encoding="utf-8") as f:
         f.write(header + "\n".join(ev) + "\n")
 
