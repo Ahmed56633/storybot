@@ -30,6 +30,6 @@ jobs:
           else:
               sample = {"video_url": "https://example.com/sample.mp4", "title": "Sample title",
                         "caption": "Sample caption #urdukahani", "facebook": True, "instagram": True}
-              r = requests.post(os.environ["MAKE_WEBHOOK_URL"].strip(), json=sample, timeout=60)
+              r = requests.post(uploaders.make_url(), json=sample, timeout=60)
               print("Make answered:", r.status_code, r.text[:100])
           PY

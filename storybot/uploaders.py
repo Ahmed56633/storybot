@@ -230,13 +230,18 @@ def _public_video_url(video):
     raise RuntimeError(f"could not host the video for Make ({last})")
 
 
+def make_url():
+    url = os.environ["MAKE_WEBHOOK_URL"].strip().strip('"').strip()
+    return url if url.startswith("http") else "https://" + url
+
+
 def make_meta(video, story, cfg):
     url = _public_video_url(video)
     meta = story.get("seo", {})
     payload = {"video_url": url, "title": meta.get("title") or display_title(story),
                "caption": _caption(story, 2100), "facebook": bool(cfg["platforms"].get("facebook")),
                "instagram": bool(cfg["platforms"].get("instagram"))}
-    r = requests.post(os.environ["MAKE_WEBHOOK_URL"].strip(), json=payload, timeout=120)
+    r = requests.post(make_url(), json=payload, timeout=120)
     if r.status_code >= 300:
         raise RuntimeError(f"Make webhook {r.status_code}: {r.text[:200]}")
     return f"sent to Make ({r.text.strip()[:60] or 'accepted'})"
