@@ -1,6 +1,17 @@
 """Title, description, tags and hashtags for every platform (made once, shown in the approval message)."""
 
+import re
+
 TAG_CHARS = 480  # YouTube allows 500 characters of tags in total
+# Tags must describe OUR video. Trending words about other kinds of content are left out (misleading tags
+# break YouTube's spam policy).
+OFF_TOPIC = ("islam", "quran", "hadees", "hadith", "nabi", "dua", "hindu", "bhagwan", "krishna", "ram ",
+             "religious", "news", "cartoon", "anime", "song", "prank", "funny")
+
+
+def _on_topic(t):
+    low = t.lower()
+    return (not any(w in low for w in OFF_TOPIC)) and not re.search(r"[\u0900-\u097F]", t)
 
 
 def _clean(s):
@@ -11,9 +22,9 @@ def build(story, cfg):
     """Uses today's research (trending keywords, hashtags and tags of winning videos) when there is one."""
     ch = cfg.get("channel", {})
     res = cfg.get("_research") or {}
-    trend_kw = [_clean(k) for k in res.get("keywords", []) if _clean(k)]
-    trend_tags = [_clean(t) for t in res.get("top_tags", []) if _clean(t)]
-    trend_hash = [_clean(h) for h in res.get("hashtags", []) if _clean(h)]
+    trend_kw = [_clean(k) for k in res.get("keywords", []) if _clean(k) and _on_topic(k)]
+    trend_tags = [_clean(t) for t in res.get("top_tags", []) if _clean(t) and _on_topic(t) and t != "shorts"]
+    trend_hash = [_clean(h) for h in res.get("hashtags", []) if _clean(h) and _on_topic(h)]
     handle = ch.get("handle", "")
     last_part = story.get("part", 1) == story.get("parts", 1)
 
