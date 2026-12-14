@@ -487,6 +487,23 @@
    "uploads": {
     "approval": "not asked (uploads off)"
    }
+  },
+  {
+   "date": "2026-12-14T18:35+00:00",
+   "title": "سکہ کا امتحان: سچائی کا انعام",
+   "moral": "سچائی دل کو سکون دیتی ہے",
+   "names": [
+    "فرُوزہ",
+    "آقا رحمت"
+   ],
+   "place": "Nurabad - ancient city of domes and minarets, bustling market lanes at night",
+   "genre": "test of honesty: someone finds money or a valuable thing and chooses honesty",
+   "setting": "ancient city with domes and minarets",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {}
   }
  ],
  "neurons": {
@@ -496,6 +513,6 @@
   "2026-12-10": 5040,
   "2026-12-11": 3840,
   "2026-12-13": 3680,
-  "2026-12-14": 5120
+  "2026-12-14": 6480
  }
 }
