@@ -8,6 +8,12 @@ language: urdu            # urdu | english
 # Uploads paused until every account is connected. Set to true to start posting.
 upload_enabled: false
 
+# Approval agent (Telegram): every video is sent to the owner first; only Approve posts it.
+approval:
+  enabled: true
+  required: true        # no Telegram keys = nothing is posted
+  wait_minutes: 240     # no answer in this time = not posted
+
 # Channel branding + SEO (same name on YouTube, Facebook, Instagram, TikTok)
 channel:
   name: "Urdu Kahani Chaupal"

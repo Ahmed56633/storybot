@@ -1,0 +1,136 @@
+"""Approval agent: sends the finished video to the owner on Telegram with Approve / Reject buttons
+and waits for the answer. Free (Telegram Bot API). Needs secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.
+
+Nothing is posted unless the owner presses Approve. No answer in time = not posted.
+"""
+import json
+import os
+import subprocess
+import time
+import uuid
+
+import requests
+
+API = "https://api.telegram.org/bot{token}/{method}"
+MAX_SEND = 45 * 1024 * 1024  # Telegram bots can send files up to 50 MB
+
+
+def enabled():
+    return bool(os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID"))
+
+
+def _call(method, files=None, timeout=70, **params):
+    url = API.format(token=os.environ["TELEGRAM_BOT_TOKEN"], method=method)
+    for attempt in range(3):
+        try:
+            if files:
+                r = requests.post(url, data=params, files=files, timeout=300)
+            else:
+                r = requests.post(url, json=params, timeout=timeout)
+            data = r.json()
+            if data.get("ok"):
+                return data.get("result")
+            raise RuntimeError(f"Telegram {method}: {data.get('description')}")
+        except (requests.RequestException, ValueError):
+            if attempt == 2:
+                raise
+            time.sleep(5)
+
+
+def send_text(text):
+    if enabled():
+        try:
+            _call("sendMessage", chat_id=os.environ["TELEGRAM_CHAT_ID"], text=text)
+        except Exception as e:  # noqa: BLE001
+            print(f"  Telegram message failed: {e}")
+
+
+def _small_copy(video, work):
+    """Telegram limit is 50 MB: send a lighter copy if needed (the real upload uses the full video)."""
+    if os.path.getsize(video) <= MAX_SEND:
+        return video
+    small = os.path.join(work, "telegram_preview.mp4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-vf", "scale=720:-2",
+                    "-c:v", "libx264", "-crf", "30", "-preset", "veryfast", "-c:a", "aac", "-b:a", "96k",
+                    small], check=True)
+    return small
+
+
+def _caption(story, post_note):
+    part = f"  (قسط {story['part']}/{story['parts']})" if story.get("parts", 1) > 1 else ""
+    lines = [
+        "🎬 نئی کہانی تیار ہے" + part,
+        f"📖 {story.get('title', '')}",
+        f"🔤 {story.get('title_roman', '')}",
+        f"💡 سبق: {story.get('moral', '')}",
+        "",
+        post_note,
+        "✅ Approve = post karo     ❌ Reject = post na karo",
+    ]
+    return "\n".join(lines)[:1000]
+
+
+def notify(video, story, work, note):
+    """Just show the video (no buttons, no waiting) - used while uploads are switched off."""
+    with open(_small_copy(video, work), "rb") as f:
+        _call("sendVideo", files={"video": ("story.mp4", f, "video/mp4")},
+              chat_id=str(os.environ["TELEGRAM_CHAT_ID"]).strip(),
+              caption=_caption(story, note).replace("✅ Approve = post karo     ❌ Reject = post na karo", ""),
+              supports_streaming="true")
+
+
+def ask(video, story, work, wait_seconds, post_note):
+    """Returns 'approved', 'rejected' or 'timeout'."""
+    chat = str(os.environ["TELEGRAM_CHAT_ID"]).strip()
+    rid = uuid.uuid4().hex[:10]
+    keyboard = {"inline_keyboard": [[{"text": "✅ Approve", "callback_data": f"ok:{rid}"},
+                                     {"text": "❌ Reject", "callback_data": f"no:{rid}"}]]}
+
+    # forget old button presses so only answers to this video count
+    old = _call("getUpdates", offset=-1, timeout=0) or []
+    offset = old[-1]["update_id"] + 1 if old else None
+
+    with open(_small_copy(video, work), "rb") as f:
+        msg = _call("sendVideo", files={"video": ("story.mp4", f, "video/mp4")}, chat_id=chat,
+                    caption=_caption(story, post_note), supports_streaming="true",
+                    reply_markup=json.dumps(keyboard))
+    msg_id = msg["message_id"]
+    print(f"  sent to Telegram, waiting up to {wait_seconds / 60:.0f} min for Approve / Reject")
+
+    end = time.time() + wait_seconds
+    decision = None
+    while time.time() < end and not decision:
+        params = {"timeout": int(min(50, max(1, end - time.time()))),
+                  "allowed_updates": ["callback_query", "message"]}
+        if offset is not None:
+            params["offset"] = offset
+        try:
+            updates = _call("getUpdates", **params) or []
+        except Exception as e:  # noqa: BLE001  (network hiccup: keep waiting)
+            print(f"  Telegram poll problem: {e}")
+            time.sleep(10)
+            continue
+        for u in updates:
+            offset = u["update_id"] + 1
+            cq = u.get("callback_query")
+            if cq and str(cq.get("from", {}).get("id")) == chat and cq.get("data") in (f"ok:{rid}", f"no:{rid}"):
+                decision = "approved" if cq["data"].startswith("ok") else "rejected"
+                _call("answerCallbackQuery", callback_query_id=cq["id"],
+                      text="Approved ✅" if decision == "approved" else "Rejected ❌")
+                break
+            elif cq:
+                try:
+                    _call("answerCallbackQuery", callback_query_id=cq["id"], text="Ye purani video hai.")
+                except Exception:  # noqa: BLE001
+                    pass
+
+    try:
+        _call("editMessageReplyMarkup", chat_id=chat, message_id=msg_id,
+              reply_markup={"inline_keyboard": []})
+    except Exception:  # noqa: BLE001
+        pass
+    decision = decision or "timeout"
+    send_text({"approved": "✅ Approved. Video post ki ja rahi hai.",
+               "rejected": "❌ Rejected. Ye video post nahi hogi.",
+               "timeout": "⏰ Waqt khatam, jawab nahi mila. Ye video post nahi hogi."}[decision])
+    return decision

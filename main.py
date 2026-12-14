@@ -15,6 +15,7 @@ from datetime import datetime, timedelta, timezone
 
 import yaml
 
+from storybot import approval
 from storybot import history as hist
 from storybot import images as images_mod
 from storybot import llm as llm_mod
@@ -72,11 +73,13 @@ def main():
     ap.add_argument("--no-upload", action="store_true")
     ap.add_argument("--random-wait", action="store_true")
     args = ap.parse_args()
+    started = time.time()
 
     with open(os.path.join(ROOT, "config.yaml"), encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
     keys = ["GITHUB_TOKEN", "CF_ACCOUNT_ID", "CF_API_TOKEN", "GROQ_API_KEY", "GEMINI_API_KEY", "HF_TOKEN",
-            "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "FB_PAGE_ID", "FB_PAGE_TOKEN", "IG_USER_ID"]
+            "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "FB_PAGE_ID", "FB_PAGE_TOKEN", "IG_USER_ID",
+            "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"]
     print("Keys found: " + ", ".join(f"{k}={'yes' if os.environ.get(k) else 'NO'}" for k in keys))
     history = hist.load()
     post_at = _slot_deadline(cfg, datetime.now(timezone.utc)) if args.random_wait else None
@@ -138,18 +141,56 @@ def main():
                         os.path.join(out_dir, "short.mp4"))
 
     results = {}
-    if args.no_upload or not cfg.get("upload_enabled", True):
-        print("5/5 Skipping uploads (--no-upload or upload_enabled: false)")
+    uploads_on = not args.no_upload and cfg.get("upload_enabled", True)
+    need = {"youtube": "YT_REFRESH_TOKEN", "facebook": "FB_PAGE_TOKEN", "instagram": "IG_USER_ID",
+            "tiktok": "TIKTOK_REFRESH_TOKEN"}
+    order = [n for n, on in cfg["platforms"].items() if on and os.environ.get(need.get(n, ""), "")]
+    if not order:
+        post_at = None
+
+    acfg = cfg.get("approval", {})
+    if acfg.get("enabled", True) and approval.enabled():
+        print("Approval: asking the owner on Telegram...")
+        if uploads_on and order:
+            if post_at and post_at > datetime.now(timezone.utc):
+                local = post_at.astimezone(timezone(timedelta(hours=cfg["schedule"]["utc_offset_hours"])))
+                note = f"Approve karne par {local:%I:%M %p} (PKT) par post hogi: {', '.join(order)}"
+            else:
+                note = f"Approve karne par foran post hogi: {', '.join(order)}"
+        else:
+            note = "Abhi uploading band hai. Ye sirf check karne ke liye hai."
+        if not (uploads_on and order):
+            try:
+                approval.notify(video, story, work, note)
+                print("  sent to Telegram for viewing (uploads are off, not waiting)")
+            except Exception as e:  # noqa: BLE001
+                print(f"  Telegram send failed: {e}")
+            acfg = {**acfg, "skip_wait": True}
+        job_left = started + acfg.get("job_minutes", 290) * 60 - 30 * 60 - time.time()
+        wait = max(60, min(acfg.get("wait_minutes", 240) * 60, job_left))
+        if acfg.get("skip_wait"):
+            decision = "not asked (uploads off)"
+        else:
+            try:
+                decision = approval.ask(video, story, work, wait, note)
+            except Exception as e:  # noqa: BLE001
+                print(f"  Telegram approval failed: {e}")
+                decision = "error"
+        results["approval"] = decision
+        print(f"  approval: {decision}")
+        if decision != "approved":
+            uploads_on = False
+    elif uploads_on and acfg.get("required", True):
+        print("  approval is required but Telegram is not connected: not uploading")
+        uploads_on = False
+
+    if not uploads_on:
+        print("5/5 Not uploading (uploads off, --no-upload, or not approved)")
     else:
         print("5/5 Uploading...")
-        need = {"youtube": "YT_REFRESH_TOKEN", "facebook": "FB_PAGE_TOKEN", "instagram": "IG_USER_ID",
-                "tiktok": "TIKTOK_REFRESH_TOKEN"}
-        order = [n for n, on in cfg["platforms"].items() if on and os.environ.get(need.get(n, ""), "")]
         skipped = [n for n, on in cfg["platforms"].items() if on and n not in order]
         if skipped:
             print(f"  not connected yet (no keys), skipping: {', '.join(skipped)}")
-        if not order:
-            post_at = None
         if post_at:
             _wait_until(post_at, cfg)
         random.shuffle(order)
@@ -169,7 +210,9 @@ def main():
 
     hist.add(history, story, cast, results, refs)
     print("Done.")
-    if results and all(str(r).startswith("FAILED") for r in results.values()):
+    ups = {k: v for k, v in results.items() if k != "approval"}
+    if ups and all(str(r).startswith("FAILED") for r in ups.values()):
+        approval.send_text("⚠️ Upload fail ho gaya: " + ", ".join(ups))
         sys.exit(1)
 
 
