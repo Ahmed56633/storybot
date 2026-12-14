@@ -1,0 +1,35 @@
+name: Test Make (Facebook + Instagram)
+on:
+  workflow_dispatch:
+    inputs:
+      real_video:
+        description: "true = send the last preview video for real posting; false = only a sample so Make learns the fields"
+        default: "false"
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests PyYAML
+      - run: git clone -q --depth 1 -b preview "https://github.com/${{ github.repository }}" preview
+      - env:
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+          REAL: ${{ inputs.real_video }}
+        run: |
+          python - <<'PY'
+          import json, os, requests, yaml
+          from storybot import uploaders
+          if os.environ["REAL"] == "true":
+              cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
+              story = json.load(open("preview/story.json", encoding="utf-8"))["story"]
+              print(uploaders.make_meta("preview/short.mp4", story, cfg))
+          else:
+              sample = {"video_url": "https://example.com/sample.mp4", "title": "Sample title",
+                        "caption": "Sample caption #urdukahani", "facebook": True, "instagram": True}
+              r = requests.post(os.environ["MAKE_WEBHOOK_URL"].strip(), json=sample, timeout=60)
+              print("Make answered:", r.status_code, r.text[:100])
+          PY
