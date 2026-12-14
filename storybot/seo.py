@@ -36,7 +36,7 @@ def build(story, cfg):
         title = f"{title} (Part {story['part']}/{story['parts']})"
     title_kw = [k.title() for k in trend_kw if 6 <= len(k) <= 22][:3]
     for extra in [*(f" | {k}" for k in title_kw), " | Urdu Kahani", " | Moral Story"]:
-        if len(title) + len(extra) + 8 <= 100:
+        if len(title) + len(extra) + 9 <= 100:
             title += extra
             break
     yt_title = title if "#shorts" in title.lower() else f"{title[:91]} #shorts"
