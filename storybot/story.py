@@ -11,6 +11,7 @@ from .history import avoid_lists, is_repeat
 from .llm import ask_json
 
 EFFECTS = "none, rain, snow, dust, sparkle, embers, fog, light"
+STICKERS = ("sad", "wow", "love", "pray", "angry", "happy", "idea", "star")
 
 SCHEMA = """Return ONLY JSON with this exact shape:
 {
@@ -30,7 +31,8 @@ SCHEMA = """Return ONLY JSON with this exact shape:
   ],
   "scenes": [
     {"shot": "in English, max 30 words: who does what, emotion, camera angle", "characters": ["c1"],
-     "effect": "one of: %(effects)s"}
+     "effect": "one of: %(effects)s", "ambience": "one of: none, birds, crickets, wind, water",
+     "sticker": "none, or ONE of: sad, wow, love, pray, angry, happy, idea, star"}
   ],
   "segments": [
     {"speaker": "narrator", "text": "spoken words in %(lang)s", "scene": 0},
@@ -59,6 +61,8 @@ RULES = """STORY RULES
 - Every segment's "scene" is the index of the picture shown while it is spoken. Scenes go in order; use every scene; change the picture often (every 1-2 sentences).
 - Scene "shot": ONE visual moment. Vary the camera (close-up on a face, wide shot, low angle, over-the-shoulder, hands holding an object...). Do NOT describe the characters' looks there (that is added automatically).
 - NEVER put readable things in a shot: no signs, boards, letters, documents with writing, screens, books with visible text, banners or "text of the moral". AI pictures cannot write Urdu. Show faces, actions and objects instead (an envelope, a closed book, a box).
+- "ambience": soft background sound of the place (birds for daytime village/garden, crickets for night, wind for open land or storms, water for river/sea/rain, else none).
+- "sticker": a small emoji that pops up for a moment. Use it in AT MOST 3 scenes of the whole story, only at the strongest emotional moments (sad = 😢, wow = 😮, love = ❤️, pray = 🤲, angry = 😠, happy = 😊, idea = 💡, star = ⭐); every other scene "none".
 - "effect": the atmosphere effect for that scene (rain only if it rains in the story, sparkle for magic, embers for fire, dust for old rooms or roads, light for a happy reveal, else none).
 """
 
@@ -188,6 +192,13 @@ def _clean(story, cfg, max_scenes):
         if sc.get("effect") not in EFFECTS.replace(" ", "").split(","):
             sc["effect"] = "none"
         sc["shot"] = _safe_shot(sc.get("shot") or sc.get("image_prompt") or "")
+        if sc.get("ambience") not in ("birds", "crickets", "wind", "water"):
+            sc["ambience"] = "none"
+        if sc.get("sticker") not in STICKERS:
+            sc["sticker"] = "none"
+    used = [sc for sc in story["scenes"] if sc["sticker"] != "none"]
+    for sc in used[3:]:          # keep it natural: never more than 3 stickers
+        sc["sticker"] = "none"
     segs = []
     for s in story["segments"]:
         text = (s.get("text") or "").strip()

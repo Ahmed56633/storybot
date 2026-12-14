@@ -86,16 +86,13 @@ def _ease(t):
 
 def plan_shots(dur, subj, src_w, src_h, rng, first_kind=None):
     kmax = src_w / RW                      # whole picture width visible
-    if dur < 3.2:
-        n = 1
-    elif dur < 6.5:
-        n = 2
-    else:
-        n = 3
+    n = max(1, min(4, int(dur / 2.3 + 0.5)))   # a fresh angle about every 2-2.5 seconds
     lens = [dur / n] * n
     wides = ["establish", "pan", "pull_out", "tilt"]
     closes = ["push_subject", "closeup_drift", "tilt"]
-    kinds = [first_kind or rng.choice(wides)] + [rng.choice(closes) for _ in range(n - 1)]
+    kinds = [first_kind or rng.choice(wides)]
+    for _ in range(n - 1):  # never the same move twice in a row
+        kinds.append(rng.choice([k for k in closes + wides[:2] if k != kinds[-1]]))
     sx, sy = subj
     shots = []
     for kind, L in zip(kinds, lens):
@@ -241,6 +238,81 @@ class Effect:
         return img
 
 
+# ---------------------------------------------------------------- light leak + stickers
+
+def _leak_layer(rng):
+    """A soft warm film light leak that slides across the frame for a moment at a scene change."""
+    small = np.zeros((RH // 8, RW // 4), np.float32)
+    for _ in range(3):
+        cx, cy = rng.uniform(0, RW // 4), rng.uniform(0, RH // 8)
+        r = rng.uniform(25, 60)
+        yy, xx = np.ogrid[0:RH // 8, 0:RW // 4]
+        small += np.exp(-(((xx - cx) / r) ** 2 + ((yy - cy) / (r * 1.6)) ** 2))
+    small = np.clip(small / small.max(), 0, 1)
+    mask = cv2.resize(small, (RW * 2, RH), interpolation=cv2.INTER_CUBIC)
+    color = np.array(rng.choice([[60, 150, 255], [90, 120, 255], [150, 200, 255]]), np.float32)  # BGR warm
+    return (mask[..., None] * color).astype(np.uint8)
+
+
+STICKER_CODES = {"sad": "1f622", "wow": "1f62e", "love": "2764", "pray": "1f932", "angry": "1f620",
+                 "happy": "1f60a", "idea": "1f4a1", "star": "2b50"}
+
+
+def _sticker_png(name):
+    """Noto Emoji picture (free, open licence), cached on disk."""
+    code = STICKER_CODES.get(name)
+    if not code:
+        return None
+    cache = os.path.join(os.path.expanduser("~"), ".cache", "storybot", "emoji")
+    os.makedirs(cache, exist_ok=True)
+    path = os.path.join(cache, f"{code}.png")
+    if not os.path.exists(path):
+        try:
+            import requests
+            r = None
+            for url in (f"https://raw.githubusercontent.com/googlefonts/noto-emoji/main/png/128/emoji_u{code}.png",
+                        f"https://cdn.jsdelivr.net/gh/googlefonts/noto-emoji@main/png/128/emoji_u{code}.png"):
+                r = requests.get(url, timeout=30)
+                if r.status_code == 200 and r.content[:4] == b"\x89PNG":
+                    break
+            else:
+                print(f"  sticker '{name}' not available")
+                return None
+            with open(path, "wb") as f:
+                f.write(r.content)
+        except Exception:  # noqa: BLE001
+            return None
+    im = cv2.imread(path, cv2.IMREAD_UNCHANGED)
+    return im if im is not None and im.shape[2] == 4 else None
+
+
+def _put_sticker(fr, png, t, pos):
+    """Pop in (small bounce), stay, fade out. t = seconds since the sticker started."""
+    if t < 0 or t > 2.0:
+        return fr
+    if t < 0.3:
+        sc = 1.18 * math.sin(t / 0.3 * math.pi / 2)
+    elif t < 0.45:
+        sc = 1.18 - 0.18 * (t - 0.3) / 0.15
+    else:
+        sc = 1.0
+    alpha = 1.0 if t < 1.6 else max(0.0, 1 - (t - 1.6) / 0.4)
+    size = int(150 * sc)
+    if size < 8:
+        return fr
+    st = cv2.resize(png, (size, size), interpolation=cv2.INTER_AREA)
+    x, y = int(pos[0] - size / 2), int(pos[1] - size / 2)
+    x0, y0 = max(x, 0), max(y, 0)
+    x1, y1 = min(x + size, RW), min(y + size, RH)
+    if x1 <= x0 or y1 <= y0:
+        return fr
+    part = st[y0 - y:y1 - y, x0 - x:x1 - x]
+    a = (part[..., 3:4].astype(np.float32) / 255.0) * alpha
+    roi = fr[y0:y1, x0:x1].astype(np.float32)
+    fr[y0:y1, x0:x1] = (roi * (1 - a) + part[..., :3].astype(np.float32) * a).astype(np.uint8)
+    return fr
+
+
 # ---------------------------------------------------------------- timing
 
 def scene_plan(seg_times, n_scenes, total):
@@ -264,8 +336,9 @@ def scene_plan(seg_times, n_scenes, total):
 
 # ---------------------------------------------------------------- video frames
 
-def render_frames(images, plan, effects, fps, xfade, out_path, use_depth=True):
+def render_frames(images, plan, effects, fps, xfade, out_path, use_depth=True, stickers=None):
     rng = np.random.default_rng(random.randint(0, 1 << 30))
+    stickers = stickers or []
     pyrng = random.Random(random.randint(0, 1 << 30))
     proc = subprocess.Popen(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24",
@@ -287,6 +360,11 @@ def render_frames(images, plan, effects, fps, xfade, out_path, use_depth=True):
                            first_kind="establish" if idx == 0 else None)
         eff = Effect(effects[sc] if sc < len(effects) else "none", rng)
         frames_needed = int(round(dur * fps))
+        leak = _leak_layer(rng) if (idx > 0 and pyrng.random() < 0.4) else None
+        leak_n = int(0.8 * fps)
+        name = stickers[sc] if sc < len(stickers) else "none"
+        png = _sticker_png(name) if name != "none" else None
+        spos = (pyrng.choice([RW * 0.24, RW * 0.76]), RH * pyrng.uniform(0.2, 0.32))
         produced = 0
         g = 0
         for si, shot in enumerate(shots):
@@ -304,11 +382,18 @@ def render_frames(images, plan, effects, fps, xfade, out_path, use_depth=True):
                 if carry and produced < len(carry):
                     a = (produced + 1) / (len(carry) + 1)
                     fr = cv2.addWeighted(fr, a, carry[produced], 1 - a, 0)
+                if leak is not None and produced < leak_n:
+                    k = math.sin(produced / leak_n * math.pi) * 0.33
+                    off = int(produced / leak_n * RW * 0.8)
+                    fr = cv2.addWeighted(fr, 1.0, leak[:, off:off + RW], k, 0)
+                if png is not None:
+                    fr = _put_sticker(fr, png, produced / fps - 0.5, spos)
                 proc.stdin.write(fr.tobytes())
                 produced += 1
         carry = carry[-xfade:] if idx < len(plan) - 1 else []
         total_frames += produced
-        print(f"  picture {idx + 1}/{len(plan)}: {len(shots)} shot(s), {dur:.1f}s, effect={eff.kind}")
+        print(f"  picture {idx + 1}/{len(plan)}: {len(shots)} shot(s), {dur:.1f}s, effect={eff.kind}"
+              + (", light leak" if leak is not None else "") + (f", sticker={name}" if png is not None else ""))
     proc.stdin.close()
     proc.wait()
     if proc.returncode != 0:
@@ -334,17 +419,47 @@ def _bp(x, lo, hi):
     return lfilter(b, a, x).astype(np.float32)
 
 
-def make_sfx(plan, effects, total, path):
+def _ambience(kind, n, dur, rng):
+    """Very soft natural background sounds, made in code (no copyright)."""
+    out = np.zeros(n, np.float32)
+    if kind == "birds":
+        for _ in range(int(dur * 1.3)):
+            st = int(rng.uniform(0, max(dur - 0.4, 0.1)) * SR)
+            for k in range(rng.integers(1, 4)):  # a short phrase of 1-3 chirps
+                ln = int(rng.uniform(0.06, 0.14) * SR)
+                tt = np.arange(ln) / SR
+                f0 = rng.uniform(2600, 4200)
+                sweep = f0 + rng.uniform(-900, 900) * tt / tt[-1]
+                ch = np.sin(2 * math.pi * np.cumsum(sweep) / SR) * np.sin(np.linspace(0, math.pi, ln)) ** 2
+                a = st + k * int(0.16 * SR)
+                out[a:a + ln] += (ch * 0.05)[:len(out[a:a + ln])]
+    elif kind == "crickets":
+        tt = np.arange(n) / SR
+        carrier = np.sin(2 * math.pi * 4600 * tt)
+        pulse = (np.sin(2 * math.pi * 30 * tt) > 0.6).astype(np.float32)
+        gate = (np.sin(2 * math.pi * 0.9 * tt + rng.uniform(0, 6)) > 0.2).astype(np.float32)
+        out = _lp(carrier * pulse * gate, 6000) * 0.035
+    elif kind == "wind":
+        mod = 0.55 + 0.45 * np.sin(np.linspace(0, dur * 0.7, n) + rng.uniform(0, 6))
+        out = _bp(_noise(n, rng), 150, 900) * 0.22 * mod
+    elif kind == "water":
+        mod = 0.7 + 0.3 * np.sin(np.linspace(0, dur * 2.2, n))
+        out = _bp(_noise(n, rng), 400, 2500) * 0.12 * mod
+    return out
+
+
+def make_sfx(plan, effects, total, path, ambiences=None, stickers=None):
+    ambiences, stickers = ambiences or [], stickers or []
     rng = np.random.default_rng(random.randint(0, 1 << 30))
     out = np.zeros(int(SR * (total + 1)), np.float32)
     t = 0.0
     for i, (sc, dur) in enumerate(plan):
         s = int(t * SR)
-        if i > 0:   # whoosh on every picture change
+        if i > 0 and rng.random() < 0.6:   # soft whoosh on most picture changes (not all: stays natural)
             n = int(0.45 * SR)
             w = _bp(_noise(n, rng), 300, 3000)
             env = np.sin(np.linspace(0, math.pi, n)) ** 2
-            out[max(s - n // 2, 0):max(s - n // 2, 0) + n] += (w * env * 0.18)[:len(out[max(s - n // 2, 0):max(s - n // 2, 0) + n])]
+            out[max(s - n // 2, 0):max(s - n // 2, 0) + n] += (w * env * 0.11)[:len(out[max(s - n // 2, 0):max(s - n // 2, 0) + n])]
         kind = effects[sc] if sc < len(effects) else "none"
         n = int(dur * SR)
         fade = np.minimum(1, np.minimum(np.arange(n) / (0.4 * SR), (n - np.arange(n)) / (0.4 * SR)))
@@ -375,6 +490,15 @@ def make_sfx(plan, effects, total, path):
             amb = None
         if amb is not None:
             out[s:s + n] += (amb * fade)[:len(out[s:s + n])]
+        place = ambiences[sc] if sc < len(ambiences) else "none"
+        if place != "none":
+            out[s:s + n] += (_ambience(place, n, dur, rng) * fade)[:len(out[s:s + n])]
+        if (stickers[sc] if sc < len(stickers) else "none") != "none":  # soft "pop" with the sticker
+            ln = int(0.12 * SR)
+            tt = np.arange(ln) / SR
+            pop = np.sin(2 * math.pi * (500 + 900 * tt / tt[-1]) * tt) * np.exp(-tt * 30) * 0.12
+            a = s + int(0.5 * SR)
+            out[a:a + ln] += pop[:len(out[a:a + ln])]
         t += dur
     out = np.clip(out, -1, 1)
     with wave.open(path, "wb") as w:
@@ -476,12 +600,14 @@ def build_video(images, voice_path, music_path, words, seg_times, story, cast, c
     tail = 2.8 if story.get("part", 1) < story.get("parts", 1) else 1.3
     total = duration(voice_path) + tail
     effects = [sc.get("effect", "none") for sc in story["scenes"]]
+    ambiences = [sc.get("ambience", "none") for sc in story["scenes"]]
+    stickers = [sc.get("sticker", "none") for sc in story["scenes"]] if rc.get("stickers", True) else []
     plan = scene_plan(seg_times, len(images), total)
 
     raw = os.path.join(work, "frames.mp4")
     render_frames(images, plan, effects, fps, rc.get("crossfade_frames", 8), raw,
-                  use_depth=rc.get("parallax", True))
-    sfx = make_sfx(plan, effects, total, os.path.join(work, "sfx.wav"))
+                  use_depth=rc.get("parallax", True), stickers=stickers)
+    sfx = make_sfx(plan, effects, total, os.path.join(work, "sfx.wav"), ambiences, stickers)
 
     palette_pool = cfg["caption_colors"][1:]
     random.shuffle(palette_pool)
