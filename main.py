@@ -196,7 +196,8 @@ def main():
             now = datetime.now(timezone.utc)
             local = (post_at or now).astimezone(timezone(timedelta(hours=cfg["schedule"]["utc_offset_hours"])))
             note = (f"Approve karne par {local:%I:%M %p} (PKT) par post hogi" if post_at and post_at > now
-                    else "Approve karne par foran post hogi") + ": YouTube, TikTok, Facebook, Instagram"
+                    else "Approve karne par foran post hogi") + ": " + ", ".join({"youtube": "YouTube", "tiktok": "TikTok (drafts)",
+                                    "make_meta": "Facebook + Instagram"}.get(n, n) for n in order)
             job_left = started + acfg.get("job_minutes", 290) * 60 - 25 * 60 - time.time()
             wait = max(60, min(acfg.get("wait_minutes", 180) * 60, job_left))
             try:
@@ -232,6 +233,9 @@ def main():
             results["approval"] = decision
             if decision != "approved":
                 uploads_on = False
+            elif not cfg["platforms"].get("youtube"):
+                approval.send_text("▶️ YouTube: jab tak audit pass na ho, upar wali video YouTube app se khud upload "
+                                   "kar dein (title aur description upar wale message se copy karein).")
             break
 
     if not uploads_on:

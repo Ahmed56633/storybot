@@ -91,12 +91,13 @@ render:
 
 # Where to upload. Set false to switch a platform off.
 platforms:
-  youtube: true
+  youtube: false     # ON again after the YouTube API audit (until then uploads are locked private)
   facebook: true
   instagram: true
   tiktok: true
 
 youtube_privacy: private      # change to public after checking your first few videos
+tiktok_mode: inbox            # inbox = goes to your TikTok drafts, you tap Post (public). direct = after TikTok approves the app
 tiktok_privacy: SELF_ONLY     # sandbox: only you can see the post until TikTok approves the app
 facebook_publish: true
 instagram_share_to_feed: true

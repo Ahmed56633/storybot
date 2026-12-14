@@ -160,10 +160,28 @@ def _tiktok_token():
     return access_token()
 
 
+def _tiktok_inbox(video, h, size):
+    """Until TikTok approves the app, direct posts can only be private. So the video goes to the
+    owner's TikTok inbox (drafts) instead: TikTok sends a notification, one tap posts it publicly."""
+    r = requests.post(f"{TT}/post/publish/inbox/video/init/", headers=h, json={
+        "source_info": {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": size, "total_chunk_count": 1},
+    }, timeout=60).json()
+    if r.get("error", {}).get("code") not in (None, "ok"):
+        raise RuntimeError(f"TikTok inbox init failed: {r}")
+    with open(video, "rb") as f:
+        up = requests.put(r["data"]["upload_url"], data=f, timeout=600, headers={
+            "Content-Type": "video/mp4", "Content-Length": str(size),
+            "Content-Range": f"bytes 0-{size - 1}/{size}"})
+    up.raise_for_status()
+    return f"tiktok inbox {r['data']['publish_id']} (open TikTok -> notification -> Post)"
+
+
 def tiktok(video, story, cfg):
     token = _tiktok_token()
     h = {"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8"}
     size = os.path.getsize(video)
+    if cfg.get("tiktok_mode", "inbox") == "inbox":
+        return _tiktok_inbox(video, h, size)
 
     info = requests.post(f"{TT}/post/publish/creator_info/query/", headers=h, timeout=60).json()
     options = info.get("data", {}).get("privacy_level_options", [])
