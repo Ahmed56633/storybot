@@ -163,6 +163,8 @@ def main():
     from storybot.tiktok_auth import connected as tiktok_connected
     order = [n for n, on in cfg["platforms"].items()
              if on and (tiktok_connected() if n == "tiktok" else os.environ.get(need.get(n, ""), ""))]
+    if os.environ.get("MAKE_WEBHOOK_URL") and (cfg["platforms"].get("facebook") or cfg["platforms"].get("instagram")):
+        order = [n for n in order if n not in ("facebook", "instagram")] + ["make_meta"]  # FB + IG via Make.com
     if not order:
         post_at = None
 
@@ -206,7 +208,8 @@ def main():
         print("5/5 Not uploading (uploads off, --no-upload, or not approved)")
     else:
         print("5/5 Uploading...")
-        skipped = [n for n, on in cfg["platforms"].items() if on and n not in order]
+        skipped = [n for n, on in cfg["platforms"].items() if on and n not in order
+                   and not (n in ("facebook", "instagram") and "make_meta" in order)]
         if skipped:
             print(f"  not connected yet (no keys), skipping: {', '.join(skipped)}")
         if post_at:

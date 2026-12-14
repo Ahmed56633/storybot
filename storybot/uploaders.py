@@ -204,4 +204,43 @@ def tiktok(video, story, cfg):
     return f"tiktok {publish_id} (still processing, {privacy})"
 
 
-UPLOADERS = {"youtube": youtube, "facebook": facebook, "instagram": instagram, "tiktok": tiktok}
+# ---------------- Facebook + Instagram through Make.com (free) ----------------
+# Meta's developer site is closed for this account, so Facebook Reels and Instagram Reels go through Make.com,
+# an official Meta partner: GitHub gives Make the video link + caption, Make posts it with its own Meta app.
+
+def _public_video_url(video):
+    """A direct .mp4 link Meta can download (Instagram needs a link, not a file)."""
+    hosts = [
+        ("catbox", lambda f: requests.post("https://catbox.moe/user/api.php", data={"reqtype": "fileupload"},
+                                           files={"fileToUpload": ("story.mp4", f, "video/mp4")}, timeout=300)),
+        ("0x0", lambda f: requests.post("https://0x0.st", files={"file": ("story.mp4", f, "video/mp4")},
+                                        headers={"User-Agent": "storybot/1.0"}, timeout=300)),
+    ]
+    last = None
+    for name, send in hosts:
+        try:
+            with open(video, "rb") as f:
+                r = send(f)
+            url = r.text.strip()
+            if r.status_code == 200 and url.startswith("https://") and url.endswith(".mp4"):
+                return url
+            last = f"{name}: {r.status_code} {url[:120]}"
+        except Exception as e:  # noqa: BLE001
+            last = f"{name}: {e}"
+    raise RuntimeError(f"could not host the video for Make ({last})")
+
+
+def make_meta(video, story, cfg):
+    url = _public_video_url(video)
+    meta = story.get("seo", {})
+    payload = {"video_url": url, "title": meta.get("title") or display_title(story),
+               "caption": _caption(story, 2100), "facebook": bool(cfg["platforms"].get("facebook")),
+               "instagram": bool(cfg["platforms"].get("instagram"))}
+    r = requests.post(os.environ["MAKE_WEBHOOK_URL"].strip(), json=payload, timeout=120)
+    if r.status_code >= 300:
+        raise RuntimeError(f"Make webhook {r.status_code}: {r.text[:200]}")
+    return f"sent to Make ({r.text.strip()[:60] or 'accepted'})"
+
+
+UPLOADERS = {"youtube": youtube, "facebook": facebook, "instagram": instagram, "tiktok": tiktok,
+             "make_meta": make_meta}
