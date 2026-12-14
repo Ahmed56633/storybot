@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connect TikTok – Urdu Kahani Chaupal</title>
+<style>body{font-family:system-ui,sans-serif;max-width:620px;margin:40px auto;padding:0 16px;line-height:1.6;color:#222}
+input{width:100%;font-size:17px;padding:10px;margin:8px 0;box-sizing:border-box}button{font-size:18px;padding:12px 22px;background:#fe2c55;color:#fff;border:0;border-radius:8px;cursor:pointer}</style></head>
+<body><h1>Connect TikTok</h1>
+<p>1. Paste the <b>Client key</b> of the Sandbox app (TikTok for Developers → Urdu Kahani Chaupal → Sandbox → Credentials).</p>
+<input id="k" placeholder="Client key" autocomplete="off">
+<p>2. Press the button, log in with <b>@urdukahanichaupal</b> and allow.</p>
+<button onclick="go()">Connect TikTok</button>
+<p style="color:#666;font-size:14px">After allowing, you come back to our home page with a code and a Copy button.</p>
+<script>
+try{document.getElementById('k').value=localStorage.getItem('ttkey')||''}catch(e){}
+function go(){var k=document.getElementById('k').value.trim();if(!k){alert('Client key paste karein');return}
+try{localStorage.setItem('ttkey',k)}catch(e){}
+location.href='https://www.tiktok.com/v2/auth/authorize/?client_key='+encodeURIComponent(k)+'&scope=user.info.basic,video.upload,video.publish&response_type=code&redirect_uri='+encodeURIComponent('https://ahmed56633.github.io/storybot/')+'&state=storybot';}
+</script></body></html>

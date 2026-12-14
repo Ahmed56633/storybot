@@ -160,7 +160,9 @@ def main():
     uploads_on = not args.no_upload and cfg.get("upload_enabled", True)
     need = {"youtube": "YT_REFRESH_TOKEN", "facebook": "FB_PAGE_TOKEN", "instagram": "IG_USER_ID",
             "tiktok": "TIKTOK_REFRESH_TOKEN"}
-    order = [n for n, on in cfg["platforms"].items() if on and os.environ.get(need.get(n, ""), "")]
+    from storybot.tiktok_auth import connected as tiktok_connected
+    order = [n for n, on in cfg["platforms"].items()
+             if on and (tiktok_connected() if n == "tiktok" else os.environ.get(need.get(n, ""), ""))]
     if not order:
         post_at = None
 

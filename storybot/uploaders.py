@@ -156,17 +156,8 @@ TT = "https://open.tiktokapis.com/v2"
 
 
 def _tiktok_token():
-    r = requests.post(f"{TT}/oauth/token/", data={
-        "client_key": os.environ["TIKTOK_CLIENT_KEY"],
-        "client_secret": os.environ["TIKTOK_CLIENT_SECRET"],
-        "grant_type": "refresh_token",
-        "refresh_token": os.environ["TIKTOK_REFRESH_TOKEN"],
-    }, headers={"Content-Type": "application/x-www-form-urlencoded"}, timeout=60)
-    r.raise_for_status()
-    data = r.json()
-    if "access_token" not in data:
-        raise RuntimeError(f"TikTok token refresh failed: {data}")
-    return data["access_token"]
+    from .tiktok_auth import access_token
+    return access_token()
 
 
 def tiktok(video, story, cfg):

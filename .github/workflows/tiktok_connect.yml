@@ -1,0 +1,45 @@
+name: Connect TikTok
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Code from the TikTok login page"
+        required: true
+permissions:
+  contents: write
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests cryptography
+      - name: Exchange the code for a long-lived login (saved encrypted)
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CODE: ${{ inputs.code }}
+        run: |
+          python - <<'PY'
+          import os, requests
+          from storybot import tiktok_auth, approval
+          out = tiktok_auth.exchange(os.environ["CODE"])
+          print("Connected. Scopes:", out.get("scope"))
+          h = {"Authorization": "Bearer " + out["access_token"]}
+          info = requests.get("https://open.tiktokapis.com/v2/user/info/?fields=display_name", headers=h, timeout=30).json()
+          name = info.get("data", {}).get("user", {}).get("display_name", "?")
+          print("TikTok account:", name)
+          approval.send_text(f"✅ TikTok connected: {name}")
+          PY
+      - name: Save the encrypted login
+        run: |
+          git config user.name storybot && git config user.email storybot@users.noreply.github.com
+          git add tiktok_token.enc
+          git commit -m "TikTok connected (encrypted token)"
+          git pull --rebase -q || true
+          git push -q
