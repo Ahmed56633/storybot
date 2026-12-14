@@ -15,6 +15,10 @@ def display_title(story):
 
 
 def _caption(story, max_len=2000, with_title=True):
+    meta = story.get("seo")
+    if meta:
+        text = (meta["title"] + "\n\n" if with_title else "") + meta["description"]
+        return text[:max_len]
     tags = " ".join(story.get("hashtags", [])[:15])
     parts = [display_title(story)] if with_title else []
     moral = story.get("moral", "") if story.get("part", 1) == story.get("parts", 1) else ""
@@ -39,14 +43,15 @@ def youtube(video, story, cfg):
         scopes=["https://www.googleapis.com/auth/youtube.upload"],
     )
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
-    title = display_title(story)[:90]
+    meta = story.get("seo", {})
+    title = meta.get("youtube_title") or display_title(story)[:90]
     if "#shorts" not in title.lower():
         title = f"{title} #shorts"[:100]
     body = {
         "snippet": {
             "title": title,
             "description": _caption(story, 4900, with_title=False),
-            "tags": story.get("tags", [])[:25],
+            "tags": meta.get("tags") or story.get("tags", [])[:25],
             "categoryId": "24",  # Entertainment
             "defaultLanguage": story.get("lang_code", "ur"),
             "defaultAudioLanguage": story.get("lang_code", "ur"),
@@ -62,6 +67,13 @@ def youtube(video, story, cfg):
     resp = None
     while resp is None:
         _, resp = req.next_chunk()
+    thumb = story.get("_thumb")
+    if thumb and os.path.exists(thumb):
+        try:
+            yt.thumbnails().set(videoId=resp["id"], media_body=MediaFileUpload(thumb, mimetype="image/jpeg")).execute()
+            print("  youtube: thumbnail set")
+        except Exception as e:  # noqa: BLE001  (needs a phone-verified channel)
+            print(f"  youtube: thumbnail not set ({str(e)[:160]})")
     return f"https://youtube.com/shorts/{resp['id']}"
 
 

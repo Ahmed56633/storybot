@@ -17,7 +17,7 @@ import yaml
 
 from storybot import approval
 from storybot import history as hist
-from storybot import research
+from storybot import research, seo, thumbnail
 from storybot import images as images_mod
 from storybot import llm as llm_mod
 from storybot.images import make_images
@@ -146,6 +146,15 @@ def main():
     music_path = compose(story.get("mood", "warm"), seg_times[-1]["end"] + 5, os.path.join(work, "music.wav"))
     video = build_video(pics, voice_path, music_path, words, seg_times, story, cast, cfg, work,
                         os.path.join(out_dir, "short.mp4"))
+
+    story["seo"] = seo.build(story, cfg)
+    try:
+        story["_thumb"] = thumbnail.make(pics, story, cfg, os.path.join(out_dir, "thumbnail.jpg"), work)
+        print("  thumbnail ready")
+    except Exception as e:  # noqa: BLE001  (a missing thumbnail must not stop the video)
+        print(f"  thumbnail failed: {e}")
+    with open(os.path.join(out_dir, "story.json"), "w", encoding="utf-8") as f:
+        json.dump({"story": story, "cast": cast}, f, ensure_ascii=False, indent=2)
 
     results = {}
     uploads_on = not args.no_upload and cfg.get("upload_enabled", True)

@@ -75,8 +75,27 @@ def _caption(story, post_note):
     return "\n".join(lines)[:1000]
 
 
+def _preview_details(story):
+    """Before the video: thumbnail + title, description and tags exactly as they will be posted."""
+    chat = str(os.environ["TELEGRAM_CHAT_ID"]).strip()
+    meta = story.get("seo")
+    thumb = story.get("_thumb")
+    if thumb and os.path.exists(thumb):
+        with open(thumb, "rb") as f:
+            _call("sendPhoto", files={"photo": ("thumbnail.jpg", f, "image/jpeg")}, chat_id=chat,
+                  caption="🖼️ Thumbnail")
+    if meta:
+        text = (f"📝 TITLE:\n{meta['youtube_title']}\n\n📄 DESCRIPTION:\n{meta['description']}\n\n"
+                f"🏷️ TAGS ({len(meta['tags'])}):\n{', '.join(meta['tags'])}")
+        _call("sendMessage", chat_id=chat, text=text[:4000])
+
+
 def notify(video, story, work, note):
     """Just show the video (no buttons, no waiting) - used while uploads are switched off."""
+    try:
+        _preview_details(story)
+    except Exception as e:  # noqa: BLE001
+        print(f"  details not sent: {e}")
     with open(_small_copy(video, work), "rb") as f:
         _call("sendVideo", files={"video": ("story.mp4", f, "video/mp4")},
               chat_id=str(os.environ["TELEGRAM_CHAT_ID"]).strip(),
@@ -95,6 +114,10 @@ def ask(video, story, work, wait_seconds, post_note):
     old = _call("getUpdates", offset=-1, timeout=0) or []
     offset = old[-1]["update_id"] + 1 if old else None
 
+    try:
+        _preview_details(story)
+    except Exception as e:  # noqa: BLE001
+        print(f"  details not sent: {e}")
     with open(_small_copy(video, work), "rb") as f:
         msg = _call("sendVideo", files={"video": ("story.mp4", f, "video/mp4")}, chat_id=chat,
                     caption=_caption(story, post_note), supports_streaming="true",
