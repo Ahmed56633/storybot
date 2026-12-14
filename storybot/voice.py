@@ -37,8 +37,10 @@ GEMINI_VOICES = {
              "Sadaltager"],
 }
 EDGE_URDU = {
-    "male": ["ur-PK-AsadNeural", "ur-IN-SalmanNeural"],
-    "female": ["ur-PK-UzmaNeural", "ur-IN-GulNeural"],
+    # Only the Pakistani (ur-PK) voices: Pakistani accent and lehja for every character.
+    # Different characters get different pitch/speed so two people never sound the same.
+    "male": ["ur-PK-AsadNeural"],
+    "female": ["ur-PK-UzmaNeural"],
 }
 AGE_STYLE = {  # speed, pitch factor
     "child": (1.05, 1.18), "teen": (1.04, 1.07), "young adult": (1.0, 1.0),
@@ -86,15 +88,26 @@ def _cast_urdu(story, fixed=None):
             c = looks[spk]
             gender = "female" if c.get("gender", "").lower().startswith("f") else "male"
             age = c.get("age_group", "adult").lower()
-        pool = EDGE_URDU[gender][:]
+        # a small boy sounds natural with the (higher) female voice, a little lower and quicker
+        voice_gender = "female" if (gender == "male" and age == "child") else gender
+        pool = EDGE_URDU[voice_gender][:]
         random.shuffle(pool)
         free = [v for v in pool if v not in used]
         voice = free[0] if free else min(pool, key=lambda v: len(used.get(v, [])))
         taken = used.get(voice, [])
-        offsets = [0, -14, 12, -24, 20]
-        hz = next((o for o in offsets if all(abs(o - t) >= 10 for t in taken)), random.randint(-20, 20))
+        by_age = {"child": [18, 26, 10], "teen": [8, 14, 2], "young adult": [0, 6, -6],
+                  "adult": [0, -10, 8, -16], "elderly": [-18, -24, -12]}
+        offsets = by_age.get(age, [0, -12, 10, -20, 18])
+        if gender == "male" and age == "child":
+            offsets = [-6, -10, -2]
+        if spk == "narrator":
+            offsets = [-4, 0, -8]
+        offsets = offsets + [o + d for d in (12, -12, 20, -20) for o in offsets]
+        hz = next((o for o in offsets if all(abs(o - t) >= 8 for t in taken)), random.randint(-24, 24))
         speed, pitch = AGE_STYLE.get(age, (1.0, 1.0))
-        speed *= random.uniform(0.97, 1.03)
+        if spk == "narrator":
+            speed = 0.95  # storyteller pace: calm and clear
+        speed *= random.uniform(0.98, 1.02)
         used.setdefault(voice, []).append(hz)
         cast[spk] = {"engine": "edge", "voice": voice, "pitch_hz": hz, "speed": round(speed, 3),
                      "pitch": pitch, "lang": "ur", "gemini": "Kore" if gender == "female" else "Puck"}
