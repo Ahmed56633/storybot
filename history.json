@@ -430,6 +430,22 @@
     "ur-PK-UzmaNeural"
    ],
    "uploads": {}
+  },
+  {
+   "date": "2026-12-14T12:33+00:00",
+   "title": "ٹوٹا بکس، نئی امید (Part 2/3)",
+   "moral": "سبق: محنت اور ہمت سے ہر رکاوٹ کو عبور کیا جا سکتا ہے",
+   "names": [
+    "نایاب"
+   ],
+   "place": "Mansoor Heights – cramped modern apartment with dim lighting, Karachi",
+   "genre": "rags to riches: a poor child or worker rises through hard work and patience",
+   "setting": "modern apartment in Karachi",
+   "voices": [
+    "ur-IN-SalmanNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {}
   }
  ],
  "neurons": {
@@ -439,14 +455,14 @@
   "2026-12-10": 5040,
   "2026-12-11": 3840,
   "2026-12-13": 3680,
-  "2026-12-14": 1120
+  "2026-12-14": 2560
  },
  "active_series": {
   "id": "33b330c8",
   "title": "ٹوٹا بکس، نئی امید",
   "title_roman": "Toota Box, Badi Umeed",
   "parts": 3,
-  "next_part": 2,
+  "next_part": 3,
   "place": "Mansoor Heights – cramped modern apartment with dim lighting, Karachi",
   "outline": "Part 1: نایاب کی جدوجہد اور ٹوٹے پینٹ بکس کی دریافت، جس سے اسے ایک موقع ملتا ہے۔ Part 2: نایاب اپنی نئی ملازمت سے بہتر ڈیزائن بناتا ہے، لیکن ایک بڑا پروجیکٹ اس کی آزمائش بن جاتا ہے۔ Part 3: نایاب اپنی محنت سے کمپنی کے سی ای او بن جاتا ہے اور اپنے خاندان کو نئی زندگی دیتا ہے۔",
   "characters": [
@@ -484,7 +500,8 @@
   "era": "timeless fairy-tale world",
   "style": "cinematic photorealistic film still, soft natural daylight, muted earthy tones",
   "summaries": [
-   "Nayab is thrown out of his cramped apartment, finds a mysterious paint box on the street, and uses it to create a mural that lands him a freelance gig."
+   "Nayab is thrown out of his cramped apartment, finds a mysterious paint box on the street, and uses it to create a mural that lands him a freelance gig.",
+   "Nayab lands a big corporate project, turns a mistake into a breakthrough design, and secures a major contract, but a bigger challenge looms."
   ],
   "refs": {
    "c1": "series/33b330c8/c1.jpg"
