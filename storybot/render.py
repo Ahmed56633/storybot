@@ -263,6 +263,11 @@ def _sticker_png(name):
     code = STICKER_CODES.get(name)
     if not code:
         return None
+    local = os.path.join(ROOT, "assets", "stickers", f"{code}.png")
+    if os.path.exists(local):
+        im = cv2.imread(local, cv2.IMREAD_UNCHANGED)
+        if im is not None and im.shape[2] == 4:
+            return im
     cache = os.path.join(os.path.expanduser("~"), ".cache", "storybot", "emoji")
     os.makedirs(cache, exist_ok=True)
     path = os.path.join(cache, f"{code}.png")

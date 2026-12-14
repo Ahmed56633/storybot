@@ -1,0 +1,2 @@
+Sticker pictures are drawn from the Noto Color Emoji font (Google), licensed under the SIL Open Font License 1.1.
+https://github.com/googlefonts/noto-emoji
