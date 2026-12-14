@@ -6,7 +6,7 @@
 language: urdu            # urdu | english
 
 # Uploads paused until every account is connected. Set to true to start posting.
-upload_enabled: false
+upload_enabled: true
 
 # Researcher + Competitor agents (free YouTube API key YT_API_KEY): once a day, trending themes only, never copies.
 research:
@@ -35,9 +35,9 @@ channel:
 # Length is decided by each story (short / medium / long). Shorts can be at most 3 minutes;
 # a story that needs more is split into parts.
 lengths:                  # spoken words (Urdu ~2.4 words per second)
-  short:  {words: [140, 200], scenes: [12, 16]}   # ~1 - 1.5 min
-  medium: {words: [200, 300], scenes: [16, 22]}   # ~1.5 - 2.2 min
-  long:   {words: [300, 380], scenes: [20, 26]}   # ~2.2 - 2.8 min
+  short:  {words: [120, 160], scenes: [14, 18]}   # ~45-60 s
+  medium: {words: [160, 200], scenes: [17, 22]}   # ~60-75 s
+  long:   {words: [200, 235], scenes: [20, 24]}   # ~75-88 s (Facebook Reels max 90 s; bigger stories become parts)
 
 # Series: some stories come in parts (Part 1, Part 2, ...) with the SAME characters,
 # voices, place and look. A new story always gets everything new.
