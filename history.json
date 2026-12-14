@@ -504,6 +504,28 @@
     "ur-PK-UzmaNeural"
    ],
    "uploads": {}
+  },
+  {
+   "date": "2026-12-14T20:39+00:00",
+   "title": "چھوٹا شکریہ، بڑا سبق (Part 1/3)",
+   "moral": "سبق: بزرگوں کی قدر کرو تو دل خوشی سے جھومے",
+   "names": [
+    "عائشہ",
+    "دادا صاحب",
+    "جناب فاروق"
+   ],
+   "place": "Gulshanpur School - a sunlit courtyard with old trees and a simple brick building",
+   "genre": "children and grandparents: children teach selfish adults a lesson about respecting elders",
+   "setting": "school in a small town",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "approved",
+    "tiktok": "tiktok inbox v_inbox_file~v2.7719257695051696134 (open TikTok -> notification -> Post)",
+    "make_meta": "FAILED: could not host the video for Make (0x0: ('Connection aborted.', TimeoutError('The write operation timed out')))"
+   }
   }
  ],
  "neurons": {
@@ -514,5 +536,95 @@
   "2026-12-11": 3840,
   "2026-12-13": 3680,
   "2026-12-14": 6480
+ },
+ "owner_notes": [
+  "Awaz Bhe Agr aise mil jaati to Maza aa jata",
+  "Approved",
+  "Ain Pe kaam kro Videos banao"
+ ],
+ "active_series": {
+  "id": "6436d335",
+  "title": "چھوٹا شکریہ، بڑا سبق",
+  "title_roman": "Chhota Shukriya, Bara Sabak",
+  "parts": 3,
+  "next_part": 2,
+  "place": "Gulshanpur School - a sunlit courtyard with old trees and a simple brick building",
+  "outline": "",
+  "characters": [
+   {
+    "id": "c1",
+    "name": "عائشہ",
+    "name_roman": "Aisha",
+    "gender": "female",
+    "age_group": "child",
+    "look": "young girl, fair skin, black braid, petite, wearing school uniform with navy blue skirt"
+   },
+   {
+    "id": "c2",
+    "name": "دادا صاحب",
+    "name_roman": "Dada Sahib",
+    "gender": "male",
+    "age_group": "elderly",
+    "look": "old man, light brown skin, white moustache, thin, wearing a simple kurta and white dhoti"
+   },
+   {
+    "id": "c3",
+    "name": "جناب فاروق",
+    "name_roman": "Farooq",
+    "gender": "male",
+    "age_group": "adult",
+    "look": "middle‑aged man, tanned, short hair, stout, in a khaki caretaker uniform"
+   }
+  ],
+  "cast": {
+   "narrator": {
+    "engine": "edge",
+    "voice": "ur-PK-UzmaNeural",
+    "pitch_hz": -4,
+    "speed": 0.965,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Kore"
+   },
+   "c3": {
+    "engine": "edge",
+    "voice": "ur-PK-AsadNeural",
+    "pitch_hz": 0,
+    "speed": 0.962,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Puck"
+   },
+   "c1": {
+    "engine": "edge",
+    "voice": "ur-PK-UzmaNeural",
+    "pitch_hz": 18,
+    "speed": 1.045,
+    "pitch": 1.18,
+    "lang": "ur",
+    "gemini": "Kore"
+   },
+   "c2": {
+    "engine": "edge",
+    "voice": "ur-PK-AsadNeural",
+    "pitch_hz": -18,
+    "speed": 0.911,
+    "pitch": 0.94,
+    "lang": "ur",
+    "gemini": "Puck"
+   }
+  },
+  "genre": "children and grandparents: children teach selfish adults a lesson about respecting elders",
+  "setting": "school in a small town",
+  "era": "present day",
+  "style": "cinematic photorealistic film still, soft natural daylight, muted earthy tones",
+  "summaries": [
+   "A tiny secret chocolate shared with an elder sparks a wave of gratitude among the children, leaving the selfish caretaker feeling alone. The story ends on a cliffhanger as Farooq confronts his loneliness."
+  ],
+  "refs": {
+   "c3": "series/6436d335/c3.jpg",
+   "c1": "series/6436d335/c1.jpg",
+   "c2": "series/6436d335/c2.jpg"
+  }
  }
 }
