@@ -446,6 +446,24 @@
     "ur-PK-UzmaNeural"
    ],
    "uploads": {}
+  },
+  {
+   "date": "2026-12-14T15:39+00:00",
+   "title": "ٹوٹا بکس، نئی امید (Part 3/3)",
+   "moral": "سبق: محنت اور سچائی ہمیشہ کامیابی کی بنیاد بنتی ہے",
+   "names": [
+    "نایاب"
+   ],
+   "place": "Mansoor Heights – cramped modern apartment with dim lighting, Karachi",
+   "genre": "rags to riches: a poor child or worker rises through hard work and patience",
+   "setting": "modern apartment in Karachi",
+   "voices": [
+    "ur-IN-SalmanNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "not asked (uploads off)"
+   }
   }
  ],
  "neurons": {
@@ -455,56 +473,6 @@
   "2026-12-10": 5040,
   "2026-12-11": 3840,
   "2026-12-13": 3680,
-  "2026-12-14": 2560
- },
- "active_series": {
-  "id": "33b330c8",
-  "title": "ٹوٹا بکس، نئی امید",
-  "title_roman": "Toota Box, Badi Umeed",
-  "parts": 3,
-  "next_part": 3,
-  "place": "Mansoor Heights – cramped modern apartment with dim lighting, Karachi",
-  "outline": "Part 1: نایاب کی جدوجہد اور ٹوٹے پینٹ بکس کی دریافت، جس سے اسے ایک موقع ملتا ہے۔ Part 2: نایاب اپنی نئی ملازمت سے بہتر ڈیزائن بناتا ہے، لیکن ایک بڑا پروجیکٹ اس کی آزمائش بن جاتا ہے۔ Part 3: نایاب اپنی محنت سے کمپنی کے سی ای او بن جاتا ہے اور اپنے خاندان کو نئی زندگی دیتا ہے۔",
-  "characters": [
-   {
-    "id": "c1",
-    "name": "نایاب",
-    "name_roman": "Nayab",
-    "gender": "male",
-    "age_group": "child",
-    "look": "light brown skin, short black hair, skinny, wearing faded shalwar kameez and a patched cap"
-   }
-  ],
-  "cast": {
-   "narrator": {
-    "engine": "edge",
-    "voice": "ur-PK-UzmaNeural",
-    "pitch_hz": 0,
-    "speed": 1.006,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Kore"
-   },
-   "c1": {
-    "engine": "edge",
-    "voice": "ur-IN-SalmanNeural",
-    "pitch_hz": 0,
-    "speed": 1.059,
-    "pitch": 1.18,
-    "lang": "ur",
-    "gemini": "Puck"
-   }
-  },
-  "genre": "rags to riches: a poor child or worker rises through hard work and patience",
-  "setting": "modern apartment in Karachi",
-  "era": "timeless fairy-tale world",
-  "style": "cinematic photorealistic film still, soft natural daylight, muted earthy tones",
-  "summaries": [
-   "Nayab is thrown out of his cramped apartment, finds a mysterious paint box on the street, and uses it to create a mural that lands him a freelance gig.",
-   "Nayab lands a big corporate project, turns a mistake into a breakthrough design, and secures a major contract, but a bigger challenge looms."
-  ],
-  "refs": {
-   "c1": "series/33b330c8/c1.jpg"
-  }
+  "2026-12-14": 4000
  }
 }
