@@ -19,14 +19,16 @@ def enabled():
     return bool(os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID"))
 
 
-def _call(method, files=None, timeout=70, **params):
+def _call(method, files=None, **params):
+    """params go to Telegram as they are (including Telegram's own 'timeout' for long polling)."""
+    http_timeout = int(params.get("timeout", 0)) + 30
     url = API.format(token=os.environ["TELEGRAM_BOT_TOKEN"], method=method)
     for attempt in range(3):
         try:
             if files:
                 r = requests.post(url, data=params, files=files, timeout=300)
             else:
-                r = requests.post(url, json=params, timeout=timeout)
+                r = requests.post(url, json=params, timeout=http_timeout)
             data = r.json()
             if data.get("ok"):
                 return data.get("result")
