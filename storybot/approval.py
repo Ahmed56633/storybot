@@ -122,8 +122,12 @@ def ask(video, story, work, wait_seconds, post_note, can_remake=True):
     keyboard = {"inline_keyboard": rows}
     names = {"ok": "approved", "no": "rejected", "th": "thumbnail", "re": "remake"}
 
-    old = _call("getUpdates", offset=-1, timeout=0) or []  # only answers to THIS message count
+    # messages the owner wrote since the last run are kept as notes; old button presses are ignored
+    old = _call("getUpdates", timeout=0) or []
     offset = old[-1]["update_id"] + 1 if old else None
+    early = [(u.get("message") or {}).get("text", "").strip() for u in old
+             if str((u.get("message") or {}).get("chat", {}).get("id")) == chat]
+    early = [t[:300] for t in early if t and not t.startswith("/")]
     try:
         _preview_details(story)
     except Exception as e:  # noqa: BLE001
@@ -136,7 +140,9 @@ def ask(video, story, work, wait_seconds, post_note, can_remake=True):
     msg_id = msg["message_id"]
     print(f"  sent to Telegram, waiting up to {wait_seconds / 60:.0f} min for an answer")
 
-    end, decision, notes = time.time() + wait_seconds, None, []
+    end, decision, notes = time.time() + wait_seconds, None, list(early)
+    if early:
+        send_text(f"📝 Aap ke {len(early)} purane message mil gaye, note kar liye.")
     while time.time() < end and not decision:
         params = {"timeout": int(min(50, max(1, end - time.time()))),
                   "allowed_updates": ["callback_query", "message"]}
