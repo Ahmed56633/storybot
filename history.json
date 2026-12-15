@@ -570,6 +570,25 @@
     "tiktok": "tiktok inbox v_inbox_file~v2.7719527466167961652 (open TikTok -> notification -> Post)",
     "make_meta": "FAILED: could not host the video for Make (0x0: ('Connection aborted.', TimeoutError('The write operation timed out')))"
    }
+  },
+  {
+   "date": "2026-12-15T20:28+00:00",
+   "title": "سمندر کی سرگوشی نے بدل دی تقدیر",
+   "moral": "سبق: محنت اور چھپی ہوئی صلاحیتیں کامیابی کا راستہ بناتی ہیں",
+   "names": [
+    "بِلّال"
+   ],
+   "place": "Samandar Basti - a colorful fishing village on a calm sea shore",
+   "genre": "rags to riches: a poor child or worker rises through hard work and patience",
+   "setting": "fishing village by the sea",
+   "voices": [
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "approved",
+    "make_meta": "FAILED: could not host the video for Make (0x0: ('Connection aborted.', TimeoutError('The write operation timed out')))",
+    "tiktok": "tiktok inbox v_inbox_file~v2.7719629743343306804 (open TikTok -> notification -> Post)"
+   }
   }
  ],
  "neurons": {
@@ -579,7 +598,7 @@
   "2026-12-11": 3840,
   "2026-12-13": 3680,
   "2026-12-14": 6480,
-  "2026-12-15": 2880
+  "2026-12-15": 4160
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
