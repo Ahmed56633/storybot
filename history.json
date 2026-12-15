@@ -526,16 +526,38 @@
     "tiktok": "tiktok inbox v_inbox_file~v2.7719257695051696134 (open TikTok -> notification -> Post)",
     "make_meta": "FAILED: could not host the video for Make (0x0: ('Connection aborted.', TimeoutError('The write operation timed out')))"
    }
+  },
+  {
+   "date": "2026-12-15T10:20+00:00",
+   "title": "چھوٹا شکریہ، بڑا سبق (Part 2/3)",
+   "moral": "سبق: چھوٹے شکریے بھی دلوں میں بڑے راستے کھول سکتے ہیں۔",
+   "names": [
+    "عائشہ",
+    "دادا صاحب",
+    "جناب فاروق"
+   ],
+   "place": "Gulshanpur School - a sunlit courtyard with old trees and a simple brick building",
+   "genre": "children and grandparents: children teach selfish adults a lesson about respecting elders",
+   "setting": "school in a small town",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "approved",
+    "make_meta": "FAILED: could not host the video for Make (0x0: ('Connection aborted.', TimeoutError('The write operation timed out')))",
+    "tiktok": "tiktok inbox v_inbox_file~v2.7719473488978561044 (open TikTok -> notification -> Post)"
+   }
   }
  ],
  "neurons": {
-  "2026-12-07": 8080,
   "2026-12-08": 1440,
   "2026-12-09": 4560,
   "2026-12-10": 5040,
   "2026-12-11": 3840,
   "2026-12-13": 3680,
-  "2026-12-14": 6480
+  "2026-12-14": 6480,
+  "2026-12-15": 1440
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -547,7 +569,7 @@
   "title": "چھوٹا شکریہ، بڑا سبق",
   "title_roman": "Chhota Shukriya, Bara Sabak",
   "parts": 3,
-  "next_part": 2,
+  "next_part": 3,
   "place": "Gulshanpur School - a sunlit courtyard with old trees and a simple brick building",
   "outline": "",
   "characters": [
@@ -619,7 +641,8 @@
   "era": "present day",
   "style": "cinematic photorealistic film still, soft natural daylight, muted earthy tones",
   "summaries": [
-   "A tiny secret chocolate shared with an elder sparks a wave of gratitude among the children, leaving the selfish caretaker feeling alone. The story ends on a cliffhanger as Farooq confronts his loneliness."
+   "A tiny secret chocolate shared with an elder sparks a wave of gratitude among the children, leaving the selfish caretaker feeling alone. The story ends on a cliffhanger as Farooq confronts his loneliness.",
+   "Farooq finds an old photo and a mysterious letter with a key, leading him to the school shed."
   ],
   "refs": {
    "c3": "series/6436d335/c3.jpg",
