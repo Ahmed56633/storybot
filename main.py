@@ -239,8 +239,12 @@ def main():
             if decision != "approved":
                 uploads_on = False
             elif not cfg["platforms"].get("youtube"):
-                approval.send_text("▶️ YouTube: jab tak audit pass na ho, upar wali video YouTube app se khud upload "
-                                   "kar dein (title aur description upar wale message se copy karein).")
+                try:
+                    from storybot import youtube_pack
+                    if not youtube_pack.send(video, story):
+                        approval.send_text("▶️ YouTube: upar wali video khud upload karein (📋 COPY se title copy).")
+                except Exception as e:  # noqa: BLE001
+                    print(f"  YouTube section send failed: {e}")
             break
 
     if not uploads_on:

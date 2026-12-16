@@ -57,6 +57,12 @@ def main():
                 raise RuntimeError("video file missing")
             meta = story.get("seo") or {}
             head = f"#{n}/{len(arts)}"
+            if os.environ.get("TARGET") == "youtube":
+                from storybot import youtube_pack
+                if not youtube_pack.send(video, story, label=head, thumb=files.get("thumbnail.jpg")):
+                    raise RuntimeError("YouTube section not connected yet")
+                sent += 1
+                continue
             approval._call("sendMessage", chat_id=chat, text=f"━━━━━━━━━━ {head} ━━━━━━━━━━")
             if "thumbnail.jpg" in files:
                 with open(files["thumbnail.jpg"], "rb") as f:

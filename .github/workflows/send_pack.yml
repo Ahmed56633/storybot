@@ -5,6 +5,9 @@ on:
       count:
         description: "How many of the latest videos to send"
         default: "4"
+      target:
+        description: "main = normal chat, youtube = YouTube section"
+        default: "main"
 jobs:
   send:
     runs-on: ubuntu-latest
@@ -22,6 +25,7 @@ jobs:
       - run: python send_pack.py
         env:
           COUNT: ${{ inputs.count }}
+          TARGET: ${{ inputs.target }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

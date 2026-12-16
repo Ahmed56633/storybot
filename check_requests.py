@@ -10,7 +10,12 @@ def main():
         return
     chat = str(os.environ["TELEGRAM_CHAT_ID"]).strip()
     seen = req.seen_id()
-    updates = approval._call("getUpdates", timeout=0, allowed_updates=["message"]) or []  # no offset: nothing is used up
+    updates = approval._call("getUpdates", timeout=0, allowed_updates=["message", "callback_query", "channel_post"]) or []
+    try:
+        from storybot.youtube_pack import learn
+        learn(updates)
+    except Exception as e:  # noqa: BLE001
+        print(f"YouTube section check failed: {e}")  # no offset: nothing is used up
     for u in updates:
         m = u.get("message") or {}
         if u["update_id"] <= seen or str(m.get("chat", {}).get("id")) != chat:

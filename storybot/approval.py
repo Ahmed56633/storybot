@@ -159,6 +159,11 @@ def ask(video, story, work, wait_seconds, post_note, can_remake=True):
 
     # messages the owner wrote since the last run are kept as notes; old button presses are ignored
     old = _call("getUpdates", timeout=0) or []
+    try:
+        from .youtube_pack import learn
+        learn(old)
+    except Exception as e:  # noqa: BLE001
+        print(f"  YouTube section check failed: {e}")
     offset = old[-1]["update_id"] + 1 if old else None
     early = [(u.get("message") or {}).get("text", "").strip() for u in old
              if str((u.get("message") or {}).get("chat", {}).get("id")) == chat]
@@ -179,7 +184,7 @@ def ask(video, story, work, wait_seconds, post_note, can_remake=True):
         send_text(f"📝 Aap ke {len(early)} purane message mil gaye, note kar liye.")
     while time.time() < end and not decision:
         params = {"timeout": int(min(50, max(1, end - time.time()))),
-                  "allowed_updates": ["callback_query", "message"]}
+                  "allowed_updates": ["callback_query", "message", "channel_post"]}
         if offset is not None:
             params["offset"] = offset
         try:

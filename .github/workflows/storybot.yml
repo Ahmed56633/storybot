@@ -113,7 +113,7 @@ jobs:
           git add history.json
           git add research.json 2>/dev/null || true
           git add tiktok_token.enc 2>/dev/null || true
-          git add telegram_seen.txt 2>/dev/null || true
+          git add telegram_seen.txt 2>/dev/null || true; git add yt_chat.txt 2>/dev/null || true
           git add series/ 2>/dev/null || true
           git diff --cached --quiet || git commit -m "story history: run ${{ github.run_number }}"
           git pull --rebase -q || true
