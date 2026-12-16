@@ -224,7 +224,7 @@ def _clean(story, cfg, max_scenes):
     if len(segs) < 4 or n < 5:
         raise ValueError("story too short")
     words = sum(len(x["text"].split()) for x in segs)
-    if words < cfg["lengths"]["short"]["words"][0] * 0.85:
+    if words < cfg["lengths"]["short"]["words"][0] * 0.55:  # a too-short draft gets lengthened, not thrown away
         raise ValueError(f"story too short ({words} words)")
     if segs[-1]["speaker"] != "narrator":
         segs.append({"speaker": "narrator", "text": story.get("moral") or "", "scene": n - 1})
@@ -273,13 +273,44 @@ def _polish(story, cfg):
     return story
 
 
+EXPAND = """You are the writer of a popular Pakistani Urdu story channel. This story is too short for viewers
+to understand and enjoy. Rewrite its spoken segments so the total is about %(want)d-%(top)d words (now %(now)d).
+Add short, clear lines (narration and characters' dialogue) that explain why things happen, show feelings and
+build suspense. Keep the same plot, characters, speakers, hook, ending and moral (last segment: narrator, starts
+with "سبق:"). Scene numbers must stay between 0 and %(last)d and never go down. Urdu script only.
+
+Return ONLY JSON: {"segments": [{"speaker": "...", "text": "...", "scene": 0}, ...]}
+
+STORY JSON:
+"""
+
+
+def _expand(story, want, cfg, max_scenes):
+    """Lengthens a short draft instead of throwing it away (the free AI often writes too little)."""
+    import json as _json
+    try:
+        slim = {k: story[k] for k in ("title", "moral", "segments") if k in story}
+        out = ask_json(EXPAND % {"want": want, "top": want + 30, "now": story["words"],
+                                 "last": len(story["scenes"]) - 1} + _json.dumps(slim, ensure_ascii=False), cfg, rounds=1)
+        segs = out.get("segments") or []
+        if sum(len((x.get("text") or "").split()) for x in segs) > story["words"]:
+            longer = _clean(dict(story, segments=segs), cfg, max_scenes)
+            print(f"  story lengthened: {story['words']} -> {longer['words']} words")
+            return longer
+    except Exception as e:  # noqa: BLE001
+        print(f"  lengthening skipped: {str(e)[:120]}")
+    return story
+
+
 def _ask_story(prompt, cfg, max_scenes, tries=3):
     last = None
     for t in range(tries):
         try:
             story = _clean(ask_json(prompt, cfg), cfg, max_scenes)
             want = cfg["lengths"].get(story.get("length"), {}).get("words", [0])[0]
-            if t < tries - 1 and story["words"] < want * 0.7:
+            if story["words"] < want * 0.9:
+                story = _expand(story, want, cfg, max_scenes)
+            if t < tries - 1 and story["words"] < want * 0.75:
                 raise ValueError(f"story shorter than its length ({story['words']} of {want}+ words)")
             return _clean(_polish(story, cfg), cfg, max_scenes)
         except ValueError as e:
