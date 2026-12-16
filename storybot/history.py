@@ -44,8 +44,10 @@ def is_repeat(history, story):
     for s in stories:
         if difflib.SequenceMatcher(None, title, s["title"].lower()).ratio() > 0.8:
             return f"title like '{s['title']}'"
-    used = {n.lower() for s in stories for n in s.get("names", [])}
-    for c in story["characters"]:
+    # names only have to differ from the last 25 stories (there are only so many Urdu names)
+    used = {n.lower() for s in stories[-25:] for n in s.get("names", [])}
+    main = story["characters"][:2]
+    for c in main:
         if c["name"].lower() in used:
             return f"name '{c['name']}'"
     return None

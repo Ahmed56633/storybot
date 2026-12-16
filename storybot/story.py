@@ -304,7 +304,9 @@ def write_story(cfg, history, max_scenes):
             break
         print(f"  rejected (repeat: {problem}), writing another...")
     else:
-        raise RuntimeError("Could not get a unique story")
+        if not problem.startswith("name"):  # a repeated name alone is fine after 3 tries; a repeated story is not
+            raise RuntimeError("Could not get a unique story")
+        print("  keeping it: only a name is repeated")
     story.update(mix)
     story["part"], story["parts"] = 1, parts
     return story

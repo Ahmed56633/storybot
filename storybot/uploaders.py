@@ -227,7 +227,13 @@ def tiktok(video, story, cfg):
 # an official Meta partner: GitHub gives Make the video link + caption, Make posts it with its own Meta app.
 
 def _public_video_url(video):
-    """A direct .mp4 link Meta can download (Instagram needs a link, not a file)."""
+    """A direct .mp4 link Meta can download (Instagram needs a link, not a file).
+    First our own website (GitHub Pages), then free file hosts as a backup."""
+    try:
+        from .hosting import public_video_url
+        return public_video_url(video)
+    except Exception as e:  # noqa: BLE001
+        print(f"  own website hosting failed ({str(e)[:160]}), trying free file hosts")
     hosts = [
         ("catbox", lambda f: requests.post("https://catbox.moe/user/api.php", data={"reqtype": "fileupload"},
                                            files={"fileToUpload": ("story.mp4", f, "video/mp4")}, timeout=300)),
