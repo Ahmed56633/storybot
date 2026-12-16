@@ -200,7 +200,8 @@ def tiktok(video, story, cfg):
                         "chunk_size": size, "total_chunk_count": 1},
     }, timeout=60).json()
     if r.get("error", {}).get("code") not in (None, "ok"):
-        raise RuntimeError(f"TikTok init failed: {r}")
+        print(f"  TikTok private post not allowed ({r.get('error')}), sending to drafts instead")
+        return _tiktok_inbox(video, h, size)
     publish_id = r["data"]["publish_id"]
     upload_url = r["data"]["upload_url"]
 
