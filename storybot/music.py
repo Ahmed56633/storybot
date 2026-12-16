@@ -81,6 +81,40 @@ def _reverb(x):
     return 0.55 * x + 0.45 * y / (np.max(np.abs(y)) or 1) * np.max(np.abs(x))
 
 
+def _piano(f, n):
+    """Soft piano-like note: several harmonics that fade at different speeds."""
+    t = np.arange(n) / SR
+    out = np.zeros(n)
+    for h, (a, d) in enumerate([(1.0, 2.2), (0.45, 3.2), (0.22, 4.5), (0.1, 6.0)], 1):
+        out += a * np.sin(2 * np.pi * f * h * t) * np.exp(-t * d)
+    return out * np.minimum(1, t * 300)
+
+
+def _flute(f, n):
+    """Breathy bansuri-like note with gentle vibrato (South Asian colour)."""
+    t = np.arange(n) / SR
+    vib = 1 + 0.006 * np.sin(2 * np.pi * 5.2 * t) * np.minimum(1, t * 2)
+    ph = 2 * np.pi * f * np.cumsum(vib) / SR
+    tone = np.sin(ph) + 0.18 * np.sin(2 * ph) + 0.06 * np.sin(3 * ph)
+    breath = _lowpass(np.random.randn(n) * 0.04, 2500)
+    env = np.minimum(1, t / 0.12) * np.minimum(1, (t[-1] - t + 1e-3) / 0.25)
+    return (tone + breath) * env
+
+
+def _drum(n, low=True):
+    """Soft low hit (dhol-like) or light tap."""
+    t = np.arange(n) / SR
+    if low:
+        f = 70 * np.exp(-t * 9) + 48
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 6)
+    return _lowpass(np.random.randn(n), 3000) * np.exp(-t * 30) * 0.5
+
+
+LEAD = {"sad": "flute", "warm": "flute", "mysterious": "flute", "hopeful": "piano", "happy": "piano",
+        "suspense": "piano", "tense": "piano", "epic": "flute"}
+DRUMS = {"tense": 1.0, "epic": 1.0, "suspense": 0.6, "happy": 0.7, "hopeful": 0.4}
+
+
 def compose(mood, seconds, path):
     scale, progs, (lo, hi), arp_amount = MOODS.get(mood, MOODS["warm"])
     root = random.choice(list(NOTE.values())) + 48  # C3..B3
@@ -92,6 +126,7 @@ def compose(mood, seconds, path):
     mix = np.zeros(total + bar * 2)
     bright = random.uniform(0.2, 1.0)
     pos, k = 0, 0
+    motif = [0, 2, 4]
     while pos < total:
         notes = _chord(root, scale, prog[k % len(prog)])
         seg = _pad([_freq(m) for m in notes], bar + int(SR * 1.2), bright)
@@ -108,6 +143,25 @@ def compose(mood, seconds, path):
                 p = _pluck(_freq(m), step * 2)
                 s = pos + j * step
                 mix[s:s + len(p)] += p * 0.12
+        # melody: a small motif built on the chord, repeated with variation (from bar 3, so it builds slowly)
+        if k >= 2 and k % 8 not in (6,):
+            sc = SCALES[scale]
+            if k == 2 or random.random() < 0.3:
+                motif = [random.choice([0, 2, 4, 2, 1, 3]) for _ in range(random.choice([3, 4, 4, 6]))]
+            beats = len(motif)
+            for j, deg in enumerate(motif):
+                d = prog[k % len(prog)] + deg
+                m = root + 12 + sc[d % 7] + 12 * (d // 7)
+                nlen = int(SR * beat * 4 / beats)
+                note = (_flute if LEAD.get(mood) == "flute" else _piano)(_freq(m), int(nlen * 1.6))
+                s = pos + j * nlen
+                mix[s:s + len(note)] += note * (0.16 if LEAD.get(mood) == "flute" else 0.2)
+        # soft drums for tense / happy stories, after the intro
+        if k >= 1 and random.random() < DRUMS.get(mood, 0):
+            for j in range(4):
+                hit = _drum(int(SR * 0.6), low=(j % 2 == 0))
+                s = pos + int(j * SR * beat)
+                mix[s:s + len(hit)] += hit * (0.28 if j % 2 == 0 else 0.1)
         pos += bar
         k += 1
     mix = mix[:total]

@@ -116,7 +116,7 @@ voice:
   gemini_tts_models: [gemini-2.5-flash-preview-tts]
 
 graph_version: v23.0
-music_volume: 0.13
+music_volume: 0.09   # owner: music soft, never louder than the voice
 sfx_volume: 0.35
 
 settings:
