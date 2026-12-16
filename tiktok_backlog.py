@@ -22,7 +22,7 @@ def main():
     platforms = [p.strip() for p in (os.environ.get("PLATFORMS") or "make_meta,tiktok").split(",") if p.strip()]
     cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
     cfg["tiktok_mode"], cfg["tiktok_privacy"] = "direct", "SELF_ONLY"
-    done = []
+    done, short = [], []
     for n, art in enumerate(latest_artifacts(count), 1):
         work = tempfile.mkdtemp()
         try:
@@ -39,8 +39,9 @@ def main():
             except Exception as e:  # noqa: BLE001
                 res = f"FAILED: {e}"
             done.append(f"#{n} {story.get('title_roman') or story.get('title')} | {LABEL[name]}: {res}")
+            short.append(approval.simple_status({name: res}).split("\n", 1)[1].replace(":", f" #{n}:", 1))
             print(done[-1])
-    approval.send_text("📤 Purani videos:\n" + "\n".join(done))
+    approval.send_text("📤 Upload ka haal:\n" + "\n".join(short))
     if done and all("FAILED" in d for d in done):
         sys.exit(1)
 

@@ -61,38 +61,65 @@ def _small_copy(video, work):
     return small
 
 
+def _no(story):
+    return f"#{story['no']}" if story.get("no") else "#"
+
+
 def _caption(story, post_note):
-    part = f"  (قسط {story['part']}/{story['parts']})" if story.get("parts", 1) > 1 else ""
-    lines = [
-        (f"#{story['no']} " if story.get("no") else "") + "🎬 نئی کہانی تیار ہے" + part,
-        f"📖 {story.get('title', '')}",
-        f"🔤 {story.get('title_roman', '')}",
-        f"💡 سبق: {story.get('moral', '')}",
-        "",
-        post_note,
-        "✅ Approve = post karo     ❌ Reject = post na karo",
-    ]
+    part = f" (Part {story['part']}/{story['parts']})" if story.get("parts", 1) > 1 else ""
+    lines = [f"{_no(story)} 🎬 {story.get('title', '')}{part}"]
+    if post_note:
+        lines += ["", post_note]
     return "\n".join(lines)[:1000]
 
 
+NAMES = {"youtube": "YouTube", "tiktok": "TikTok", "make_meta": "Facebook + Instagram",
+         "facebook": "Facebook", "instagram": "Instagram"}
+
+
+def simple_status(results, story=None):
+    """Plain words for the owner: posted or not. No error codes."""
+    lines = [f"{_no(story) if story else ''} 📤 Upload ka haal:".strip()]
+    for k, v in results.items():
+        v = str(v)
+        if v.startswith("FAILED"):
+            lines.append(f"❌ {NAMES.get(k, k)}: upload nahi hui")
+        elif k == "tiktok" or "inbox" in v:
+            lines.append(f"📲 {NAMES.get(k, k)}: drafts mein chali gayi (caption paste karke Post karein)")
+        else:
+            lines.append(f"✅ {NAMES.get(k, k)}: upload ho gayi")
+    return "\n".join(lines)
+
+
+def social_caption(story):
+    """One short caption for TikTok / Instagram / Facebook / YouTube description."""
+    meta = story.get("seo") or {}
+    moral = str(story.get("moral", "")).removeprefix("سبق:").strip()
+    tags = " ".join(h for h in meta.get("hashtags", []) if h.lower() != "#shorts")
+    return "\n".join(x for x in [story.get("description", ""), f"💡 سبق: {moral}" if moral else "", tags] if x)
+
+
+def copy_text(story, label=None):
+    """Everything to copy for one video, in ONE short message."""
+    meta = story.get("seo") or {}
+    label = label or _no(story)
+    return (f"{label} 📋 COPY\n\n"
+            f"▶️ TITLE:\n{meta.get('youtube_title') or story.get('title', '')}\n\n"
+            f"📝 CAPTION / DESCRIPTION:\n{social_caption(story)}\n\n"
+            f"🏷️ TAGS: {', '.join(meta.get('tags', [])[:8])}")[:4000]
+
+
 def _preview_details(story):
-    """Before the video: thumbnail + title, description and tags exactly as they will be posted."""
+    """Before the video: thumbnail, then one copy message (title, caption, tags)."""
     chat = str(os.environ["TELEGRAM_CHAT_ID"]).strip()
-    meta = story.get("seo")
+    _call("sendMessage", chat_id=chat, text=f"━━━━━━━━━━ {_no(story)} ━━━━━━━━━━")
     thumb = story.get("_thumb")
     if thumb and os.path.exists(thumb):
         with open(thumb, "rb") as f:
             _call("sendPhoto", files={"photo": ("thumbnail.jpg", f, "image/jpeg")}, chat_id=chat,
-                  caption=(f"#{story['no']} " if story.get("no") else "") + "🖼️ Thumbnail")
-    if meta:
-        text = ((f"#{story['no']} " if story.get("no") else "") + f"📝 TITLE:\n{meta['youtube_title']}\n\n📄 DESCRIPTION:\n{meta['description']}\n\n"
-                f"🏷️ TAGS ({len(meta['tags'])}):\n{', '.join(meta['tags'])}")
-        _call("sendMessage", chat_id=chat, text=text[:4000])
-        moral = str(story.get("moral", "")).removeprefix("سبق:").strip()
-        cap = "\n".join(x for x in [meta.get("title", ""), story.get("description", ""),
-                                     f"💡 سبق: {moral}" if moral else "",
-                                     " ".join(h for h in meta.get("hashtags", []) if h.lower() != "#shorts")] if x)
-        _call("sendMessage", chat_id=chat, text=("📲 TikTok CAPTION (copy karein):\n\n" + cap)[:4000])
+                  caption=f"{_no(story)} 🖼️ Thumbnail")
+    if story.get("seo"):
+        _call("sendMessage", chat_id=chat, text=copy_text(story))
 
 
 def notify(video, story, work, note):
@@ -104,7 +131,7 @@ def notify(video, story, work, note):
     with open(_small_copy(video, work), "rb") as f:
         _call("sendVideo", files={"video": ("story.mp4", f, "video/mp4")},
               chat_id=str(os.environ["TELEGRAM_CHAT_ID"]).strip(),
-              caption=_caption(story, note).replace("✅ Approve = post karo     ❌ Reject = post na karo", ""),
+              caption=_caption(story, note),
               supports_streaming="true")
 
 
@@ -139,8 +166,7 @@ def ask(video, story, work, wait_seconds, post_note, can_remake=True):
         print(f"  details not sent: {e}")
     with open(_small_copy(video, work), "rb") as f:
         msg = _call("sendVideo", files={"video": ("story.mp4", f, "video/mp4")}, chat_id=chat,
-                    caption=_caption(story, post_note).replace(
-                        "✅ Approve = post karo     ❌ Reject = post na karo", "Neeche button dabayein 👇"),
+                    caption=_caption(story, post_note + "\nNeeche button dabayein 👇"),
                     supports_streaming="true", reply_markup=json.dumps(keyboard))
     msg_id = msg["message_id"]
     print(f"  sent to Telegram, waiting up to {wait_seconds / 60:.0f} min for an answer")

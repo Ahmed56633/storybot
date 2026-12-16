@@ -267,12 +267,10 @@ def main():
     hist.add(history, story, cast, results, refs)
     ups = {k: v for k, v in results.items() if k != "approval"}
     if ups:
-        approval.send_text("📤 Post ho gayi:\n" + "\n".join(
-            f"• {k}: {v}" for k, v in ups.items()))
+        approval.send_text(approval.simple_status(ups, story))
     print("Done.")
     ups = {k: v for k, v in results.items() if k != "approval"}
     if ups and all(str(r).startswith("FAILED") for r in ups.values()):
-        approval.send_text("⚠️ Upload fail ho gaya: " + ", ".join(ups))
         sys.exit(1)
 
 

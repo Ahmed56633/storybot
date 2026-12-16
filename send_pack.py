@@ -38,17 +38,6 @@ def unpack(art, into):
     return files
 
 
-def caption_for_social(story, meta):
-    moral = str(story.get("moral", "")).removeprefix("سبق:").strip()
-    lines = [meta.get("title") or story.get("title", "")]
-    if story.get("description"):
-        lines += ["", story["description"]]
-    if moral:
-        lines += ["", f"💡 سبق: {moral}"]
-    lines += ["", " ".join(h for h in meta.get("hashtags", []) if h.lower() != "#shorts")]
-    return "\n".join(lines).strip()
-
-
 def main():
     count = int(os.environ.get("COUNT") or 4)
     chat = str(os.environ["TELEGRAM_CHAT_ID"]).strip()
@@ -56,8 +45,7 @@ def main():
     if not arts:
         approval.send_text("⚠️ Koi video nahi mili (GitHub videos sirf 3 din rakhta hai).")
         sys.exit(1)
-    approval.send_text(f"📦 {len(arts)} videos aa rahi hain, tarteeb se (#1 sab se pehle post karein).\n"
-                       "Har video ke saath: thumbnail, video, title, description, tags aur caption.")
+    approval.send_text(f"📦 {len(arts)} videos, #1 se shuru. Har video: thumbnail → video → 📋 COPY")
     sent = 0
     for n, art in enumerate(arts, 1):
         work = tempfile.mkdtemp()
@@ -69,25 +57,20 @@ def main():
                 raise RuntimeError("video file missing")
             meta = story.get("seo") or {}
             head = f"#{n}/{len(arts)}"
+            approval._call("sendMessage", chat_id=chat, text=f"━━━━━━━━━━ {head} ━━━━━━━━━━")
             if "thumbnail.jpg" in files:
                 with open(files["thumbnail.jpg"], "rb") as f:
                     approval._call("sendPhoto", files={"photo": (f"{n}-thumbnail.jpg", f, "image/jpeg")},
                                    chat_id=chat, caption=f"{head} 🖼️ Thumbnail")
             with open(approval._small_copy(video, work), "rb") as f:
                 approval._call("sendVideo", files={"video": (f"{n}-video.mp4", f, "video/mp4")}, chat_id=chat,
-                               caption=f"{head} 🎬 {story.get('title', '')}\n🔤 {story.get('title_roman', '')}"[:1000],
-                               supports_streaming="true")
-            text = (f"{head} 📝 YOUTUBE TITLE:\n{meta.get('youtube_title') or story.get('title', '')}\n\n"
-                    f"{head} 📄 DESCRIPTION:\n{meta.get('description', '')}\n\n"
-                    f"{head} 🏷️ TAGS:\n{', '.join(meta.get('tags', []))}")
-            approval._call("sendMessage", chat_id=chat, text=text[:4000])
-            approval._call("sendMessage", chat_id=chat,
-                           text=f"{head} 📲 TikTok / Instagram / Facebook CAPTION:\n\n{caption_for_social(story, meta)}"[:4000])
+                               caption=f"{head} 🎬 {story.get('title', '')}", supports_streaming="true")
+            approval._call("sendMessage", chat_id=chat, text=approval.copy_text(story, head))
             sent += 1
             print(f"{head} sent: {art['name']} {story.get('title_roman', '')}")
         except Exception as e:  # noqa: BLE001  (one bad pack must not stop the rest)
             print(f"#{n} failed ({art['name']}): {e}")
-            approval.send_text(f"⚠️ #{n} nahi bheji ja saki: {e}")
+            approval.send_text(f"⚠️ #{n} nahi bheji ja saki.")
     approval.send_text(f"✅ {sent}/{len(arts)} videos bhej di gayin.")
     if not sent:
         sys.exit(1)
