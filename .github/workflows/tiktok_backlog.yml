@@ -1,14 +1,17 @@
-name: "TikTok: post latest videos as private"
+name: "Post latest videos (backlog)"
 on:
   workflow_dispatch:
     inputs:
       count:
         description: "How many of the latest videos"
         default: "4"
+      platforms:
+        description: "make_meta = Facebook + Instagram, tiktok = TikTok"
+        default: "make_meta,tiktok"
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     permissions:
       actions: read
       contents: write
@@ -22,6 +25,9 @@ jobs:
       - run: python tiktok_backlog.py
         env:
           COUNT: ${{ inputs.count }}
+          PLATFORMS: ${{ inputs.platforms }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
