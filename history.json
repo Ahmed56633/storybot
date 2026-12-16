@@ -631,6 +631,28 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "tiktok inbox v_inbox_file~v2.7719943711806949382 (open TikTok -> notification -> Post)"
    }
+  },
+  {
+   "date": "2026-12-16T18:58+00:00",
+   "title": "سائے کی سچائی کا انکشاف (Part 2/3)",
+   "moral": "سچائی کی روشنی ہر اندھیرے کو ختم کر دیتی ہے",
+   "names": [
+    "نادر",
+    "علی",
+    "دادی"
+   ],
+   "place": "Shahidpur - a modest town school courtyard with old trees",
+   "genre": "hidden identity: a person everyone looked down on turns out to be rich, powerful or important",
+   "setting": "school in a small town",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "approved",
+    "tiktok": "FAILED: TikTok inbox init failed: {'error': {'code': 'spam_risk_too_many_pending_share', 'message': 'spam_risk_too_many_pending_share', 'log_id': '20261217025817779B7CBE6F92101ADDAA'}}",
+    "make_meta": "sent to Make (Accepted)"
+   }
   }
  ],
  "neurons": {
@@ -640,7 +662,7 @@
   "2026-12-13": 3680,
   "2026-12-14": 6480,
   "2026-12-15": 4160,
-  "2026-12-16": 2560
+  "2026-12-16": 3680
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -650,13 +672,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 33,
+ "video_no": 34,
  "active_series": {
   "id": "e1d93e60",
   "title": "سائے کی سچائی کا انکشاف",
   "title_roman": "Saaye Ki Sachai",
   "parts": 3,
-  "next_part": 2,
+  "next_part": 3,
   "place": "Shahidpur - a modest town school courtyard with old trees",
   "outline": "",
   "characters": [
@@ -675,6 +697,14 @@
     "gender": "male",
     "age_group": "teen",
     "look": "tanned skin, messy hair, muscular, wearing school blazer over sweater"
+   },
+   {
+    "id": "c3",
+    "name": "دادی",
+    "name_roman": "Dadi",
+    "gender": "female",
+    "age_group": "elderly",
+    "look": "wrinkled face, white hair, traditional shawl, gentle eyes"
    }
   ],
   "cast": {
@@ -711,11 +741,13 @@
   "era": "1990s",
   "style": "colorful Bollywood fantasy CGI style, magical glow, high detail",
   "summaries": [
-   "Nader, a poor teen, is mocked at school until a hidden golden ring reveals his wealthy heritage, sparking curiosity and tension among peers."
+   "Nader, a poor teen, is mocked at school until a hidden golden ring reveals his wealthy heritage, sparking curiosity and tension among peers.",
+   "Nader discovers his grandfather's diary revealing his true heritage, but a mysterious figure appears, hinting at a deeper secret."
   ],
   "refs": {
    "c1": "series/e1d93e60/c1.jpg",
-   "c2": "series/e1d93e60/c2.jpg"
+   "c2": "series/e1d93e60/c2.jpg",
+   "c3": "series/e1d93e60/c3.jpg"
   }
  }
 }
