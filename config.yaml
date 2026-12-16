@@ -44,7 +44,7 @@ lengths:                  # spoken words (Urdu ~2.4 words per second)
 series:
   chance: 0.6       # owner: stories may run 3-6 minutes as episodes (Ep 1, Ep 2, ...) posted in order
   min_parts: 2
-  max_parts: 4
+  max_parts: 6
 
 # Story types that are trending now (checked with real YouTube data, Dec 2026)
 patterns:

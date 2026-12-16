@@ -33,7 +33,7 @@ def build(story, cfg):
     if story.get("title_roman"):
         title = f"{title} | {_clean(story['title_roman'])}"
     if story.get("parts", 1) > 1:
-        title = f"{title} (Ep {story["part"]}/{story["parts"]})"
+        title = f"{title} (Ep {story['part']}/{story['parts']})"
     title_kw = [k.title() for k in trend_kw if 6 <= len(k) <= 22][:3]
     for extra in [*(f" | {k}" for k in title_kw), " | Urdu Kahani", " | Moral Story"]:
         if len(title) + len(extra) + 9 <= 100:
@@ -58,7 +58,7 @@ def build(story, cfg):
         moral = _clean(story["moral"]).removeprefix("سبق:").removeprefix("Sabaq:").strip()
         lines += [f"💡 Sabaq / سبق: {moral}", ""]
     if not last_part:
-        lines += [f"⏭️ Agli qist (Ep {story["part"] + 1}) jald aa rahi hai. Follow karein taake reh na jaye!", ""]
+        lines += [f"⏭️ Agli qist (Ep {story['part'] + 1}) jald aa rahi hai. Follow karein taake reh na jaye!", ""]
     lines += ["👍 Kahani achhi lagi to Like karein, 💬 comment mein batayein aap ne kya seekha,",
               f"🔔 aur roz nayi kahani ke liye Subscribe karein {handle}", ""]
     if story.get("channel_line"):
