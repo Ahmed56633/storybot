@@ -94,10 +94,10 @@ platforms:
   youtube: false     # ON again after the YouTube API audit (until then uploads are locked private)
   facebook: true
   instagram: true
-  tiktok: false     # TikTok blocks posting until it approves the app: owner uploads by hand from Telegram
+  tiktok: true      # goes to TikTok drafts (inbox); caption comes on Telegram, paste it before Post
 
 youtube_privacy: private      # change to public after checking your first few videos
-tiktok_mode: direct           # direct = posted straight to your profile as Private (SELF_ONLY); you switch it to Everyone in the app. inbox = TikTok drafts
+tiktok_mode: inbox            # inbox = TikTok drafts (TikTok does not allow captions on drafts; paste the Telegram caption)
 tiktok_privacy: SELF_ONLY     # sandbox: only you can see the post until TikTok approves the app
 facebook_publish: true
 instagram_share_to_feed: true
