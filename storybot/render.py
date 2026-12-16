@@ -139,15 +139,22 @@ def _clamp_center(cx, cy, k, src_w, src_h):
 
 
 class Camera:
-    def __init__(self, src, depth):
+    """life=True makes the picture feel alive (free, no AI video): the near subject gently breathes
+    (swells and settles about the face) and sways like in a light breeze, more at the top than the feet."""
+
+    def __init__(self, src, depth, subject=None, life=True, rng=None):
         self.src, self.depth = src, depth
         self.h, self.w = src.shape[:2]
+        self.life = life
+        self.subj = subject or (self.w / 2, self.h * 0.42)
+        r = rng or random.Random()
+        self.breath_T, self.sway_T, self.ph = r.uniform(3.2, 4.2), r.uniform(4.5, 6.5), r.uniform(0, 6.28)
         u = np.arange(RW, dtype=np.float32) - RW / 2
         v = np.arange(RH, dtype=np.float32) - RH / 2
         self.U, self.V = np.meshgrid(u, v)
         self.d0 = float(np.median(depth))
 
-    def frame(self, shot, t):
+    def frame(self, shot, t, sec=0.0):
         e = _ease(t)
         k = shot["k"][0] + (shot["k"][1] - shot["k"][0]) * e
         cx = shot["c"][0][0] + (shot["c"][1][0] - shot["c"][0][0]) * e
@@ -157,10 +164,20 @@ class Camera:
         py = shot["p"][0][1] + (shot["p"][1][1] - shot["p"][0][1]) * e
         bx = self.U * k + cx
         by = self.V * k + cy
-        if px or py:
-            d = cv2.remap(self.depth, bx, by, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT) - self.d0
-            bx = bx + px * d
-            by = by + py * d
+        if px or py or self.life:
+            dd = cv2.remap(self.depth, bx, by, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+            if px or py:
+                bx = bx + px * (dd - self.d0)
+                by = by + py * (dd - self.d0)
+            if self.life:
+                near = np.clip((dd - 0.5) / 0.4, 0, 1)
+                near = near * near * (3 - 2 * near)
+                sx, sy = self.subj
+                b = 0.011 * math.sin(2 * math.pi * sec / self.breath_T + self.ph)
+                bx = bx - (bx - sx) * b * near
+                by = by - (by - sy) * b * 1.4 * near
+                top = np.clip(1.0 - (by - sy + self.h * 0.1) / self.h, 0.2, 1.0)
+                bx = bx + 2.2 * math.sin(2 * math.pi * sec / self.sway_T + self.ph) * near * top
         return cv2.remap(self.src, bx, by, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
 
@@ -341,7 +358,7 @@ def scene_plan(seg_times, n_scenes, total):
 
 # ---------------------------------------------------------------- video frames
 
-def render_frames(images, plan, effects, fps, xfade, out_path, use_depth=True, stickers=None):
+def render_frames(images, plan, effects, fps, xfade, out_path, use_depth=True, stickers=None, life=True):
     rng = np.random.default_rng(random.randint(0, 1 << 30))
     stickers = stickers or []
     pyrng = random.Random(random.randint(0, 1 << 30))
@@ -360,8 +377,9 @@ def render_frames(images, plan, effects, fps, xfade, out_path, use_depth=True, s
         y0, x0 = (img.shape[0] - src_h) // 2, (img.shape[1] - src_w) // 2
         img = img[y0:y0 + src_h, x0:x0 + src_w]
         depth = depth_map(img) if use_depth else np.full(img.shape[:2], 0.5, np.float32)
-        cam = Camera(img, depth)
-        shots = plan_shots(dur, subject_point(depth), src_w, src_h, pyrng,
+        subj = subject_point(depth)
+        cam = Camera(img, depth, subj, life=life and use_depth, rng=pyrng)
+        shots = plan_shots(dur, subj, src_w, src_h, pyrng,
                            first_kind="establish" if idx == 0 else None)
         eff = Effect(effects[sc] if sc < len(effects) else "none", rng)
         frames_needed = int(round(dur * fps))
@@ -378,7 +396,7 @@ def render_frames(images, plan, effects, fps, xfade, out_path, use_depth=True, s
             extra = xfade if (si == len(shots) - 1 and idx < len(plan) - 1) else 0
             for j in range(n + extra):
                 t = min(j / max(n - 1, 1), 1.0)
-                fr = cam.frame(shot, t)
+                fr = cam.frame(shot, t, g / fps)
                 fr = eff.apply(fr, g)
                 g += 1
                 if j >= n:                       # tail frames for the next crossfade
@@ -619,7 +637,7 @@ def build_video(images, voice_path, music_path, words, seg_times, story, cast, c
 
     raw = os.path.join(work, "frames.mp4")
     render_frames(images, plan, effects, fps, rc.get("crossfade_frames", 8), raw,
-                  use_depth=rc.get("parallax", True), stickers=stickers)
+                  use_depth=rc.get("parallax", True), stickers=stickers, life=rc.get("life", True))
     sfx = make_sfx(plan, effects, total, os.path.join(work, "sfx.wav"), ambiences, stickers)
 
     palette_pool = cfg["caption_colors"][1:]

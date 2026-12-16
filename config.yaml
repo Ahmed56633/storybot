@@ -86,6 +86,7 @@ images:
 render:
   fps: 30
   parallax: true               # 3D effect from a depth map (free open model, runs inside GitHub)
+  life: true                   # pictures feel alive: subject breathes and sways gently (free, code only)
   captions: true               # Urdu captions on screen
   crossfade_frames: 8
 
