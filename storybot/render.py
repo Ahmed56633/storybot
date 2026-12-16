@@ -586,6 +586,8 @@ Style: Title,UrduCaption,{tsize},&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,0,0
 Style: Badge,UrduCaption,{int(tsize * 0.75)},&H00000000,&H00000000,&H0000D7FF,&H0000D7FF,0,0,0,0,100,100,0,0,3,14,0,8,60,60,95,1
 Style: Mark,StoryCaption,30,&H60FFFFFF,&H60FFFFFF,&H90000000,&H00000000,0,0,0,0,100,100,1,0,1,2,0,9,0,40,60,1
 Style: Roman,StoryCaption,84,&H0000E1FF,&H0000E1FF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,7,3,5,60,60,0,1
+Style: CTA,StoryCaption,50,&H00FFFFFF,&H00FFFFFF,&H002020E0,&H00000000,-1,0,0,0,100,100,2,0,3,16,0,5,40,40,0,1
+Style: CTA2,StoryCaption,50,&H00000000,&H00000000,&H0000E1FF,&H00000000,-1,0,0,0,100,100,2,0,3,16,0,5,40,40,0,1
 Style: End,UrduCaption,{int(tsize * 1.1)},&H00FFFFFF,&H00FFFFFF,&H00000000,&HB4000000,0,0,0,0,100,100,0,0,3,26,0,5,60,60,0,1
 
 [Events]
@@ -603,6 +605,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                    else f"PART {part + 1} COMES NEXT\\NFOLLOW SO YOU DON'T MISS IT")
             ev.append(f"Dialogue: 4,{_t(total - 2.6)},{_t(total)},End,,0,0,0,,"
                       f"{{\\fad(250,0)\\pos({OW // 2},{OH // 2})}}{end}")
+    if story.get("_cta", True) and total > 12:
+        # call to action: Like / Share / Follow (+ Subscribe), once in the middle and again at the end
+        cy = int(OH * 0.86)
+        pops = "\\fscx40\\fscy40\\t(0,180,\\fscx108\\fscy108)\\t(180,300,\\fscx100\\fscy100)"
+        for st, en in ((total * 0.35, total * 0.35 + 3.2), (max(total - 3.4, total * 0.35 + 4), total)):
+            ev.append(f"Dialogue: 6,{_t(st)},{_t(en)},CTA,,0,0,0,,{{\\pos({OW // 2},{cy})\\fad(0,250){pops}}}"
+                      "LIKE  •  SHARE  •  FOLLOW")
+            ev.append(f"Dialogue: 6,{_t(st + 0.5)},{_t(en)},CTA2,,0,0,0,,{{\\pos({OW // 2},{cy + 92})\\fad(0,250){pops}}}"
+                      "SUBSCRIBE  🔔".replace("  🔔", ""))
     if show_words and roman is not None:
         # Roman Urdu subtitles in yellow that follow the voice: the word being spoken pops (white, bigger)
         from .roman import to_roman
