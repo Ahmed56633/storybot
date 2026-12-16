@@ -88,6 +88,11 @@ def _preview_details(story):
         text = ((f"#{story['no']} " if story.get("no") else "") + f"📝 TITLE:\n{meta['youtube_title']}\n\n📄 DESCRIPTION:\n{meta['description']}\n\n"
                 f"🏷️ TAGS ({len(meta['tags'])}):\n{', '.join(meta['tags'])}")
         _call("sendMessage", chat_id=chat, text=text[:4000])
+        moral = str(story.get("moral", "")).removeprefix("سبق:").strip()
+        cap = "\n".join(x for x in [meta.get("title", ""), story.get("description", ""),
+                                     f"💡 سبق: {moral}" if moral else "",
+                                     " ".join(h for h in meta.get("hashtags", []) if h.lower() != "#shorts")] if x)
+        _call("sendMessage", chat_id=chat, text=("📲 TikTok CAPTION (copy karein):\n\n" + cap)[:4000])
 
 
 def notify(video, story, work, note):
