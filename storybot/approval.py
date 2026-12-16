@@ -68,7 +68,7 @@ def _no(story):
 
 
 def _caption(story, post_note):
-    part = f" (Part {story['part']}/{story['parts']})" if story.get("parts", 1) > 1 else ""
+    part = f" (Ep {story['part']}/{story['parts']})" if story.get("parts", 1) > 1 else ""
     lines = [f"{_no(story)} 🎬 {story.get('title', '')}{part}"]
     if post_note:
         lines += ["", post_note]

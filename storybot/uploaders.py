@@ -10,7 +10,7 @@ def display_title(story):
     if story.get("title_roman"):
         t = f"{t} | {story['title_roman']}"
     if story.get("parts", 1) > 1:
-        t = f"{t} (Part {story['part']}/{story['parts']})"
+        t = f"{t} (Ep {story["part"]}/{story["parts"]})"
     return t
 
 

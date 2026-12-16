@@ -301,7 +301,7 @@ def write_story(cfg, history, max_scenes):
 
     mix = _pick_mix(cfg, history)
     parts = 1
-    if random.random() < cfg["series"]["chance"] and not cfg.get("_owner_topic"):
+    if random.random() < cfg["series"]["chance"]:
         parts = random.randint(cfg["series"]["min_parts"], cfg["series"]["max_parts"])
     for _ in range(3):
         story = _ask_story(_new_prompt(cfg, history, mix, parts, max_scenes), cfg, max_scenes)
