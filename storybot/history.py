@@ -83,6 +83,8 @@ def recent_voices(history, n=12):
 
 def add(history, story, cast, results, ref_images):
     part, parts = story.get("part", 1), story.get("parts", 1)
+    if story.get("no"):
+        history["video_no"] = story["no"]
     history.setdefault("stories", []).append({
         "date": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "title": story["title"] + (f" (Part {part}/{parts})" if parts > 1 else ""),

@@ -1,0 +1,27 @@
+name: Send videos to Telegram (numbered)
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "How many of the latest videos to send"
+        default: "4"
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: pip install -q requests
+      - run: python send_pack.py
+        env:
+          COUNT: ${{ inputs.count }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

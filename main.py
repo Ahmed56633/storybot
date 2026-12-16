@@ -107,6 +107,7 @@ def main():
         print("1/5 Writing the story...")
         story = write_story(cfg, history, max_scenes)
         story["lang_code"] = "ur" if lang.lower() == "urdu" else "en"
+        story["no"] = history.get("video_no", len(history.get("stories", []))) + 1  # running video number
         ch = cfg.get("channel", {})
         if ch:
             tags = story.get("hashtags", [])

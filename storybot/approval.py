@@ -64,7 +64,7 @@ def _small_copy(video, work):
 def _caption(story, post_note):
     part = f"  (قسط {story['part']}/{story['parts']})" if story.get("parts", 1) > 1 else ""
     lines = [
-        "🎬 نئی کہانی تیار ہے" + part,
+        (f"#{story['no']} " if story.get("no") else "") + "🎬 نئی کہانی تیار ہے" + part,
         f"📖 {story.get('title', '')}",
         f"🔤 {story.get('title_roman', '')}",
         f"💡 سبق: {story.get('moral', '')}",
@@ -83,9 +83,9 @@ def _preview_details(story):
     if thumb and os.path.exists(thumb):
         with open(thumb, "rb") as f:
             _call("sendPhoto", files={"photo": ("thumbnail.jpg", f, "image/jpeg")}, chat_id=chat,
-                  caption="🖼️ Thumbnail")
+                  caption=(f"#{story['no']} " if story.get("no") else "") + "🖼️ Thumbnail")
     if meta:
-        text = (f"📝 TITLE:\n{meta['youtube_title']}\n\n📄 DESCRIPTION:\n{meta['description']}\n\n"
+        text = ((f"#{story['no']} " if story.get("no") else "") + f"📝 TITLE:\n{meta['youtube_title']}\n\n📄 DESCRIPTION:\n{meta['description']}\n\n"
                 f"🏷️ TAGS ({len(meta['tags'])}):\n{', '.join(meta['tags'])}")
         _call("sendMessage", chat_id=chat, text=text[:4000])
 
