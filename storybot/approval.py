@@ -105,6 +105,20 @@ def social_caption(story):
     return "\n".join(x for x in [story.get("description", ""), f"💡 سبق: {moral}" if moral else "", tags] if x)
 
 
+def x_caption(story):
+    """Short post for X (Twitter): title, a line of the moral and 3 hashtags, under 280 characters."""
+    meta = story.get("seo") or {}
+    title = (meta.get("title") or story.get("title", "")).strip()
+    moral = str(story.get("moral", "")).removeprefix("سبق:").strip()
+    tags = " ".join(h for h in meta.get("hashtags", []) if h.lower() != "#shorts")
+    tags = " ".join(tags.split()[:3])
+    text = "\n".join(x for x in [f"🎬 {title}", f"💡 {moral}" if moral else "", tags] if x)
+    if len(text) > 275:
+        keep = 275 - len(tags) - len(title) - 8
+        text = "\n".join(x for x in [f"🎬 {title}", f"💡 {moral[:max(keep, 0)]}…" if moral and keep > 20 else "", tags] if x)
+    return text[:280]
+
+
 def copy_text(story, label=None):
     """Everything to copy for one video, in ONE short message."""
     meta = story.get("seo") or {}
@@ -112,7 +126,8 @@ def copy_text(story, label=None):
     return (f"{label} 📋 COPY\n\n"
             f"▶️ TITLE:\n{meta.get('youtube_title') or story.get('title', '')}\n\n"
             f"📝 CAPTION / DESCRIPTION:\n{social_caption(story)}\n\n"
-            f"🏷️ TAGS: {', '.join(meta.get('tags', [])[:8])}")[:4000]
+            f"🏷️ TAGS: {', '.join(meta.get('tags', [])[:8])}\n\n"
+            f"𝕏 X POST:\n{x_caption(story)}")[:4000]
 
 
 def _preview_details(story):
