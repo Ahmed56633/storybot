@@ -86,6 +86,10 @@ def simple_status(results, story=None):
         v = str(v)
         if v.startswith("FAILED"):
             lines.append(f"❌ {NAMES.get(k, k)}: upload nahi hui")
+        elif v.startswith("skipped"):
+            lines.append(f"⏭️ {NAMES.get(k, k)}: aap ne chhor di")
+        elif k == "tiktok" and "inbox" not in v:
+            lines.append(f"✅ {NAMES.get(k, k)}: post ho gayi")
         elif k == "tiktok" or "inbox" in v:
             lines.append(f"📲 {NAMES.get(k, k)}: drafts mein chali gayi (caption paste karke Post karein)")
         else:
@@ -247,3 +251,128 @@ def ask(video, story, work, wait_seconds, post_note, can_remake=True):
     if reply:
         send_text(reply)
     return decision, notes
+
+
+# ---------------- TikTok post settings (TikTok's Direct Post rules) ----------------
+# Before anything goes to TikTok the owner sees the account name, the caption, picks the privacy
+# (no default), turns comments / duet / stitch on or off, says if it is promoted content, and sees
+# TikTok's music notice. Only "Post to TikTok" posts it.
+
+PRIVACY_NAMES = {"PUBLIC_TO_EVERYONE": "🌍 Sab log (Public)", "MUTUAL_FOLLOW_FRIENDS": "👥 Friends",
+                 "FOLLOWER_OF_CREATOR": "👤 Followers", "SELF_ONLY": "🔒 Sirf main"}
+MUSIC_NOTICE = "By posting, you agree to TikTok's Music Usage Confirmation."
+
+
+def _tt_text(creator, caption, s):
+    name = creator.get("creator_nickname") or creator.get("creator_username") or "TikTok"
+    user = creator.get("creator_username")
+    lines = [f"🎵 TikTok par post karein?", f"Account: {name}" + (f" (@{user})" if user else ""), "",
+             f"Caption:\n{caption}", "",
+             f"Privacy: {PRIVACY_NAMES.get(s['privacy'], s['privacy']) if s['privacy'] else '👇 chunein'}",
+             "Comments " + ("✅" if not s["disable_comment"] else "❌") + " · Duet " + ("✅" if not s["disable_duet"] else "❌")
+             + " · Stitch " + ("✅" if not s["disable_stitch"] else "❌"),
+             "Promotion/brand content: " + ("✅ haan" if s["brand_organic"] else "❌ nahi"), "",
+             "Caption badalne ke liye likhein: caption: naya caption", "",
+             MUSIC_NOTICE]
+    if s["brand_organic"]:
+        lines.append("Your video will be labeled as 'Promotional content'.")
+    return "\n".join(lines)
+
+
+def _tt_keyboard(creator, s, rid):
+    rows, opts = [], creator.get("privacy_level_options") or ["SELF_ONLY"]
+    row = []
+    for o in opts:
+        mark = "• " if s["privacy"] == o else ""
+        row.append({"text": mark + PRIVACY_NAMES.get(o, o), "callback_data": f"tp{opts.index(o)}:{rid}"})
+        if len(row) == 2:
+            rows.append(row)
+            row = []
+    if row:
+        rows.append(row)
+    toggles = []
+    for key, label, locked in (("disable_comment", "Comments", creator.get("comment_disabled")),
+                               ("disable_duet", "Duet", creator.get("duet_disabled")),
+                               ("disable_stitch", "Stitch", creator.get("stitch_disabled"))):
+        if not locked:
+            toggles.append({"text": label + (" ❌" if s[key] else " ✅"), "callback_data": f"tg{key[8]}:{rid}"})
+    if toggles:
+        rows.append(toggles)
+    rows.append([{"text": "Promotion " + ("✅" if s["brand_organic"] else "❌"), "callback_data": f"tb:{rid}"}])
+    rows.append([{"text": "📤 Post to TikTok", "callback_data": f"tpost:{rid}"}])
+    rows.append([{"text": "📲 Drafts mein bhejo", "callback_data": f"tdraft:{rid}"},
+                 {"text": "⏭️ TikTok chhoro", "callback_data": f"tskip:{rid}"}])
+    return {"inline_keyboard": rows}
+
+
+def tiktok_settings(creator, caption, wait_seconds=45 * 60):
+    """Returns ("post", settings) | ("drafts", None) | ("skip", None). No answer = drafts."""
+    chat = str(os.environ["TELEGRAM_CHAT_ID"]).strip()
+    rid = uuid.uuid4().hex[:8]
+    opts = creator.get("privacy_level_options") or ["SELF_ONLY"]
+    s = {"privacy": None, "disable_comment": bool(creator.get("comment_disabled")),
+         "disable_duet": bool(creator.get("duet_disabled")), "disable_stitch": bool(creator.get("stitch_disabled")),
+         "brand_organic": False, "title": caption}
+    old = _call("getUpdates", timeout=0) or []
+    offset = old[-1]["update_id"] + 1 if old else None
+    msg = _call("sendMessage", chat_id=chat, text=_tt_text(creator, s["title"], s),
+                reply_markup=_tt_keyboard(creator, s, rid))
+    end, result = time.time() + wait_seconds, None
+    while time.time() < end and not result:
+        params = {"timeout": int(min(50, max(1, end - time.time()))), "allowed_updates": ["callback_query", "message"]}
+        if offset is not None:
+            params["offset"] = offset
+        try:
+            updates = _call("getUpdates", **params) or []
+        except Exception as e:  # noqa: BLE001
+            print(f"  Telegram poll problem: {e}")
+            time.sleep(10)
+            continue
+        for u in updates:
+            offset = u["update_id"] + 1
+            m = u.get("message") or {}
+            text = (m.get("text") or "").strip()
+            if str(m.get("chat", {}).get("id")) == chat and text.lower().startswith("caption:"):
+                s["title"] = text.split(":", 1)[1].strip()[:2200] or s["title"]
+            else:
+                cq = u.get("callback_query")
+                if not cq:
+                    continue
+                key, _, r = (cq.get("data") or "").partition(":")
+                note = ""
+                if r != rid or str(cq.get("from", {}).get("id")) != chat:
+                    note = "Ye purana button hai."
+                elif key.startswith("tp") and key[2:].isdigit():
+                    s["privacy"] = opts[int(key[2:])]
+                elif key.startswith("tg"):
+                    k = {"c": "disable_comment", "d": "disable_duet", "s": "disable_stitch"}[key[2]]
+                    s[k] = not s[k]
+                elif key == "tb":
+                    s["brand_organic"] = not s["brand_organic"]
+                    if s["brand_organic"] and s["privacy"] == "SELF_ONLY":
+                        s["privacy"] = None  # TikTok: promoted content cannot be private
+                elif key == "tpost":
+                    if not s["privacy"]:
+                        note = "Pehle privacy chunein 👆"
+                    else:
+                        result = ("post", s)
+                elif key == "tdraft":
+                    result = ("drafts", None)
+                elif key == "tskip":
+                    result = ("skip", None)
+                try:
+                    _call("answerCallbackQuery", callback_query_id=cq["id"], text=note or "✅")
+                except Exception:  # noqa: BLE001
+                    pass
+                if result:
+                    break
+            try:
+                _call("editMessageText", chat_id=chat, message_id=msg["message_id"],
+                      text=_tt_text(creator, s["title"], s), reply_markup=_tt_keyboard(creator, s, rid))
+            except Exception:  # noqa: BLE001  ("message is not modified")
+                pass
+    try:
+        _call("editMessageReplyMarkup", chat_id=chat, message_id=msg["message_id"], reply_markup={"inline_keyboard": []})
+    except Exception:  # noqa: BLE001
+        pass
+    return result or ("drafts", None)

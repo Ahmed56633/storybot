@@ -21,7 +21,8 @@ def main():
     count = int(os.environ.get("COUNT") or 4)
     platforms = [p.strip() for p in (os.environ.get("PLATFORMS") or "make_meta,tiktok").split(",") if p.strip()]
     cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
-    cfg["tiktok_mode"], cfg["tiktok_privacy"] = "direct", "SELF_ONLY"
+    if cfg.get("tiktok_mode") != "ask":
+        cfg["tiktok_mode"], cfg["tiktok_privacy"] = "direct", "SELF_ONLY"
     done, short = [], []
     for n, art in enumerate(latest_artifacts(count), 1):
         work = tempfile.mkdtemp()

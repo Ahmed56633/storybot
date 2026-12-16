@@ -1,5 +1,6 @@
 """Uploads the finished short to YouTube, Facebook, Instagram and TikTok using their official free APIs."""
 import os
+import subprocess
 import time
 
 import requests
@@ -184,18 +185,39 @@ def tiktok(video, story, cfg):
         return _tiktok_inbox(video, h, size)
 
     info = requests.post(f"{TT}/post/publish/creator_info/query/", headers=h, timeout=60).json()
-    options = info.get("data", {}).get("privacy_level_options", [])
+    creator = info.get("data", {}) or {}
+    options = creator.get("privacy_level_options", [])
     privacy = cfg.get("tiktok_privacy", "SELF_ONLY")
     if options and privacy not in options:
         privacy = "SELF_ONLY" if "SELF_ONLY" in options else options[0]
 
     title = f"{display_title(story)} {' '.join(story.get('hashtags', [])[:6])}"[:2200]
+    post_info = {"title": title, "privacy_level": privacy,
+                 "disable_comment": False, "disable_duet": False, "disable_stitch": False}
+    if cfg.get("tiktok_mode") == "ask":
+        # the owner chooses everything on Telegram (TikTok's Direct Post rules); nothing is posted without "Post"
+        from . import approval
+        limit = creator.get("max_video_post_duration_sec")
+        try:
+            secs = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                                         "csv=p=0", video], capture_output=True, text=True).stdout.strip())
+        except Exception:  # noqa: BLE001
+            secs = 0
+        if limit and secs > limit:
+            approval.send_text(f"TikTok: video {limit} second se lambi hai, drafts mein bhej raha hoon.")
+            return _tiktok_inbox(video, h, size)
+        choice, s = approval.tiktok_settings(creator, title)
+        if choice == "skip":
+            return "skipped by owner"
+        if choice == "drafts":
+            return _tiktok_inbox(video, h, size)
+        privacy = s["privacy"]
+        post_info = {"title": s["title"], "privacy_level": privacy, "disable_comment": s["disable_comment"],
+                     "disable_duet": s["disable_duet"], "disable_stitch": s["disable_stitch"],
+                     "brand_organic_toggle": s["brand_organic"], "brand_content_toggle": False}
+    post_info["is_aigc"] = True  # honest AI-generated label
     r = requests.post(f"{TT}/post/publish/video/init/", headers=h, json={
-        "post_info": {
-            "title": title, "privacy_level": privacy,
-            "disable_comment": False, "disable_duet": False, "disable_stitch": False,
-            "is_aigc": True,  # honest AI-generated label
-        },
+        "post_info": post_info,
         "source_info": {"source": "FILE_UPLOAD", "video_size": size,
                         "chunk_size": size, "total_chunk_count": 1},
     }, timeout=60).json()

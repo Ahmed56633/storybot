@@ -97,7 +97,7 @@ platforms:
   tiktok: true      # goes to TikTok drafts (inbox); caption comes on Telegram, paste it before Post
 
 youtube_privacy: private      # change to public after checking your first few videos
-tiktok_mode: inbox            # inbox = TikTok drafts (TikTok does not allow captions on drafts; paste the Telegram caption)
+tiktok_mode: ask              # ask = Telegram TikTok card (privacy, comments, duet, stitch, music notice) then Post; until TikTok approves the app it falls back to drafts
 tiktok_privacy: SELF_ONLY     # sandbox: only you can see the post until TikTok approves the app
 facebook_publish: true
 instagram_share_to_feed: true
