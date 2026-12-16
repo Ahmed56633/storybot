@@ -53,7 +53,9 @@ RULES = """STORY RULES
 - Written in simple, everyday spoken %(lang)s that families in Pakistan and India understand. Short sentences. Use "..." for dramatic pauses.
 - First plan the story in "outline" (6 beats), then write segments that follow the outline in order.
 - The story must make complete sense: every surprise is explained, nothing random or magical unless the story type is magical, and the ending clearly resolves the conflict. A viewer must understand exactly what happened and why.
-- First segment = a hook that stops scrolling (a shocking moment, a question or a mystery), not a slow intro.
+- First segment = a hook that stops scrolling in the first 2-3 seconds: start in the middle of the most dramatic or emotional moment, or with a burning question or a surprising line (e.g. "Us din sab ne us garib bachay par hansa... lekin agle din poora gaon uske samne jhuka tha."). Never start with greetings, "ek dafa ka zikr hai" or a slow description.
+- Keep people watching: every 15-20 seconds add a small surprise, a new question or a line like "lekin asal raaz abhi baqi tha...". Short, punchy sentences, real emotion (tears, fear, joy), and a twist before the ending.
+- Ending: a satisfying payoff and a one-line moral; for an episode that is not the last, stop on a cliffhanger.
 - Real emotions: humiliation, tears, surprise, joy. A strong, believable twist near the end.
 - The LAST segment is spoken by the narrator and is the moral in one line (in Urdu, start it with "سبق:").
 - Mix narration with several short spoken lines by the characters (each under 14 words).
