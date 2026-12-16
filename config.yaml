@@ -42,7 +42,7 @@ lengths:                  # spoken words (Urdu ~2.4 words per second)
 # Series: some stories come in parts (Part 1, Part 2, ...) with the SAME characters,
 # voices, place and look. A new story always gets everything new.
 series:
-  chance: 0.6       # owner: stories may run 3-6 minutes as episodes (Ep 1, Ep 2, ...) posted in order
+  chance: 1.0       # owner: every story comes in episodes (Ep 1, Ep 2, ...), posted in order
   min_parts: 2
   max_parts: 6
 
