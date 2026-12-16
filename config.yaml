@@ -35,9 +35,9 @@ channel:
 # Length is decided by each story (short / medium / long). Shorts can be at most 3 minutes;
 # a story that needs more is split into parts.
 lengths:                  # spoken words (Urdu ~2.4 words per second)
-  short:  {words: [120, 160], scenes: [14, 18]}   # ~45-60 s
-  medium: {words: [160, 200], scenes: [17, 22]}   # ~60-75 s
-  long:   {words: [200, 235], scenes: [20, 24]}   # ~75-88 s (Facebook Reels max 90 s; bigger stories become parts)
+  short:  {words: [160, 190], scenes: [16, 20]}   # ~65-78 s (owner: never too short to understand)
+  medium: {words: [185, 215], scenes: [18, 22]}   # ~75-85 s
+  long:   {words: [205, 235], scenes: [20, 24]}   # ~80-88 s (Facebook Reels max 90 s; bigger stories become parts)
 
 # Series: some stories come in parts (Part 1, Part 2, ...) with the SAME characters,
 # voices, place and look. A new story always gets everything new.

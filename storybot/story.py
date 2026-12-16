@@ -47,6 +47,8 @@ SCHEMA = """Return ONLY JSON with this exact shape:
 RULES = """STORY RULES
 - 100%% original. Never retell an existing film, drama, book, folk tale or real event. No real people, brands or religious figures. Do not quote scripture.
 - Family friendly: no gore, no detailed violence, no sexual content, no hate, nothing dangerous.
+- Clear and complete: a viewer must fully understand it in one watch. Simple everyday Urdu, a clear beginning, problem, turning point and ending, and a clear, positive moral (sabaq). No confusing jumps, no open endings in a single story.
+- Nothing wrong or misleading: no mocking religion, sects, castes, regions or disabled people, no politics, no real people or brands, no fake facts, no promotion of revenge, cheating, crime or superstition.
 - Everyone is always fully and modestly dressed (shalwar kameez, kurta, dupatta, sari, school uniform, coat...). Never shirtless or revealing.
 - Written in simple, everyday spoken %(lang)s that families in Pakistan and India understand. Short sentences. Use "..." for dramatic pauses.
 - First plan the story in "outline" (6 beats), then write segments that follow the outline in order.
@@ -76,6 +78,10 @@ def _rules(cfg, lang, max_scenes):
     notes = cfg.get("_owner_notes") or []
     extra = ("\nCHANNEL OWNER'S NOTES (follow them, they were written in Roman Urdu/Urdu):\n- "
              + "\n- ".join(notes) + "\n") if notes else ""
+    topic = cfg.get("_owner_topic")
+    if topic:
+        extra = ("\nTHE CHANNEL OWNER ASKED FOR THIS STORY (Roman Urdu/Urdu). Build the whole story around it, "
+                 f"keep it original and family-friendly:\n{topic}\n") + extra
     return extra + RULES % {
         "lang": lang, "max_scenes": max_scenes,
         "short_w": _fmt(L["short"]["words"]), "short_s": _fmt(L["short"]["scenes"]),
@@ -282,7 +288,7 @@ def _ask_story(prompt, cfg, max_scenes, tries=3):
 
 def write_story(cfg, history, max_scenes):
     series = history.get("active_series")
-    if series and series["next_part"] <= series["parts"]:
+    if series and series["next_part"] <= series["parts"] and not cfg.get("_owner_topic"):
         print(f"  continuing series: {series['title']} (part {series['next_part']}/{series['parts']})")
         story = _ask_story(_part_prompt(cfg, series, max_scenes), cfg, max_scenes)
         known = {c["id"]: c for c in series["characters"]}
@@ -295,7 +301,7 @@ def write_story(cfg, history, max_scenes):
 
     mix = _pick_mix(cfg, history)
     parts = 1
-    if random.random() < cfg["series"]["chance"]:
+    if random.random() < cfg["series"]["chance"] and not cfg.get("_owner_topic"):
         parts = random.randint(cfg["series"]["min_parts"], cfg["series"]["max_parts"])
     for _ in range(3):
         story = _ask_story(_new_prompt(cfg, history, mix, parts, max_scenes), cfg, max_scenes)

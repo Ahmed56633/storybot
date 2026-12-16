@@ -73,6 +73,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-upload", action="store_true")
     ap.add_argument("--random-wait", action="store_true")
+    ap.add_argument("--topic", default=os.environ.get("OWNER_TOPIC", ""))
     args = ap.parse_args()
     started = time.time()
 
@@ -175,6 +176,9 @@ def main():
     acfg = cfg.get("approval", {})
     asking = acfg.get("enabled", True) and approval.enabled() and uploads_on and bool(order)
     cfg["_owner_notes"] = history.get("owner_notes", [])[-8:]
+    if args.topic.strip() and args.topic.strip().lower() != "any":
+        cfg["_owner_topic"] = args.topic.strip()[:500]
+        print(f"  owner's request: {cfg['_owner_topic']}")
 
     story, cast, video, pics, refs = make_video()
     remakes = thumb_variant = 0

@@ -11,6 +11,8 @@ import uuid
 
 import requests
 
+from .requests_ import dispatch as _dispatch, mark_seen as _mark, seen_id as _seen, topic_of as _request
+
 API = "https://api.telegram.org/bot{token}/{method}"
 MAX_SEND = 45 * 1024 * 1024  # Telegram bots can send files up to 50 MB
 
@@ -136,6 +138,7 @@ def notify(video, story, work, note):
 
 
 HELP = ("Aap mujhe yahan likh bhi sakte hain:\n"
+        "• video: kahani ka idea  → us idea par nayi video bana kar bhej dunga (sirf 'nayi video' = koi bhi nayi kahani)\n"
         "• title: naya title  → isi video ka title badal dunga\n"
         "• koi bhi aur baat (jaise \"awaaz dheemi karo\", \"kahani lambi ho\") → note kar lunga; aage ki "
         "har kahani mein khayal rakhunga, aur 🔄 dabane par nayi video mein bhi.")
@@ -159,7 +162,7 @@ def ask(video, story, work, wait_seconds, post_note, can_remake=True):
     offset = old[-1]["update_id"] + 1 if old else None
     early = [(u.get("message") or {}).get("text", "").strip() for u in old
              if str((u.get("message") or {}).get("chat", {}).get("id")) == chat]
-    early = [t[:300] for t in early if t and not t.startswith("/")]
+    early = [t[:300] for t in early if t and not t.startswith("/") and _request(t) is None]
     try:
         _preview_details(story)
     except Exception as e:  # noqa: BLE001
@@ -206,6 +209,17 @@ def ask(video, story, work, wait_seconds, post_note, can_remake=True):
                 continue
             if text.startswith("/"):
                 send_text(HELP)
+                continue
+            topic = _request(text)
+            if topic is not None:
+                if u["update_id"] > _seen():
+                    _mark(u["update_id"])
+                    try:
+                        _dispatch(topic)
+                        send_text("✅ Nayi video ki request mil gayi. Is video ke baad banegi.")
+                    except Exception as e:  # noqa: BLE001
+                        print(f"  request dispatch failed: {e}")
+                        send_text("❌ Request shuru nahi ho saki. Thori der baad dobara likhein.")
                 continue
             low = text.lower()
             if low.startswith(("title:", "title :", "ٹائٹل:", "عنوان:")):

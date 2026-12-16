@@ -14,9 +14,13 @@ on:
         description: "Only make the video, do not upload"
         type: boolean
         default: false
+      topic:
+        description: "Story idea from the owner (optional)"
+        default: ""
 
 permissions:
   contents: write
+  actions: write
   models: read
 
 concurrency:
@@ -71,6 +75,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+          OWNER_TOPIC: ${{ inputs.topic }}
         run: |
           if [ "${{ inputs.no_upload }}" = "true" ]; then
             python main.py --no-upload
@@ -108,6 +113,7 @@ jobs:
           git add history.json
           git add research.json 2>/dev/null || true
           git add tiktok_token.enc 2>/dev/null || true
+          git add telegram_seen.txt 2>/dev/null || true
           git add series/ 2>/dev/null || true
           git diff --cached --quiet || git commit -m "story history: run ${{ github.run_number }}"
           git pull --rebase -q || true

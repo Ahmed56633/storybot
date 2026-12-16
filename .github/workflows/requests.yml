@@ -1,0 +1,33 @@
+name: Telegram video requests
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: telegram-requests
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - run: python check_requests.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Remember handled messages
+        run: |
+          git config user.name storybot && git config user.email storybot@users.noreply.github.com
+          git add telegram_seen.txt 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "telegram requests seen"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
