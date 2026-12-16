@@ -589,20 +589,43 @@
     "make_meta": "FAILED: could not host the video for Make (0x0: ('Connection aborted.', TimeoutError('The write operation timed out')))",
     "tiktok": "tiktok inbox v_inbox_file~v2.7719629743343306804 (open TikTok -> notification -> Post)"
    }
+  },
+  {
+   "date": "2026-12-16T08:52+00:00",
+   "title": "چھوٹے بلب کا بڑا خواب",
+   "moral": "صبر اور محنت سے چھوٹا قدم بھی بڑے بدلاؤ لا سکتا ہے",
+   "names": [
+    "عامر",
+    "دادا رحمت"
+   ],
+   "place": "Baharwali Shaadi Hall - a bright, lantern-lit wedding venue in a 1990s village",
+   "genre": "rags to riches: a poor child or worker rises through hard work and patience",
+   "setting": "wedding house full of guests and lights",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "approved",
+    "make_meta": "FAILED: could not host the video for Make (0x0: ('Connection aborted.', TimeoutError('The write operation timed out')))",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
+   }
   }
  ],
  "neurons": {
-  "2026-12-08": 1440,
   "2026-12-09": 4560,
   "2026-12-10": 5040,
   "2026-12-11": 3840,
   "2026-12-13": 3680,
   "2026-12-14": 6480,
-  "2026-12-15": 4160
+  "2026-12-15": 4160,
+  "2026-12-16": 1120
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
   "Approved",
-  "Ain Pe kaam kro Videos banao"
+  "Ain Pe kaam kro Videos banao",
+  "Upload aik Bhe nhe hoe abi tak",
+  "Kise platform pe"
  ]
 }
