@@ -560,7 +560,7 @@ def _chunks(words, max_words=3):
     return chunks
 
 
-def make_captions(words, story, total, path, palette, names, urdu, show_words=True):
+def make_captions(words, story, total, path, palette, names, urdu, show_words=True, roman=None):
     part, parts = story.get("part", 1), story.get("parts", 1)
     # Urdu caption font changes from video to video (all free OFL fonts in fonts/)
     choice = story.get("_caption_font") or random.choice(["lateef", "lateef", "gulzar", "nastaliq"])
@@ -585,6 +585,7 @@ Style: Name,{nfont},{int(size * 0.72)},&H00000000,&H00000000,&H00FFFFFF,&H780000
 Style: Title,UrduCaption,{tsize},&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,0,0,0,0,100,100,0,0,3,20,0,8,60,60,190,1
 Style: Badge,UrduCaption,{int(tsize * 0.75)},&H00000000,&H00000000,&H0000D7FF,&H0000D7FF,0,0,0,0,100,100,0,0,3,14,0,8,60,60,95,1
 Style: Mark,StoryCaption,30,&H60FFFFFF,&H60FFFFFF,&H90000000,&H00000000,0,0,0,0,100,100,1,0,1,2,0,9,0,40,60,1
+Style: Roman,StoryCaption,84,&H0000E1FF,&H0000E1FF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,7,3,5,60,60,0,1
 Style: End,UrduCaption,{int(tsize * 1.1)},&H00FFFFFF,&H00FFFFFF,&H00000000,&HB4000000,0,0,0,0,100,100,0,0,3,26,0,5,60,60,0,1
 
 [Events]
@@ -602,7 +603,33 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                    else f"PART {part + 1} COMES NEXT\\NFOLLOW SO YOU DON'T MISS IT")
             ev.append(f"Dialogue: 4,{_t(total - 2.6)},{_t(total)},End,,0,0,0,,"
                       f"{{\\fad(250,0)\\pos({OW // 2},{OH // 2})}}{end}")
-    if show_words:
+    if show_words and roman is not None:
+        # Roman Urdu subtitles in yellow that follow the voice: the word being spoken pops (white, bigger)
+        from .roman import to_roman
+        y = int(OH * 0.70)
+        rw = [dict(w, text=to_roman(w["text"], roman)) for w in words]
+        rw = [w for w in rw if w["text"]]
+        chunks = _chunks(rw, 3)
+        for ci, chunk in enumerate(chunks):
+            stop = chunks[ci + 1][0]["start"] if ci + 1 < len(chunks) else total
+            spk = chunk[0]["speaker"]
+            if spk != "narrator" and names.get(spk):
+                nm = to_roman(names[spk], roman).title()
+                ev.append(f"Dialogue: 1,{_t(chunk[0]['start'])},{_t(min(chunk[-1]['end'] + 0.12, stop))},Name,,0,0,0,,"
+                          f"{{\\fnStoryCaption\\pos({OW // 2},{y - 120})\\3c&H{palette.get(spk, 'FFFFFF')}&}}\\h{_clean(nm)}\\h")
+            for i, w in enumerate(chunk):
+                st = w["start"] if i else chunk[0]["start"]
+                en = chunk[i + 1]["start"] if i + 1 < len(chunk) else min(w["end"] + 0.12, stop)
+                if en <= st:
+                    continue
+                parts_ = []
+                for j, x in enumerate(chunk):
+                    t = _clean(x["text"])
+                    parts_.append("{\\c&HFFFFFF&\\fscx112\\fscy112}" + t + "{\\c&H00E1FF&\\fscx100\\fscy100}"
+                                  if j == i else t)
+                pop = "\\fscx92\\fscy92\\t(0,100,\\fscx100\\fscy100)" if i == 0 else ""
+                ev.append(f"Dialogue: 0,{_t(st)},{_t(en)},Roman,,0,0,0,,{{\\pos({OW // 2},{y}){pop}}}" + " ".join(parts_))
+    elif show_words:
         y = int(OH * 0.70)
         for chunk in _chunks(words, 3 if urdu else 3):
             spk = chunk[0]["speaker"]
@@ -647,7 +674,15 @@ def build_video(images, voice_path, music_path, words, seg_times, story, cast, c
         palette[spk] = palette_pool[i % len(palette_pool)]
     names = {c["id"]: c["name"] for c in story["characters"]}
     subs = os.path.join(work, "captions.ass")
-    make_captions(words, story, total, subs, palette, names, urdu, rc.get("captions", True))
+    roman = None
+    if urdu and rc.get("caption_style", "roman") == "roman":
+        try:
+            from .roman import build_map
+            roman = build_map([w["text"] for w in words] + list(names.values()), cfg)
+            print(f"  Roman Urdu subtitles ({len(roman)} words spelled by AI)")
+        except Exception as e:  # noqa: BLE001
+            print(f"  Roman Urdu failed ({str(e)[:100]}), Urdu captions instead")
+    make_captions(words, story, total, subs, palette, names, urdu, rc.get("captions", True), roman)
 
     look = random.choice(cfg["looks"])
     vol, svol = cfg.get("music_volume", 0.13), cfg.get("sfx_volume", 0.35)

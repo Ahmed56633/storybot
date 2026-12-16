@@ -88,6 +88,7 @@ render:
   parallax: true               # 3D effect from a depth map (free open model, runs inside GitHub)
   life: true                   # pictures feel alive: subject breathes and sways gently (free, code only)
   captions: true               # Urdu captions on screen
+  caption_style: roman         # roman = yellow Roman Urdu subtitles that follow the voice; urdu = Urdu script
   crossfade_frames: 8
 
 # Where to upload. Set false to switch a platform off.
