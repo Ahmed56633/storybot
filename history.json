@@ -653,16 +653,38 @@
     "tiktok": "FAILED: TikTok inbox init failed: {'error': {'code': 'spam_risk_too_many_pending_share', 'message': 'spam_risk_too_many_pending_share', 'log_id': '20261217025817779B7CBE6F92101ADDAA'}}",
     "make_meta": "sent to Make (Accepted)"
    }
+  },
+  {
+   "date": "2026-12-17T08:11+00:00",
+   "title": "سائے کی سچائی کا انکشاف (Part 3/3)",
+   "moral": "سبق: سچائی کا سایا ہمیشہ روشنی لاتا ہے",
+   "names": [
+    "نادر",
+    "علی",
+    "دادی"
+   ],
+   "place": "Shahidpur - a modest town school courtyard with old trees",
+   "genre": "hidden identity: a person everyone looked down on turns out to be rich, powerful or important",
+   "setting": "school in a small town",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "approved",
+    "make_meta": "sent to Make (Accepted)",
+    "tiktok": "tiktok inbox v_inbox_file~v2.7720182305075234837 (open TikTok -> notification -> Post)"
+   }
   }
  ],
  "neurons": {
-  "2026-12-09": 4560,
   "2026-12-10": 5040,
   "2026-12-11": 3840,
   "2026-12-13": 3680,
   "2026-12-14": 6480,
   "2026-12-15": 4160,
-  "2026-12-16": 3680
+  "2026-12-16": 3680,
+  "2026-12-17": 1280
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -672,82 +694,5 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 34,
- "active_series": {
-  "id": "e1d93e60",
-  "title": "سائے کی سچائی کا انکشاف",
-  "title_roman": "Saaye Ki Sachai",
-  "parts": 3,
-  "next_part": 3,
-  "place": "Shahidpur - a modest town school courtyard with old trees",
-  "outline": "",
-  "characters": [
-   {
-    "id": "c1",
-    "name": "نادر",
-    "name_roman": "Nader",
-    "gender": "male",
-    "age_group": "teen",
-    "look": "fair skin, short black hair, slim, wearing plain school uniform shirt and trousers"
-   },
-   {
-    "id": "c2",
-    "name": "علی",
-    "name_roman": "Ali",
-    "gender": "male",
-    "age_group": "teen",
-    "look": "tanned skin, messy hair, muscular, wearing school blazer over sweater"
-   },
-   {
-    "id": "c3",
-    "name": "دادی",
-    "name_roman": "Dadi",
-    "gender": "female",
-    "age_group": "elderly",
-    "look": "wrinkled face, white hair, traditional shawl, gentle eyes"
-   }
-  ],
-  "cast": {
-   "narrator": {
-    "engine": "edge",
-    "voice": "ur-PK-UzmaNeural",
-    "pitch_hz": -4,
-    "speed": 0.935,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Kore"
-   },
-   "c2": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": 8,
-    "speed": 1.052,
-    "pitch": 1.07,
-    "lang": "ur",
-    "gemini": "Puck"
-   },
-   "c1": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": 20,
-    "speed": 1.048,
-    "pitch": 1.07,
-    "lang": "ur",
-    "gemini": "Puck"
-   }
-  },
-  "genre": "hidden identity: a person everyone looked down on turns out to be rich, powerful or important",
-  "setting": "school in a small town",
-  "era": "1990s",
-  "style": "colorful Bollywood fantasy CGI style, magical glow, high detail",
-  "summaries": [
-   "Nader, a poor teen, is mocked at school until a hidden golden ring reveals his wealthy heritage, sparking curiosity and tension among peers.",
-   "Nader discovers his grandfather's diary revealing his true heritage, but a mysterious figure appears, hinting at a deeper secret."
-  ],
-  "refs": {
-   "c1": "series/e1d93e60/c1.jpg",
-   "c2": "series/e1d93e60/c2.jpg",
-   "c3": "series/e1d93e60/c3.jpg"
-  }
- }
+ "video_no": 35
 }
