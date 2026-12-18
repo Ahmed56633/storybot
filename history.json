@@ -736,6 +736,25 @@
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
     "make_meta": "sent to Make (Accepted)"
    }
+  },
+  {
+   "date": "2026-12-18T19:22+00:00",
+   "title": "قصر کی جادوئی چابی اور دو دلوں کی آزمائش (Part 2/5)",
+   "moral": "سچے دل کی روشنی ہر اندھیرے کو دھو دیتی ہے",
+   "names": [
+    "حسن",
+    "قمر"
+   ],
+   "place": "Shahi Qila - ancient marble palace with grand courtyards, present day",
+   "genre": "magical moral fable: a magical object or creature tests a kind person and a greedy person",
+   "setting": "royal palace of an ancient kingdom",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "timeout"
+   }
   }
  ],
  "neurons": {
@@ -745,7 +764,7 @@
   "2026-12-15": 4160,
   "2026-12-16": 3680,
   "2026-12-17": 2720,
-  "2026-12-18": 2880
+  "2026-12-18": 4320
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -755,13 +774,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 38,
+ "video_no": 39,
  "active_series": {
   "id": "ed6428b0",
   "title": "قصر کی جادوئی چابی اور دو دلوں کی آزمائش",
   "title_roman": "Qasr ki Jadooi Chaabi aur Do Dil",
   "parts": 5,
-  "next_part": 2,
+  "next_part": 3,
   "place": "Shahi Qila - ancient marble palace with grand courtyards, present day",
   "outline": "",
   "characters": [
@@ -816,7 +835,8 @@
   "era": "present day",
   "style": "glossy 3D animated movie style, vibrant colors, soft lighting, Pixar-like characters",
   "summaries": [
-   "In this video, a magical wand tests a kind servant and a greedy noble, rewarding the kind one and leaving the greedy in mystery."
+   "In this video, a magical wand tests a kind servant and a greedy noble, rewarding the kind one and leaving the greedy in mystery.",
+   "Hassan takes the magical key, opens an ancient door, and a mysterious shadow appears, revealing a hidden inscription."
   ],
   "refs": {
    "c1": "series/ed6428b0/c1.jpg",
