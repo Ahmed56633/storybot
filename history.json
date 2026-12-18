@@ -694,16 +694,37 @@
    "uploads": {
     "approval": "timeout"
    }
+  },
+  {
+   "date": "2026-12-18T07:44+00:00",
+   "title": "غیرت کا ٹرین ٹکڑا (Part 2/2)",
+   "moral": "سبق: سچی عاجزی ہی اصل غیرت ہے",
+   "names": [
+    "امجد",
+    "سمیر"
+   ],
+   "place": "Shahbaz Railway Station – bustling platform with old brick arches and distant tracks",
+   "genre": "pride before a fall: an arrogant rich person loses everything and is helped by the one they mocked",
+   "setting": "railway station and a long train journey",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "approved",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
+    "make_meta": "sent to Make (Accepted)"
+   }
   }
  ],
  "neurons": {
-  "2026-12-10": 5040,
   "2026-12-11": 3840,
   "2026-12-13": 3680,
   "2026-12-14": 6480,
   "2026-12-15": 4160,
   "2026-12-16": 3680,
-  "2026-12-17": 2720
+  "2026-12-17": 2720,
+  "2026-12-18": 1440
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -713,72 +734,5 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 36,
- "active_series": {
-  "id": "6760c1bc",
-  "title": "غیرت کا ٹرین ٹکڑا",
-  "title_roman": "Ghairat Ka Train Tukra",
-  "parts": 2,
-  "next_part": 2,
-  "place": "Shahbaz Railway Station – bustling platform with old brick arches and distant tracks",
-  "outline": "",
-  "characters": [
-   {
-    "id": "c1",
-    "name": "امجد",
-    "name_roman": "Amjad",
-    "gender": "male",
-    "age_group": "adult",
-    "look": "fair skin, short black hair, sharp jaw, wearing a tailored navy suit, polished shoes"
-   },
-   {
-    "id": "c2",
-    "name": "سمیر",
-    "name_roman": "Sameer",
-    "gender": "male",
-    "age_group": "young adult",
-    "look": "medium tan, messy brown hair, lean build, simple white kurta with faded jeans"
-   }
-  ],
-  "cast": {
-   "narrator": {
-    "engine": "edge",
-    "voice": "ur-PK-UzmaNeural",
-    "pitch_hz": -4,
-    "speed": 0.965,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Kore"
-   },
-   "c1": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": 0,
-    "speed": 0.979,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Puck"
-   },
-   "c2": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": 12,
-    "speed": 0.988,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Puck"
-   }
-  },
-  "genre": "pride before a fall: an arrogant rich person loses everything and is helped by the one they mocked",
-  "setting": "railway station and a long train journey",
-  "era": "present day",
-  "style": "glossy 3D animated movie style, vibrant colors, soft lighting, Pixar-like characters",
-  "summaries": [
-   "In Part 1, arrogant businessman Amjad mocks poor traveler Sameer at the station, only to lose his money and dignity when his car breaks down. Sameer helps him, leaving Amjad humbled and facing a turning point."
-  ],
-  "refs": {
-   "c1": "series/6760c1bc/c1.jpg",
-   "c2": "series/6760c1bc/c2.jpg"
-  }
- }
+ "video_no": 37
 }
