@@ -1,0 +1,283 @@
+{
+  "story": {
+    "outline": [
+      "1 HOOK: \"ہم نے چابی کو دو حصوں میں توڑ کر دروازہ کھولا، مگر دھند کے اندر کیا تھا؟\"",
+      "2 SETUP: شاہی قلعے کی بڑی حویلی میں حسن اور قمر جادوئی چابی سے حقیقت جاننے کو بے تاب ہیں",
+      "3 CONFLICT: دھند میں سے ایک پرانی آواز نکلتی ہے، قمر کی لالچ اسے چابی کے باقی حصے پر ہاتھ رکھنے پر مجبور کرتی ہے",
+      "4 TURN: سایہ ظاہر ہوتا ہے اور بتاتا ہے کہ چابی کا اصل مقصد دلوں کو پاک کرنا تھا، دھند ایک آزمائش تھی",
+      "5 RESULT: قمر اپنی لالچ چھوڑ کر چابی کو متحد کرتا ہے، دھند صاف ہو کر سچائی کا نور ظاہر ہوتا ہے",
+      "6 MORAL: سچائی اور نیک دل ہمیشہ جیتتے ہیں"
+    ],
+    "title": "قصر کی جادوئی چابی اور دو دلوں کی آزمائش",
+    "title_roman": "Qasr ki Jadooi Chaabi aur Do Dil",
+    "length": "short",
+    "mood": "hopeful",
+    "moral": "سبق: دل کی صفائی سے ہر جادو ٹوٹ جاتا ہے",
+    "place": "Shahi Qila - ancient marble palace with grand courtyards, present day",
+    "characters": [
+      {
+        "id": "c1",
+        "name": "حسن",
+        "name_roman": "Hassan",
+        "gender": "male",
+        "age_group": "young adult",
+        "look": "tanned skin, short black hair, lean build, wearing simple kurta and pajama"
+      },
+      {
+        "id": "c2",
+        "name": "قمر",
+        "name_roman": "Qamar",
+        "gender": "male",
+        "age_group": "adult",
+        "look": "fair skin, long wavy hair tied back, robust build, luxurious silk sherwani with gold embroidery"
+      },
+      {
+        "id": "c3",
+        "name": "سایہ",
+        "name_roman": "Saaya",
+        "gender": "male",
+        "age_group": "elderly",
+        "look": "translucent silhouette, no distinct features, appears as a drifting mist"
+      }
+    ],
+    "scenes": [
+      {
+        "shot": "close-up on Hassan’s trembling hand holding half of the key, dim light",
+        "characters": [
+          "c1"
+        ],
+        "effect": "none",
+        "ambience": "none",
+        "sticker": "none"
+      },
+      {
+        "shot": "wide shot of the glowing doorway with mist swirling, camera pans slowly",
+        "characters": [],
+        "effect": "fog",
+        "ambience": "none",
+        "sticker": "none"
+      },
+      {
+        "shot": "over‑shoulder of Qamar reaching for the other half, eyes greedy",
+        "characters": [
+          "c2"
+        ],
+        "effect": "none",
+        "ambience": "none",
+        "sticker": "wow"
+      },
+      {
+        "shot": "medium shot of the mist forming a face, eerie whisper",
+        "characters": [],
+        "effect": "none",
+        "ambience": "none",
+        "sticker": "none"
+      },
+      {
+        "shot": "close‑up on Saaya emerging from shadows, hand extended",
+        "characters": [
+          "c3"
+        ],
+        "effect": "sparkle",
+        "ambience": "none",
+        "sticker": "none"
+      },
+      {
+        "shot": "wide shot of both halves merging, bright light erupts",
+        "characters": [
+          "c1",
+          "c2"
+        ],
+        "effect": "light",
+        "ambience": "none",
+        "sticker": "star"
+      },
+      {
+        "shot": "close‑up on Qamar’s face softening, tears glint",
+        "characters": [
+          "c2"
+        ],
+        "effect": "none",
+        "ambience": "none",
+        "sticker": "happy"
+      },
+      {
+        "shot": "pan across the cleared doorway revealing a crystal statue of a pure heart",
+        "characters": [],
+        "effect": "none",
+        "ambience": "none",
+        "sticker": "none"
+      },
+      {
+        "shot": "close‑up on Hassan smiling, relief",
+        "characters": [
+          "c1"
+        ],
+        "effect": "none",
+        "ambience": "none",
+        "sticker": "none"
+      },
+      {
+        "shot": "wide shot of Saaya fading away, satisfied",
+        "characters": [
+          "c3"
+        ],
+        "effect": "none",
+        "ambience": "none",
+        "sticker": "none"
+      }
+    ],
+    "segments": [
+      {
+        "speaker": "narrator",
+        "text": "ہم نے چابی کے دو ٹکڑے ملائے اور دروازہ کھولا۔ لیکن دھند کے اندر کیا چھپا تھا؟ دل کی دھڑکن تیز ہو گئی، ہر قدم پر ایک نیا راز چھپا تھا۔",
+        "scene": 0
+      },
+      {
+        "speaker": "c1",
+        "text": "یہ چابی صرف دروازہ نہیں کھولتی، دل بھی کھولتی ہے۔ اس کی ہر دھڑکن ہمیں سچائی کی طرف لے جاتی ہے۔",
+        "scene": 1
+      },
+      {
+        "speaker": "c2",
+        "text": "میں اسے اپنی طاقت کے لیے استعمال کروں گا۔ اگر جیت گیا تو میرا مقام سب سے بلند ہو جائے گا۔",
+        "scene": 2
+      },
+      {
+        "speaker": "narrator",
+        "text": "دھند سے ایک پرانی سرگوشی نکلتی ہے اور ایک سائے کی پہلی جھلک سامنے آتی ہے۔ ہوا میں خوف کی خوشبو پھیل جاتی ہے۔",
+        "scene": 3
+      },
+      {
+        "speaker": "c3",
+        "text": "چابی کا مقصد دل کی صفائی ہے، دھند ایک آزمائش۔ اگر دل صاف نہ ہو تو جال میں پھنس جاؤ گے۔",
+        "scene": 4
+      },
+      {
+        "speaker": "narrator",
+        "text": "حسن اور قمر ایک دوسرے کے ہاتھوں میں ہاتھ ڈال کر آگے بڑھتے ہیں۔ نور ان کے دلوں کے ٹوٹے ٹکڑوں کو جوڑ دیتا ہے۔",
+        "scene": 5
+      },
+      {
+        "speaker": "c2",
+        "text": "میں نے اپنی لالچ چھوڑ دی، اب سچائی ہی میرا راستہ ہے۔ دل کے آئینے میں اپنی غلطیاں دیکھ کر مجھے نئی امید ملی۔",
+        "scene": 6
+      },
+      {
+        "speaker": "narrator",
+        "text": "دھند صاف ہو کر ایک شفاف دل کی مورت سامنے آتی ہے، جیسے ہر گناہ دھو دیا گیا ہو۔",
+        "scene": 7
+      },
+      {
+        "speaker": "c1",
+        "text": "یہی تو اصل جادو تھا—دل کی صفائی کا جادو۔",
+        "scene": 8
+      },
+      {
+        "speaker": "narrator",
+        "text": "سایہ مسکرا کر غائب ہو جاتا ہے اور فضا میں ہلکی خوشبو پھیل جاتی ہے۔",
+        "scene": 9
+      },
+      {
+        "speaker": "narrator",
+        "text": "سبق: دل کی صفائی سے ہر جادو ٹوٹ جاتا ہے",
+        "scene": 9
+      }
+    ],
+    "part_summary": "Hassan and Qamar finally merge the split key, the mist clears revealing a pure heart, and Qamar redeems himself.",
+    "description": "حسن اور قمر جادوی چابی کے آخری ٹکڑے سے دھند کا پردہ اُٹھاتے ہیں… کیا سچائی جیتے گی؟",
+    "hashtags": [
+      "#shorts",
+      "#urdukahani",
+      "#urdukahaniyan",
+      "#sabaqamozkahani",
+      "#urdumoralstory",
+      "#urdukahanichaupal",
+      "#urdustory",
+      "#magicalkey",
+      "#ShahiQila"
+    ],
+    "tags": [
+      "Qasr ki jadooi chaabi",
+      "Hassan story",
+      "Qamar greed",
+      "Saaya mystery",
+      "Urdu short story",
+      "Shahi Qila",
+      "magical key",
+      "moral story",
+      "Pakistani folklore",
+      "shorts video",
+      "urdu kahani",
+      "urdu kahaniyan",
+      "sabaq amoz kahani",
+      "urdu moral story",
+      "emotional urdu kahani",
+      "urdu story",
+      "kahaniyan",
+      "moral stories in urdu",
+      "urdu kahani chaupal",
+      "kahani chaupal"
+    ],
+    "words": 220,
+    "genre": "magical moral fable: a magical object or creature tests a kind person and a greedy person",
+    "setting": "royal palace of an ancient kingdom",
+    "era": "present day",
+    "style": "glossy 3D animated movie style, vibrant colors, soft lighting, Pixar-like characters",
+    "part": 5,
+    "parts": 5,
+    "series_id": "ed6428b0",
+    "lang_code": "ur",
+    "no": 42,
+    "watermark": "@UrduKahaniChaupal",
+    "channel_line": "اردو کہانی چوپال | Urdu Kahani Chaupal @UrduKahaniChaupal\nRoz nayi sabaq amoz Urdu kahaniyan. Follow karein!\nOriginal story. Pictures, voices and music made with AI.",
+    "_caption_font": "lateef",
+    "seo": {
+      "title": "قصر کی جادوئی چابی اور دو دلوں کی آزمائش | Qasr ki Jadooi Chaabi aur Do Dil (Ep 5/5)",
+      "youtube_title": "قصر کی جادوئی چابی اور دو دلوں کی آزمائش | Qasr ki Jadooi Chaabi aur Do Dil (Ep 5/5) #shorts",
+      "description": "حسن اور قمر جادوی چابی کے آخری ٹکڑے سے دھند کا پردہ اُٹھاتے ہیں… کیا سچائی جیتے گی؟\n\n💡 Sabaq / سبق: دل کی صفائی سے ہر جادو ٹوٹ جاتا ہے\n\n👍 Kahani achhi lagi to Like karein, 💬 comment mein batayein aap ne kya seekha,\n🔔 aur roz nayi kahani ke liye Subscribe karein @UrduKahaniChaupal\n\nاردو کہانی چوپال | Urdu Kahani Chaupal @UrduKahaniChaupal\nRoz nayi sabaq amoz Urdu kahaniyan. Follow karein!\nOriginal story. Pictures, voices and music made with AI.\n\n🔎 sharif kahani, viral moral story, urdu short story, hindi moral shorts, emotional story, viral shorts hindi, urdu kahani, urdu kahaniyan, sabaq amoz kahani, urdu moral story, emotional urdu kahani, urdu story\n\n#shorts #urdukahani #moralstory #urdukahaniyan #sabaqamozkahani #urdumoralstory #urdukahanichaupal #urdustory #magicalkey #ShahiQila",
+      "tags": [
+        "Qasr ki jadooi chaabi",
+        "Hassan story",
+        "Qamar greed",
+        "Saaya mystery",
+        "Urdu short story",
+        "Shahi Qila",
+        "magical key",
+        "moral story",
+        "Qasr ki Jadooi Chaabi aur Do Dil",
+        "sharif kahani",
+        "viral moral story",
+        "hindi moral shorts",
+        "emotional story",
+        "viral shorts hindi",
+        "family moral tale",
+        "viral moral video",
+        "short story animation",
+        "viral hindi story",
+        "hindi kahani",
+        "heart touching story",
+        "hindi moral story",
+        "emotional hindi story",
+        "hindi animated story",
+        "sabaq amoz kahani",
+        "moral stories in hindi",
+        "hindi stories",
+        "moral kahani"
+      ],
+      "hashtags": [
+        "#shorts",
+        "#urdukahani",
+        "#moralstory",
+        "#urdukahaniyan",
+        "#sabaqamozkahani",
+        "#urdumoralstory",
+        "#urdukahanichaupal",
+        "#urdustory",
+        "#magicalkey",
+        "#ShahiQila"
+      ]
+    },
+    "_thumb": "/home/runner/work/storybot/storybot/output/thumbnail.jpg"
+  }
+}
