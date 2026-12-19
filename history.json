@@ -798,6 +798,28 @@
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
     "make_meta": "sent to Make (Accepted)"
    }
+  },
+  {
+   "date": "2026-12-19T16:28+00:00",
+   "title": "قصر کی جادوئی چابی اور دو دلوں کی آزمائش (Part 5/5)",
+   "moral": "سبق: دل کی صفائی سے ہر جادو ٹوٹ جاتا ہے",
+   "names": [
+    "حسن",
+    "قمر",
+    "سایہ"
+   ],
+   "place": "Shahi Qila - ancient marble palace with grand courtyards, present day",
+   "genre": "magical moral fable: a magical object or creature tests a kind person and a greedy person",
+   "setting": "royal palace of an ancient kingdom",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "approved",
+    "make_meta": "sent to Make (Accepted)",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
+   }
   }
  ],
  "neurons": {
@@ -807,7 +829,7 @@
   "2026-12-16": 3680,
   "2026-12-17": 2720,
   "2026-12-18": 4320,
-  "2026-12-19": 2240
+  "2026-12-19": 3040
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -817,93 +839,5 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 41,
- "active_series": {
-  "id": "ed6428b0",
-  "title": "قصر کی جادوئی چابی اور دو دلوں کی آزمائش",
-  "title_roman": "Qasr ki Jadooi Chaabi aur Do Dil",
-  "parts": 5,
-  "next_part": 5,
-  "place": "Shahi Qila - ancient marble palace with grand courtyards, present day",
-  "outline": "",
-  "characters": [
-   {
-    "id": "c1",
-    "name": "حسن",
-    "name_roman": "Hassan",
-    "gender": "male",
-    "age_group": "young adult",
-    "look": "tanned skin, short black hair, lean build, wearing simple kurta and pajama"
-   },
-   {
-    "id": "c2",
-    "name": "قمر",
-    "name_roman": "Qamar",
-    "gender": "male",
-    "age_group": "adult",
-    "look": "fair skin, long wavy hair tied back, robust build, luxurious silk sherwani with gold embroidery"
-   },
-   {
-    "id": "c3",
-    "name": "سایہ",
-    "name_roman": "Saaya",
-    "gender": "male",
-    "age_group": "elderly",
-    "look": "translucent silhouette, no distinct features, appears as a drifting mist"
-   }
-  ],
-  "cast": {
-   "narrator": {
-    "engine": "edge",
-    "voice": "ur-PK-UzmaNeural",
-    "pitch_hz": -4,
-    "speed": 0.936,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Kore"
-   },
-   "c1": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": 0,
-    "speed": 0.987,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Puck"
-   },
-   "c2": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": -10,
-    "speed": 0.994,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Puck"
-   },
-   "c3": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": -18,
-    "speed": 0.902,
-    "pitch": 0.94,
-    "lang": "ur",
-    "gemini": "Puck"
-   }
-  },
-  "genre": "magical moral fable: a magical object or creature tests a kind person and a greedy person",
-  "setting": "royal palace of an ancient kingdom",
-  "era": "present day",
-  "style": "glossy 3D animated movie style, vibrant colors, soft lighting, Pixar-like characters",
-  "summaries": [
-   "In this video, a magical wand tests a kind servant and a greedy noble, rewarding the kind one and leaving the greedy in mystery.",
-   "Hassan takes the magical key, opens an ancient door, and a mysterious shadow appears, revealing a hidden inscription.",
-   "Hassan uses the magical key, a shadow reveals an inscription and a hidden doorway, while Qamar's secret greed surfaces, setting up a clash.",
-   "Hassan discovers the key splits, Qamar grasps his half, and together they open a glowing doorway that hides an ominous mist."
-  ],
-  "refs": {
-   "c1": "series/ed6428b0/c1.jpg",
-   "c2": "series/ed6428b0/c2.jpg",
-   "c3": "series/ed6428b0/c3.jpg"
-  }
- }
+ "video_no": 42
 }
