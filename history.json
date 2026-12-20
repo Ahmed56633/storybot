@@ -820,16 +820,34 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
    }
+  },
+  {
+   "date": "2026-12-20T09:52+00:00",
+   "title": "روشنیوں کے درمیان سچائی کا امتحان (Part 1/4)",
+   "moral": "سچائی دل کو سکون دیتی ہے",
+   "names": [
+    "راہی"
+   ],
+   "place": "Shahi Shaadi Hall - a grand hall filled with sparkling lights and decorated tables",
+   "genre": "test of honesty: someone finds money or a valuable thing and chooses honesty",
+   "setting": "wedding house full of guests and lights",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "timeout"
+   }
   }
  ],
  "neurons": {
-  "2026-12-13": 3680,
   "2026-12-14": 6480,
   "2026-12-15": 4160,
   "2026-12-16": 3680,
   "2026-12-17": 2720,
   "2026-12-18": 4320,
-  "2026-12-19": 3040
+  "2026-12-19": 3040,
+  "2026-12-20": 1440
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -839,5 +857,54 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 42
+ "video_no": 43,
+ "active_series": {
+  "id": "07085e66",
+  "title": "روشنیوں کے درمیان سچائی کا امتحان",
+  "title_roman": "Roshniyon Ke Darmiyan Sachai Ka Imtihan",
+  "parts": 4,
+  "next_part": 2,
+  "place": "Shahi Shaadi Hall - a grand hall filled with sparkling lights and decorated tables",
+  "outline": "",
+  "characters": [
+   {
+    "id": "c1",
+    "name": "راہی",
+    "name_roman": "Rahi",
+    "gender": "male",
+    "age_group": "young adult",
+    "look": "tan skin, short black hair, slim build, wearing a simple white kurta and light grey pajama"
+   }
+  ],
+  "cast": {
+   "narrator": {
+    "engine": "edge",
+    "voice": "ur-PK-UzmaNeural",
+    "pitch_hz": -4,
+    "speed": 0.936,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Kore"
+   },
+   "c1": {
+    "engine": "edge",
+    "voice": "ur-PK-AsadNeural",
+    "pitch_hz": 0,
+    "speed": 0.993,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Puck"
+   }
+  },
+  "genre": "test of honesty: someone finds money or a valuable thing and chooses honesty",
+  "setting": "wedding house full of guests and lights",
+  "era": "1990s",
+  "style": "colorful Bollywood fantasy CGI style, magical glow, high detail",
+  "summaries": [
+   "In a bustling 1990s wedding hall, young Rahi finds a gold box full of money and a note testing his honesty. He decides to return it, but a hidden thief appears as the lights go out."
+  ],
+  "refs": {
+   "c1": "series/07085e66/c1.jpg"
+  }
+ }
 }
