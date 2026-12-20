@@ -838,6 +838,24 @@
    "uploads": {
     "approval": "timeout"
    }
+  },
+  {
+   "date": "2026-12-20T15:39+00:00",
+   "title": "روشنیوں کے درمیان سچائی کا امتحان (Part 2/4)",
+   "moral": "سبق: سچائی کا راستہ ہمیشہ روشنی لاتا ہے",
+   "names": [
+    "راہی"
+   ],
+   "place": "Shahi Shaadi Hall - a grand hall filled with sparkling lights and decorated tables",
+   "genre": "test of honesty: someone finds money or a valuable thing and chooses honesty",
+   "setting": "wedding house full of guests and lights",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "timeout"
+   }
   }
  ],
  "neurons": {
@@ -847,7 +865,7 @@
   "2026-12-17": 2720,
   "2026-12-18": 4320,
   "2026-12-19": 3040,
-  "2026-12-20": 1440
+  "2026-12-20": 2880
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -857,13 +875,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 43,
+ "video_no": 44,
  "active_series": {
   "id": "07085e66",
   "title": "روشنیوں کے درمیان سچائی کا امتحان",
   "title_roman": "Roshniyon Ke Darmiyan Sachai Ka Imtihan",
   "parts": 4,
-  "next_part": 2,
+  "next_part": 3,
   "place": "Shahi Shaadi Hall - a grand hall filled with sparkling lights and decorated tables",
   "outline": "",
   "characters": [
@@ -901,7 +919,8 @@
   "era": "1990s",
   "style": "colorful Bollywood fantasy CGI style, magical glow, high detail",
   "summaries": [
-   "In a bustling 1990s wedding hall, young Rahi finds a gold box full of money and a note testing his honesty. He decides to return it, but a hidden thief appears as the lights go out."
+   "In a bustling 1990s wedding hall, young Rahi finds a gold box full of money and a note testing his honesty. He decides to return it, but a hidden thief appears as the lights go out.",
+   "Rahi returns the gold box, lights go out and a mysterious figure appears, hinting the box is a test, ending with a tense showdown."
   ],
   "refs": {
    "c1": "series/07085e66/c1.jpg"
