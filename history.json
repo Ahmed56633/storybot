@@ -916,6 +916,28 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
    }
+  },
+  {
+   "date": "2026-12-21T17:28+00:00",
+   "title": "باغ کا راز اور بہن کی وفاداری (Part 2/6)",
+   "moral": "سبق: سچائی اور اعتماد ہی خاندان کو بچا سکتے ہیں",
+   "names": [
+    "عریف",
+    "زارا",
+    "حسن"
+   ],
+   "place": "Shahi Bagh – a grand mansion garden with marble paths and blooming roses",
+   "genre": "hidden identity: a person everyone looked down on turns out to be rich, powerful or important",
+   "setting": "rich family's mansion with a big garden",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "approved",
+    "make_meta": "sent to Make (Accepted)",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
+   }
   }
  ],
  "neurons": {
@@ -925,7 +947,7 @@
   "2026-12-18": 4320,
   "2026-12-19": 3040,
   "2026-12-20": 3840,
-  "2026-12-21": 2560
+  "2026-12-21": 3360
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -935,13 +957,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 47,
+ "video_no": 48,
  "active_series": {
   "id": "de5fea5a",
   "title": "باغ کا راز اور بہن کی وفاداری",
   "title_roman": "Bagh Ka Raaz Aur Behan Ki Wafadari",
   "parts": 6,
-  "next_part": 2,
+  "next_part": 3,
   "place": "Shahi Bagh – a grand mansion garden with marble paths and blooming roses",
   "outline": "Part 1: Zara promises to fetch the prized rose, faces mockery, discovers hidden heirloom and her true lineage, ending with a tense compromise. Part 2: The family grapples with the revelation, Arif struggles with pride, and the hidden heirloom's power is tested. Part 3: A rival noble seeks the heirloom, forcing the siblings to unite. Part 4: The garden faces a storm; the siblings protect the rose and heirloom together. Part 5: The truth about the mansion’s founder emerges, linking all characters. Part 6: Resolution – the garden flourishes, the family reconciles, and the moral is delivered.",
   "characters": [
@@ -1013,7 +1035,8 @@
   "era": "old times of kings and queens",
   "style": "cinematic photorealistic film still, warm golden light, rich colors, South Asian setting",
   "summaries": [
-   "Zara promises to bring the garden's prized rose, is ridiculed, finds a secret vault revealing she is the hidden heir, and offers a compromise, leaving the brothers shocked."
+   "Zara promises to bring the garden's prized rose, is ridiculed, finds a secret vault revealing she is the hidden heir, and offers a compromise, leaving the brothers shocked.",
+   "Zara's discovery of the heirloom creates tension; Arif's pride clashes with the new power, and the siblings face a test as storm clouds gather."
   ],
   "refs": {
    "c2": "series/de5fea5a/c2.jpg",
