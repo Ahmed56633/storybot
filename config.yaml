@@ -20,6 +20,7 @@ approval:
   send_before_minutes: 30   # the video reaches Telegram about half an hour before its posting time
   wait_minutes: 180     # no answer in this time = not posted
   max_remakes: 2        # how many times "🔄 Nayi video banao" can be pressed for one slot
+  auto_until: "2026-12-31"   # owner: till this date (PKT) publish FB + IG without asking; Telegram only says what was published
 
 # Channel branding + SEO (same name on YouTube, Facebook, Instagram, TikTok)
 channel:

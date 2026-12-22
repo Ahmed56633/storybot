@@ -174,7 +174,13 @@ def main():
     if not order:
         post_at = None
     acfg = cfg.get("approval", {})
-    asking = acfg.get("enabled", True) and approval.enabled() and uploads_on and bool(order)
+    pk_today = datetime.now(timezone(timedelta(hours=cfg["schedule"]["utc_offset_hours"]))).strftime("%Y-%m-%d")
+    auto = bool(acfg.get("auto_until")) and pk_today <= str(acfg["auto_until"])
+    if auto:
+        # owner: until auto_until, publish on Facebook + Instagram without asking; TikTok goes to drafts
+        print(f"  auto publishing (no approval) until {acfg['auto_until']}")
+        cfg["tiktok_mode"] = "inbox"
+    asking = not auto and acfg.get("enabled", True) and approval.enabled() and uploads_on and bool(order)
     cfg["_owner_notes"] = history.get("owner_notes", [])[-8:]
     if args.topic.strip() and args.topic.strip().lower() != "any":
         cfg["_owner_topic"] = args.topic.strip()[:500]
@@ -182,7 +188,9 @@ def main():
 
     story, cast, video, pics, refs = make_video()
     remakes = thumb_variant = 0
-    if not asking:
+    if auto:
+        results["approval"] = "auto"
+    elif not asking:
         if approval.enabled():
             try:
                 approval.notify(video, story, work, "Abhi uploading band hai. Ye sirf check karne ke liye hai.")
@@ -274,7 +282,9 @@ def main():
 
     hist.add(history, story, cast, results, refs)
     ups = {k: v for k, v in results.items() if k != "approval"}
-    if ups:
+    if ups and auto:
+        approval.published_notice(ups, story, video)
+    elif ups:
         approval.send_text(approval.simple_status(ups, story))
     print("Done.")
     ups = {k: v for k, v in results.items() if k != "approval"}

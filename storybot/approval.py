@@ -376,3 +376,27 @@ def tiktok_settings(creator, caption, wait_seconds=45 * 60):
     except Exception:  # noqa: BLE001
         pass
     return result or ("drafts", None)
+
+
+def published_notice(results, story, video):
+    """Auto mode: only what was published (Facebook + Instagram), then the video and its TikTok
+    description as separate messages, so the description copies cleanly."""
+    if not enabled():
+        return
+    chat = os.environ["TELEGRAM_CHAT_ID"]
+    title = (story.get("seo") or {}).get("title") or story.get("title_roman") or story.get("title", "")
+    meta = str(results.get("make_meta", ""))
+    if meta and not meta.startswith("FAILED"):
+        send_text(f"{_no(story)} ✅ Publish ho gayi: {title}\nFacebook ✅  Instagram ✅")
+    elif meta:
+        send_text(f"{_no(story)} ❌ Facebook + Instagram par publish nahi hui: {title}")
+    tt = str(results.get("tiktok", ""))
+    try:
+        if os.path.getsize(video) <= MAX_SEND:
+            with open(video, "rb") as f:
+                _call("sendVideo", files={"video": ("story.mp4", f, "video/mp4")}, chat_id=chat,
+                      caption=f"{_no(story)} 🎵 TikTok video" + (" (drafts mein bhi bheji)" if "inbox" in tt else ""),
+                      supports_streaming="true")
+    except Exception as e:  # noqa: BLE001
+        print(f"  TikTok video not sent: {e}")
+    send_text(social_caption(story))
