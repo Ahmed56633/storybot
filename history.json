@@ -959,16 +959,37 @@
    "uploads": {
     "approval": "timeout"
    }
+  },
+  {
+   "date": "2026-12-22T10:11+00:00",
+   "title": "باغ کا راز اور بہن کی وفاداری (Part 4/6)",
+   "moral": "ایک ساتھ ہوں تو ہر طوفان گھٹ جاتا ہے",
+   "names": [
+    "عریف",
+    "زارا",
+    "حسن",
+    "نواب سہراب"
+   ],
+   "place": "Shahi Bagh – a grand mansion garden with marble paths and blooming roses",
+   "genre": "hidden identity: a person everyone looked down on turns out to be rich, powerful or important",
+   "setting": "rich family's mansion with a big garden",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "timeout"
+   }
   }
  ],
  "neurons": {
-  "2026-12-15": 4160,
   "2026-12-16": 3680,
   "2026-12-17": 2720,
   "2026-12-18": 4320,
   "2026-12-19": 3040,
   "2026-12-20": 3840,
-  "2026-12-21": 4960
+  "2026-12-21": 4960,
+  "2026-12-22": 1520
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -978,13 +999,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 49,
+ "video_no": 50,
  "active_series": {
   "id": "de5fea5a",
   "title": "باغ کا راز اور بہن کی وفاداری",
   "title_roman": "Bagh Ka Raaz Aur Behan Ki Wafadari",
   "parts": 6,
-  "next_part": 4,
+  "next_part": 5,
   "place": "Shahi Bagh – a grand mansion garden with marble paths and blooming roses",
   "outline": "Part 1: Zara promises to fetch the prized rose, faces mockery, discovers hidden heirloom and her true lineage, ending with a tense compromise. Part 2: The family grapples with the revelation, Arif struggles with pride, and the hidden heirloom's power is tested. Part 3: A rival noble seeks the heirloom, forcing the siblings to unite. Part 4: The garden faces a storm; the siblings protect the rose and heirloom together. Part 5: The truth about the mansion’s founder emerges, linking all characters. Part 6: Resolution – the garden flourishes, the family reconciles, and the moral is delivered.",
   "characters": [
@@ -1075,7 +1096,8 @@
   "summaries": [
    "Zara promises to bring the garden's prized rose, is ridiculed, finds a secret vault revealing she is the hidden heir, and offers a compromise, leaving the brothers shocked.",
    "Zara's discovery of the heirloom creates tension; Arif's pride clashes with the new power, and the siblings face a test as storm clouds gather.",
-   "Zara reveals her lineage while a rival noble tries to seize the heirloom; the siblings unite to protect it, leading to a tense standoff."
+   "Zara reveals her lineage while a rival noble tries to seize the heirloom; the siblings unite to protect it, leading to a tense standoff.",
+   "The siblings race against a raging storm to protect the prized rose and heirloom, discovering a hidden trapdoor as a mysterious figure appears."
   ],
   "refs": {
    "c2": "series/de5fea5a/c2.jpg",
