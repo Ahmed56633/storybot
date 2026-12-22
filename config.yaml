@@ -62,11 +62,15 @@ patterns:
 # Posting times - 2 in the day, 2 at night, at a random minute/second inside each window.
 schedule:
   utc_offset_hours: 5
-  slots:                               # start (PKT) and window length in minutes
-    - {start: "11:00", minutes: 180}   # day     11:00 - 14:00
-    - {start: "16:00", minutes: 180}   # day     16:00 - 19:00
-    - {start: "20:00", minutes: 180}   # night   20:00 - 23:00
-    - {start: "23:00", minutes: 180}   # night   23:00 - 02:00
+  slots:                               # start (PKT) and window length in minutes (owner: 4 in the day, 4 at night)
+    - {start: "09:00", minutes: 60}    # day
+    - {start: "12:00", minutes: 60}    # day
+    - {start: "15:00", minutes: 60}    # day
+    - {start: "17:30", minutes: 60}    # day
+    - {start: "20:00", minutes: 60}    # night
+    - {start: "22:00", minutes: 60}    # night
+    - {start: "00:00", minutes: 60}    # night
+    - {start: "02:00", minutes: 60}    # night
   safety_margin_minutes: 50
   platform_gap_minutes: [2, 14]
 
@@ -74,8 +78,8 @@ schedule:
 budget:
   daily_neurons: 9000          # keep a little below the real 10,000 limit
   neurons_per_image: 80        # estimate for one 640x1136 FLUX.2 klein picture
-  neurons_per_story: 700       # estimate for writing one story with Cloudflare AI
-  videos_per_day: 4
+  neurons_per_story: 100       # stories are written by Groq (free); Cloudflare text is only a backup
+  videos_per_day: 8
   min_scenes: 10               # below this the bot waits for tomorrow instead of making a weak video
 
 images:

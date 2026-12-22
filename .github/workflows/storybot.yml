@@ -1,13 +1,17 @@
-name: StoryBot - 4 Urdu stories a day
+name: StoryBot - 8 Urdu stories a day
 
 on:
   schedule:
-    # Times are UTC (Pakistan = UTC+5). Each run starts a posting WINDOW; the bot posts at a
-    # random minute/second inside it. PKT windows: 11:00, 16:00 (day) and 20:00, 23:00 (night).
-    - cron: "0 6 * * *"
-    - cron: "0 11 * * *"
+    # Times are UTC (Pakistan = UTC+5). Each run starts a posting WINDOW; the bot posts at a random
+    # moment inside it. PKT: day 09:00, 12:00, 15:00, 17:30 - night 20:00, 22:00, 00:00, 02:00
+    - cron: "0 4 * * *"
+    - cron: "0 7 * * *"
+    - cron: "0 10 * * *"
+    - cron: "30 12 * * *"
     - cron: "0 15 * * *"
-    - cron: "0 18 * * *"
+    - cron: "0 17 * * *"
+    - cron: "0 19 * * *"
+    - cron: "0 21 * * *"
   workflow_dispatch:
     inputs:
       no_upload:
