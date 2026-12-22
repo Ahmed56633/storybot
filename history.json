@@ -1004,6 +1004,28 @@
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
     "make_meta": "sent to Make (Accepted)"
    }
+  },
+  {
+   "date": "2026-12-22T19:04+00:00",
+   "title": "باغ کا راز اور بہن کی وفاداری (Part 6/6)",
+   "moral": "سبق: سچائی اور وفاداری سے ہر مشکل حل ہو جاتی ہے",
+   "names": [
+    "عریف",
+    "زارا",
+    "حسن",
+    "نواب سہراب",
+    "آفتاب"
+   ],
+   "place": "Shahi Bagh – a grand mansion garden with marble paths and blooming roses",
+   "genre": "hidden identity: a person everyone looked down on turns out to be rich, powerful or important",
+   "setting": "rich family's mansion with a big garden",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "timeout"
+   }
   }
  ],
  "neurons": {
@@ -1013,7 +1035,7 @@
   "2026-12-19": 3040,
   "2026-12-20": 3840,
   "2026-12-21": 4960,
-  "2026-12-22": 3120
+  "2026-12-22": 3920
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1023,130 +1045,5 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 51,
- "active_series": {
-  "id": "de5fea5a",
-  "title": "باغ کا راز اور بہن کی وفاداری",
-  "title_roman": "Bagh Ka Raaz Aur Behan Ki Wafadari",
-  "parts": 6,
-  "next_part": 6,
-  "place": "Shahi Bagh – a grand mansion garden with marble paths and blooming roses",
-  "outline": "Part 1: Zara promises to fetch the prized rose, faces mockery, discovers hidden heirloom and her true lineage, ending with a tense compromise. Part 2: The family grapples with the revelation, Arif struggles with pride, and the hidden heirloom's power is tested. Part 3: A rival noble seeks the heirloom, forcing the siblings to unite. Part 4: The garden faces a storm; the siblings protect the rose and heirloom together. Part 5: The truth about the mansion’s founder emerges, linking all characters. Part 6: Resolution – the garden flourishes, the family reconciles, and the moral is delivered.",
-  "characters": [
-   {
-    "id": "c1",
-    "name": "عریف",
-    "name_roman": "Arif",
-    "gender": "male",
-    "age_group": "young adult",
-    "look": "tanned skin, short black hair, sturdy build, wearing a white kurta with gold embroidery"
-   },
-   {
-    "id": "c2",
-    "name": "زارا",
-    "name_roman": "Zara",
-    "gender": "female",
-    "age_group": "young adult",
-    "look": "light olive skin, long dark braid, slim, in a modest navy blue shalwar kameez"
-   },
-   {
-    "id": "c3",
-    "name": "حسن",
-    "name_roman": "Hasan",
-    "gender": "male",
-    "age_group": "young adult",
-    "look": "fair skin, curly hair, lean, in a green sherwani"
-   },
-   {
-    "id": "c4",
-    "name": "نواب سہراب",
-    "name_roman": "Nawab Sehrab",
-    "gender": "male",
-    "age_group": "young adult",
-    "look": "dark complexion, long moustache, regal black sherwani, jeweled turban"
-   },
-   {
-    "id": "c5",
-    "name": "آفتاب",
-    "name_roman": "Aftab",
-    "gender": "male",
-    "age_group": "young adult",
-    "look": "lean, tan skin, short curly hair, simple grey kurta, carrying a leather satchel"
-   }
-  ],
-  "cast": {
-   "narrator": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": -4,
-    "speed": 0.938,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Puck"
-   },
-   "c2": {
-    "engine": "edge",
-    "voice": "ur-PK-UzmaNeural",
-    "pitch_hz": 0,
-    "speed": 0.985,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Kore"
-   },
-   "c1": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": 6,
-    "speed": 0.999,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Puck"
-   },
-   "c3": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": 18,
-    "speed": 1.002,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Puck"
-   },
-   "c4": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": -12,
-    "speed": 1.002,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Puck"
-   },
-   "c5": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": 26,
-    "speed": 0.996,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Puck"
-   }
-  },
-  "genre": "hidden identity: a person everyone looked down on turns out to be rich, powerful or important",
-  "setting": "rich family's mansion with a big garden",
-  "era": "old times of kings and queens",
-  "style": "cinematic photorealistic film still, warm golden light, rich colors, South Asian setting",
-  "summaries": [
-   "Zara promises to bring the garden's prized rose, is ridiculed, finds a secret vault revealing she is the hidden heir, and offers a compromise, leaving the brothers shocked.",
-   "Zara's discovery of the heirloom creates tension; Arif's pride clashes with the new power, and the siblings face a test as storm clouds gather.",
-   "Zara reveals her lineage while a rival noble tries to seize the heirloom; the siblings unite to protect it, leading to a tense standoff.",
-   "The siblings race against a raging storm to protect the prized rose and heirloom, discovering a hidden trapdoor as a mysterious figure appears.",
-   "Zara discovers a historic parchment linking the mansion's founder to all siblings, and a hidden key opens a mysterious tunnel."
-  ],
-  "refs": {
-   "c2": "series/de5fea5a/c2.jpg",
-   "c1": "series/de5fea5a/c1.jpg",
-   "c3": "series/de5fea5a/c3.jpg",
-   "c4": "series/de5fea5a/c4.jpg",
-   "c5": "series/de5fea5a/c5.jpg"
-  }
- }
+ "video_no": 52
 }
