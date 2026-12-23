@@ -1112,6 +1112,28 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
    }
+  },
+  {
+   "date": "2026-12-23T16:00+00:00",
+   "title": "نرمی کا راز جو بدل دے گا ہر تقدیر (Part 2/2)",
+   "moral": "نرمی اور سچائی سے ہر تقدیر بدل سکتی ہے",
+   "names": [
+    "نرس فائزہ",
+    "آصف",
+    "حبیبہ"
+   ],
+   "place": "Noor Hospital Night Wing – dimly lit corridors, flickering lights",
+   "genre": "family drama: saas-bahu, sons and parents, siblings, an inheritance test, a secret in the family",
+   "setting": "government hospital at night",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "make_meta": "sent to Make (Accepted)",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
+   }
   }
  ],
  "neurons": {
@@ -1121,7 +1143,7 @@
   "2026-12-20": 3840,
   "2026-12-21": 4960,
   "2026-12-22": 3920,
-  "2026-12-23": 3680
+  "2026-12-23": 4640
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1131,90 +1153,5 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 56,
- "active_series": {
-  "id": "b8064339",
-  "title": "نرمی کا راز جو بدل دے گا ہر تقدیر",
-  "title_roman": "Narmii Ka Raaz Jo Badal De Ga Har Taqdeer",
-  "parts": 2,
-  "next_part": 2,
-  "place": "Noor Hospital Night Wing – dimly lit corridors, flickering lights",
-  "outline": "",
-  "characters": [
-   {
-    "id": "c1",
-    "name": "نرس فائزہ",
-    "name_roman": "Nurse Faiza",
-    "gender": "female",
-    "age_group": "young adult",
-    "look": "Middle‑aged South Asian face, olive skin, dark hair tied back, slender, wearing navy scrubs and a stethoscope"
-   },
-   {
-    "id": "c2",
-    "name": "آصف",
-    "name_roman": "Asif",
-    "gender": "male",
-    "age_group": "adult",
-    "look": "Tall, fair skin, short beard, kurta‑pajama, weary eyes"
-   },
-   {
-    "id": "c3",
-    "name": "حبیبہ",
-    "name_roman": "Habiba",
-    "gender": "female",
-    "age_group": "adult",
-    "look": "Medium build, light brown skin, hair in braid, wearing simple shalwar kameez"
-   }
-  ],
-  "cast": {
-   "narrator": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": -4,
-    "speed": 0.943,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Puck"
-   },
-   "c1": {
-    "engine": "edge",
-    "voice": "ur-PK-UzmaNeural",
-    "pitch_hz": 0,
-    "speed": 0.994,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Kore"
-   },
-   "c2": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": 8,
-    "speed": 0.964,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Puck"
-   },
-   "c3": {
-    "engine": "edge",
-    "voice": "ur-PK-UzmaNeural",
-    "pitch_hz": -10,
-    "speed": 0.978,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Kore"
-   }
-  },
-  "genre": "family drama: saas-bahu, sons and parents, siblings, an inheritance test, a secret in the family",
-  "setting": "government hospital at night",
-  "era": "present day",
-  "style": "colorful Bollywood fantasy CGI style, magical glow, high detail",
-  "summaries": [
-   "Nurse Faiza helps a homeless patient in a night shift, uncovering a hidden inheritance document that sparks family conflict, ending on a cliffhanger about the true impact of her kindness."
-  ],
-  "refs": {
-   "c1": "series/b8064339/c1.jpg",
-   "c2": "series/b8064339/c2.jpg",
-   "c3": "series/b8064339/c3.jpg"
-  }
- }
+ "video_no": 57
 }
