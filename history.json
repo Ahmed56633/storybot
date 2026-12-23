@@ -1068,6 +1068,28 @@
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
     "make_meta": "sent to Make (Accepted)"
    }
+  },
+  {
+   "date": "2026-12-23T10:51+00:00",
+   "title": "بارش کی رات کا راز (Part 3/3)",
+   "moral": "سبق: سچائی اور ہمت سے ہر اندھیری رات روشن ہوتی ہے۔",
+   "names": [
+    "امید",
+    "عدیل",
+    "بابا جی"
+   ],
+   "place": "Barri Khar - a misty riverside village with thatched huts and a roaring monsoon river",
+   "genre": "hidden identity: a person everyone looked down on turns out to be rich, powerful or important",
+   "setting": "riverside village during monsoon rain",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "make_meta": "sent to Make (Accepted)",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
+   }
   }
  ],
  "neurons": {
@@ -1077,7 +1099,7 @@
   "2026-12-20": 3840,
   "2026-12-21": 4960,
   "2026-12-22": 3920,
-  "2026-12-23": 1600
+  "2026-12-23": 2560
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1087,73 +1109,5 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 54,
- "active_series": {
-  "id": "d7e6e7dc",
-  "title": "بارش کی رات کا راز",
-  "title_roman": "Barish Ki Raat Ka Raaz",
-  "parts": 3,
-  "next_part": 3,
-  "place": "Barri Khar - a misty riverside village with thatched huts and a roaring monsoon river",
-  "outline": "",
-  "characters": [
-   {
-    "id": "c1",
-    "name": "امید",
-    "name_roman": "Meher",
-    "gender": "female",
-    "age_group": "young adult",
-    "look": "olive skin, dark wavy hair tied in a bun, slender, wearing a plain cotton shalwar kameez with a faded green dupatta"
-   },
-   {
-    "id": "c2",
-    "name": "عدیل",
-    "name_roman": "Adeel",
-    "gender": "male",
-    "age_group": "young adult",
-    "look": "tanned skin, short cropped hair, muscular, wearing a coarse khaki kurta and loose pajama"
-   }
-  ],
-  "cast": {
-   "narrator": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": -4,
-    "speed": 0.934,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Puck"
-   },
-   "c2": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": 6,
-    "speed": 0.992,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Puck"
-   },
-   "c1": {
-    "engine": "edge",
-    "voice": "ur-PK-UzmaNeural",
-    "pitch_hz": 0,
-    "speed": 0.986,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Kore"
-   }
-  },
-  "genre": "hidden identity: a person everyone looked down on turns out to be rich, powerful or important",
-  "setting": "riverside village during monsoon rain",
-  "era": "old times of kings and queens",
-  "style": "cinematic photorealistic film still, dramatic lighting, deep shadows, emotional mood",
-  "summaries": [
-   "Meher is falsely accused by her greedy brother Adeel, but she reveals a hidden royal decree proving their noble lineage, exposing Adeel's lie. The cliffhanger ends with villagers' shock and Adeel's panic.",
-   "Meher proves Adeel's lie with a royal decree, villagers turn against him, but a hidden secret in the box remains."
-  ],
-  "refs": {
-   "c2": "series/d7e6e7dc/c2.jpg",
-   "c1": "series/d7e6e7dc/c1.jpg"
-  }
- }
+ "video_no": 55
 }
