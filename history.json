@@ -1134,6 +1134,26 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
    }
+  },
+  {
+   "date": "2026-12-23T17:56+00:00",
+   "title": "دستک کی ہمت (Part 1/2)",
+   "moral": "سبق: چھوٹے شکرگزاری سے بڑی تقدیر بدل سکتی ہے",
+   "names": [
+    "علی"
+   ],
+   "place": "نہری ٹاور, ایک اونچا آسمان چھوئے دفتر, روشن، شفاف، اور پرانی دنیا کی جھلک",
+   "genre": "rags to riches: a poor child or worker rises through hard work and patience",
+   "setting": "big corporate office tower in a modern city",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
+    "make_meta": "sent to Make (Accepted)"
+   }
   }
  ],
  "neurons": {
@@ -1143,7 +1163,7 @@
   "2026-12-20": 3840,
   "2026-12-21": 4960,
   "2026-12-22": 3920,
-  "2026-12-23": 4640
+  "2026-12-23": 5920
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1153,5 +1173,54 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 57
+ "video_no": 58,
+ "active_series": {
+  "id": "969ad37f",
+  "title": "دستک کی ہمت",
+  "title_roman": "Dastak Lagne Ka Faisla",
+  "parts": 2,
+  "next_part": 2,
+  "place": "نہری ٹاور, ایک اونچا آسمان چھوئے دفتر, روشن، شفاف، اور پرانی دنیا کی جھلک",
+  "outline": "",
+  "characters": [
+   {
+    "id": "c1",
+    "name": "علی",
+    "name_roman": "Ali",
+    "gender": "male",
+    "age_group": "teen",
+    "look": "face: tired eyes, skin: warm tan, hair: short dark, build: lean, clothing: simple kurta and shalwar, modest and plain"
+   }
+  ],
+  "cast": {
+   "narrator": {
+    "engine": "edge",
+    "voice": "ur-PK-UzmaNeural",
+    "pitch_hz": -4,
+    "speed": 0.96,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Kore"
+   },
+   "c1": {
+    "engine": "edge",
+    "voice": "ur-PK-AsadNeural",
+    "pitch_hz": 8,
+    "speed": 1.028,
+    "pitch": 1.07,
+    "lang": "ur",
+    "gemini": "Puck"
+   }
+  },
+  "genre": "rags to riches: a poor child or worker rises through hard work and patience",
+  "setting": "big corporate office tower in a modern city",
+  "era": "present day",
+  "style": "glossy 3D animated movie style, vibrant colors, soft lighting, Pixar-like characters",
+  "summaries": [
+   "Ali, a struggling teen, gets a small act of kindness from a colleague that leads him to discover an unexpected promotion, but a sudden twist leaves him questioning his future."
+  ],
+  "refs": {
+   "c1": "series/969ad37f/c1.jpg"
+  }
+ }
 }
