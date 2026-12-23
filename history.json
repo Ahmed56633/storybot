@@ -1047,6 +1047,27 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
    }
+  },
+  {
+   "date": "2026-12-23T08:14+00:00",
+   "title": "بارش کی رات کا راز (Part 2/3)",
+   "moral": "سبق: سچائی ہمیشہ ظاہری پردے کے نیچے چھپی رہتی ہے",
+   "names": [
+    "امید",
+    "عدیل"
+   ],
+   "place": "Barri Khar - a misty riverside village with thatched huts and a roaring monsoon river",
+   "genre": "hidden identity: a person everyone looked down on turns out to be rich, powerful or important",
+   "setting": "riverside village during monsoon rain",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
+    "make_meta": "sent to Make (Accepted)"
+   }
   }
  ],
  "neurons": {
@@ -1056,7 +1077,7 @@
   "2026-12-20": 3840,
   "2026-12-21": 4960,
   "2026-12-22": 3920,
-  "2026-12-23": 800
+  "2026-12-23": 1600
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1066,13 +1087,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 53,
+ "video_no": 54,
  "active_series": {
   "id": "d7e6e7dc",
   "title": "بارش کی رات کا راز",
   "title_roman": "Barish Ki Raat Ka Raaz",
   "parts": 3,
-  "next_part": 2,
+  "next_part": 3,
   "place": "Barri Khar - a misty riverside village with thatched huts and a roaring monsoon river",
   "outline": "",
   "characters": [
@@ -1127,7 +1148,8 @@
   "era": "old times of kings and queens",
   "style": "cinematic photorealistic film still, dramatic lighting, deep shadows, emotional mood",
   "summaries": [
-   "Meher is falsely accused by her greedy brother Adeel, but she reveals a hidden royal decree proving their noble lineage, exposing Adeel's lie. The cliffhanger ends with villagers' shock and Adeel's panic."
+   "Meher is falsely accused by her greedy brother Adeel, but she reveals a hidden royal decree proving their noble lineage, exposing Adeel's lie. The cliffhanger ends with villagers' shock and Adeel's panic.",
+   "Meher proves Adeel's lie with a royal decree, villagers turn against him, but a hidden secret in the box remains."
   ],
   "refs": {
    "c2": "series/d7e6e7dc/c2.jpg",
