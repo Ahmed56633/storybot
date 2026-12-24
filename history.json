@@ -1195,6 +1195,27 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
    }
+  },
+  {
+   "date": "2026-12-24T08:17+00:00",
+   "title": "قصر میں بے عزتی کا سودا (Part 2/2)",
+   "moral": "سبق: سچائی اور عاجزی سے ہی عزت ملتی ہے",
+   "names": [
+    "راجہ یاسر",
+    "کرمند"
+   ],
+   "place": "آیانق قصر – ایک بڑے تاریخی قلعے کی پرانی چوک، ٹھنڈی ہوا، اور شاندار میناریں۔",
+   "genre": "disrespect and karma: someone insults a poor person, an elder, a worker or a stranger, then learns a hard lesson",
+   "setting": "royal palace of an ancient kingdom",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "make_meta": "sent to Make (Accepted)",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
+   }
   }
  ],
  "neurons": {
@@ -1204,7 +1225,7 @@
   "2026-12-21": 4960,
   "2026-12-22": 3920,
   "2026-12-23": 7440,
-  "2026-12-24": 0
+  "2026-12-24": 800
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1214,63 +1235,5 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 60,
- "active_series": {
-  "id": "845e835a",
-  "title": "قصر میں بے عزتی کا سودا",
-  "title_roman": "Qasr mein Beizzati ka Sauda",
-  "parts": 2,
-  "next_part": 2,
-  "place": "آیانق قصر – ایک بڑے تاریخی قلعے کی پرانی چوک، ٹھنڈی ہوا، اور شاندار میناریں۔",
-  "outline": "",
-  "characters": [
-   {
-    "id": "c1",
-    "name": "راجہ یاسر",
-    "name_roman": "Raja Yasar",
-    "gender": "male",
-    "age_group": "young adult",
-    "look": "face: expressive, skin tone: tan, hair: black, build: tall, modest kurta and dhoti"
-   },
-   {
-    "id": "c2",
-    "name": "کرمند",
-    "name_roman": "Karamand",
-    "gender": "male",
-    "age_group": "adult",
-    "look": "face: weary, skin tone: olive, hair: short black, build: sturdy, simple shalwar kameez"
-   }
-  ],
-  "cast": {
-   "narrator": {
-    "engine": "edge",
-    "voice": "ur-PK-UzmaNeural",
-    "pitch_hz": -4,
-    "speed": 0.933,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Kore"
-   },
-   "c1": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": 0,
-    "speed": 0.992,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Puck"
-   }
-  },
-  "genre": "disrespect and karma: someone insults a poor person, an elder, a worker or a stranger, then learns a hard lesson",
-  "setting": "royal palace of an ancient kingdom",
-  "era": "1990s",
-  "style": "colorful Bollywood fantasy CGI style, magical glow, high detail",
-  "summaries": [
-   "Raja Yasar humiliates a humble servant, discovers a shocking family secret, and a palace fire threatens everyone."
-  ],
-  "refs": {
-   "c1": "series/845e835a/c1.jpg",
-   "c2": "series/845e835a/c2.jpg"
-  }
- }
+ "video_no": 61
 }
