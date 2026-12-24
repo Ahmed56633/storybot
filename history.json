@@ -1282,6 +1282,29 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
    }
+  },
+  {
+   "date": "2026-12-24T17:38+00:00",
+   "title": "قصر کی چھپی رحمت (Part 1/6)",
+   "moral": "سبق: نئی امیدیں چھوٹے دلوں کی مہربانی سے پیدا ہوتی ہیں۔ جب ہم دوسروں کی مدد کرتے ہیں تو تقدیر خود بدل جاتی ہے۔",
+   "names": [
+    "رفیق",
+    "ملکہ زہرا",
+    "آصف",
+    "نسرین"
+   ],
+   "place": "Shahi Qila – an ancient marble palace with bustling courtyards and towering arches",
+   "genre": "rags to riches: a poor child or worker rises through hard work and patience",
+   "setting": "royal palace of an ancient kingdom",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "make_meta": "sent to Make (Accepted)",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
+   }
   }
  ],
  "neurons": {
@@ -1291,7 +1314,7 @@
   "2026-12-21": 4960,
   "2026-12-22": 3920,
   "2026-12-23": 7440,
-  "2026-12-24": 3520
+  "2026-12-24": 4320
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1301,5 +1324,106 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 64
+ "video_no": 65,
+ "active_series": {
+  "id": "cf6eb859",
+  "title": "قصر کی چھپی رحمت",
+  "title_roman": "Qasr Ki Chhupi Rehmat",
+  "parts": 6,
+  "next_part": 2,
+  "place": "Shahi Qila – an ancient marble palace with bustling courtyards and towering arches",
+  "outline": "",
+  "characters": [
+   {
+    "id": "c1",
+    "name": "رفیق",
+    "name_roman": "Rafiq",
+    "gender": "male",
+    "age_group": "child",
+    "look": "round face, light brown skin, short black hair, slight build, wearing a simple worn kurta and dhoti"
+   },
+   {
+    "id": "c2",
+    "name": "ملکہ زہرا",
+    "name_roman": "Malika Zahra",
+    "gender": "female",
+    "age_group": "adult",
+    "look": "regal face, olive skin, long dark braid, graceful posture, in embroidered royal lehenga"
+   },
+   {
+    "id": "c3",
+    "name": "آصف",
+    "name_roman": "Asif",
+    "gender": "male",
+    "age_group": "adult",
+    "look": "stern face, tanned skin, bald with a short beard, muscular, wearing a kitchen apron over a simple kurta"
+   },
+   {
+    "id": "c4",
+    "name": "نسرین",
+    "name_roman": "Nasrin",
+    "gender": "female",
+    "age_group": "adult",
+    "look": "soft face, medium brown skin, long braids, slender, in a plain house‑maid dress, carrying a cleaning bucket"
+   }
+  ],
+  "cast": {
+   "narrator": {
+    "engine": "edge",
+    "voice": "ur-PK-UzmaNeural",
+    "pitch_hz": -4,
+    "speed": 0.938,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Kore"
+   },
+   "c1": {
+    "engine": "edge",
+    "voice": "ur-PK-UzmaNeural",
+    "pitch_hz": 6,
+    "speed": 1.049,
+    "pitch": 1.18,
+    "lang": "ur",
+    "gemini": "Puck"
+   },
+   "c3": {
+    "engine": "edge",
+    "voice": "ur-PK-AsadNeural",
+    "pitch_hz": 0,
+    "speed": 0.998,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Puck"
+   },
+   "c4": {
+    "engine": "edge",
+    "voice": "ur-PK-UzmaNeural",
+    "pitch_hz": -16,
+    "speed": 0.996,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Kore"
+   },
+   "c2": {
+    "engine": "edge",
+    "voice": "ur-PK-UzmaNeural",
+    "pitch_hz": 20,
+    "speed": 0.963,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Kore"
+   }
+  },
+  "genre": "rags to riches: a poor child or worker rises through hard work and patience",
+  "setting": "royal palace of an ancient kingdom",
+  "era": "old times of kings and queens",
+  "style": "glossy 3D animated movie style, vibrant colors, soft lighting, Pixar-like characters",
+  "summaries": [
+   "A poor boy is thrown out of the palace, receives a secret coin from a kind cleaner, learns calligraphy, and catches the queen's attention, ending on a royal summons."
+  ],
+  "refs": {
+   "c1": "series/cf6eb859/c1.jpg",
+   "c2": "series/cf6eb859/c2.jpg"
+  }
+ }
 }
