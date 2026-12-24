@@ -1305,6 +1305,29 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
    }
+  },
+  {
+   "date": "2026-12-24T19:56+00:00",
+   "title": "قصر کی چھپی رحمت (Part 2/6)",
+   "moral": "سبق: خلوص دل سے ہر مشکل آسان ہو جاتی ہے",
+   "names": [
+    "رفیق",
+    "ملکہ زہرا",
+    "آصف",
+    "نسرین"
+   ],
+   "place": "Shahi Qila – an ancient marble palace with bustling courtyards and towering arches",
+   "genre": "rags to riches: a poor child or worker rises through hard work and patience",
+   "setting": "royal palace of an ancient kingdom",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
+    "make_meta": "sent to Make (Accepted)"
+   }
   }
  ],
  "neurons": {
@@ -1314,7 +1337,7 @@
   "2026-12-21": 4960,
   "2026-12-22": 3920,
   "2026-12-23": 7440,
-  "2026-12-24": 4320
+  "2026-12-24": 5600
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1324,13 +1347,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 65,
+ "video_no": 66,
  "active_series": {
   "id": "cf6eb859",
   "title": "قصر کی چھپی رحمت",
   "title_roman": "Qasr Ki Chhupi Rehmat",
   "parts": 6,
-  "next_part": 2,
+  "next_part": 3,
   "place": "Shahi Qila – an ancient marble palace with bustling courtyards and towering arches",
   "outline": "",
   "characters": [
@@ -1419,11 +1442,14 @@
   "era": "old times of kings and queens",
   "style": "glossy 3D animated movie style, vibrant colors, soft lighting, Pixar-like characters",
   "summaries": [
-   "A poor boy is thrown out of the palace, receives a secret coin from a kind cleaner, learns calligraphy, and catches the queen's attention, ending on a royal summons."
+   "A poor boy is thrown out of the palace, receives a secret coin from a kind cleaner, learns calligraphy, and catches the queen's attention, ending on a royal summons.",
+   "Rafiq receives a secret invitation, sneaks into a hidden room, and discovers a mysterious book that could heal the queen."
   ],
   "refs": {
    "c1": "series/cf6eb859/c1.jpg",
-   "c2": "series/cf6eb859/c2.jpg"
+   "c2": "series/cf6eb859/c2.jpg",
+   "c3": "series/cf6eb859/c3.jpg",
+   "c4": "series/cf6eb859/c4.jpg"
   }
  }
 }
