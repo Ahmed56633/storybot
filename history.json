@@ -1238,6 +1238,28 @@
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
     "make_meta": "sent to Make (Accepted)"
    }
+  },
+  {
+   "date": "2026-12-24T13:43+00:00",
+   "title": "ورثے کا راز اور چھوٹا جھوٹ (Part 2/3)",
+   "moral": "سبق: سچائی کے سائے میں بھی دل کی سچائی سب سے بڑی طاقت ہوتی ہے۔",
+   "names": [
+    "آمنہ",
+    "سارا",
+    "فہد"
+   ],
+   "place": "Shahi Bagh – a sprawling mansion garden with marble fountains and manicured lawns",
+   "genre": "family drama: saas-bahu, sons and parents, siblings, an inheritance test, a secret in the family",
+   "setting": "rich family's mansion with a big garden",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "make_meta": "sent to Make (Accepted)",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
+   }
   }
  ],
  "neurons": {
@@ -1247,7 +1269,7 @@
   "2026-12-21": 4960,
   "2026-12-22": 3920,
   "2026-12-23": 7440,
-  "2026-12-24": 1600
+  "2026-12-24": 2560
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1257,13 +1279,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 62,
+ "video_no": 63,
  "active_series": {
   "id": "acf5fb17",
   "title": "ورثے کا راز اور چھوٹا جھوٹ",
   "title_roman": "Virse Ka Raaz Aur Chhota Jhoot",
   "parts": 3,
-  "next_part": 2,
+  "next_part": 3,
   "place": "Shahi Bagh – a sprawling mansion garden with marble fountains and manicured lawns",
   "outline": "",
   "characters": [
@@ -1335,7 +1357,8 @@
   "era": "present day",
   "style": "cinematic photorealistic film still, dramatic lighting, deep shadows, emotional mood",
   "summaries": [
-   "Sara discovers a hidden letter that reveals a lie about the inheritance; the family uncovers an old diary exposing the truth, leading to a tense confrontation."
+   "Sara discovers a hidden letter that reveals a lie about the inheritance; the family uncovers an old diary exposing the truth, leading to a tense confrontation.",
+   "Sara finds a hidden letter, the diary reveals a secret about the inheritance, and Aamna discovers a concealed box that could change everything, ending on a tense cliffhanger."
   ],
   "refs": {
    "c2": "series/acf5fb17/c2.jpg",
