@@ -1465,6 +1465,28 @@
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
     "make_meta": "sent to Make (Accepted)"
    }
+  },
+  {
+   "date": "2026-12-25T19:55+00:00",
+   "title": "ٹوٹے سکہ کا راز (Part 3/4)",
+   "moral": "سبق: چھوٹی سچائیوں کی قدر کرو، ورنہ بڑے راز دھندلا جاتے ہیں",
+   "names": [
+    "حسن",
+    "دادی",
+    "سایہ"
+   ],
+   "place": "Kamal Chowk - a bustling roadside tea dhaba on a dusty highway",
+   "genre": "test of honesty: someone finds money or a valuable thing and chooses honesty",
+   "setting": "small roadside tea dhaba on a highway",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
+    "make_meta": "sent to Make (Accepted)"
+   }
   }
  ],
  "neurons": {
@@ -1474,7 +1496,7 @@
   "2026-12-22": 3920,
   "2026-12-23": 7440,
   "2026-12-24": 7040,
-  "2026-12-25": 4160
+  "2026-12-25": 5440
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1484,13 +1506,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 72,
+ "video_no": 73,
  "active_series": {
   "id": "7fb0e350",
   "title": "ٹوٹے سکہ کا راز",
   "title_roman": "Toote Sekka Ka Raaz",
   "parts": 4,
-  "next_part": 3,
+  "next_part": 4,
   "place": "Kamal Chowk - a bustling roadside tea dhaba on a dusty highway",
   "outline": "",
   "characters": [
@@ -1509,6 +1531,14 @@
     "gender": "female",
     "age_group": "elderly",
     "look": "fair skin, white hair tied in a bun, gentle face, wearing a pastel shalwar kameez with a light dupatta"
+   },
+   {
+    "id": "c3",
+    "name": "سایہ",
+    "name_roman": "Saaya",
+    "gender": "male",
+    "age_group": "adult",
+    "look": "dark silhouette, hidden face, wearing a long coat, only hands visible holding the broken coin"
    }
   ],
   "cast": {
@@ -1538,6 +1568,15 @@
     "pitch": 1.0,
     "lang": "ur",
     "gemini": "Puck"
+   },
+   "c3": {
+    "engine": "edge",
+    "voice": "ur-PK-AsadNeural",
+    "pitch_hz": -10,
+    "speed": 0.979,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Puck"
    }
   },
   "genre": "test of honesty: someone finds money or a valuable thing and chooses honesty",
@@ -1546,11 +1585,13 @@
   "style": "cinematic photorealistic film still, soft natural daylight, muted earthy tones",
   "summaries": [
    "Hasan finds a broken coin with a mysterious note at his roadside tea stall and faces a moral dilemma, while a mysterious figure appears.",
-   "Hasan faces the mysterious figure demanding the broken coin, while Dadi warns him; tension builds as the coin slips."
+   "Hasan faces the mysterious figure demanding the broken coin, while Dadi warns him; tension builds as the coin slips.",
+   "Hasan’s broken coin shatters, revealing a hidden photograph and note; the mysterious figure points to a locked box, raising new stakes."
   ],
   "refs": {
    "c1": "series/7fb0e350/c1.jpg",
-   "c2": "series/7fb0e350/c2.jpg"
+   "c2": "series/7fb0e350/c2.jpg",
+   "c3": "series/7fb0e350/c3.jpg"
   }
  }
 }
