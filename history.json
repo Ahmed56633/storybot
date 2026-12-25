@@ -1352,16 +1352,40 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
    }
+  },
+  {
+   "date": "2026-12-25T04:58+00:00",
+   "title": "قصر کی چھپی رحمت (Part 4/6)",
+   "moral": "سچائی اور ہمت ہمیشہ راستہ دکھاتی ہیں",
+   "names": [
+    "رفیق",
+    "ملکہ زہرا",
+    "آصف",
+    "نسرین",
+    "حکیم"
+   ],
+   "place": "Shahi Qila – an ancient marble palace with bustling courtyards and towering arches",
+   "genre": "rags to riches: a poor child or worker rises through hard work and patience",
+   "setting": "royal palace of an ancient kingdom",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "make_meta": "sent to Make (Accepted)",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
+   }
   }
  ],
  "neurons": {
-  "2026-12-18": 4320,
   "2026-12-19": 3040,
   "2026-12-20": 3840,
   "2026-12-21": 4960,
   "2026-12-22": 3920,
   "2026-12-23": 7440,
-  "2026-12-24": 7040
+  "2026-12-24": 7040,
+  "2026-12-25": 960
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1371,13 +1395,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 67,
+ "video_no": 68,
  "active_series": {
   "id": "cf6eb859",
   "title": "قصر کی چھپی رحمت",
   "title_roman": "Qasr Ki Chhupi Rehmat",
   "parts": 6,
-  "next_part": 4,
+  "next_part": 5,
   "place": "Shahi Qila – an ancient marble palace with bustling courtyards and towering arches",
   "outline": "",
   "characters": [
@@ -1476,7 +1500,8 @@
   "summaries": [
    "A poor boy is thrown out of the palace, receives a secret coin from a kind cleaner, learns calligraphy, and catches the queen's attention, ending on a royal summons.",
    "Rafiq receives a secret invitation, sneaks into a hidden room, and discovers a mysterious book that could heal the queen.",
-   "Rafiq discovers a hidden book that may heal the queen, but Asif and Nasrin intervene, revealing a secret diary pointing to Hakeem."
+   "Rafiq discovers a hidden book that may heal the queen, but Asif and Nasrin intervene, revealing a secret diary pointing to Hakeem.",
+   "Rafiq discovers a hidden diary pointing to Hakeem, decides to chase the clue, and faces a mysterious watcher."
   ],
   "refs": {
    "c1": "series/cf6eb859/c1.jpg",
