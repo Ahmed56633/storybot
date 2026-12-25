@@ -1444,6 +1444,27 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
    }
+  },
+  {
+   "date": "2026-12-25T15:53+00:00",
+   "title": "ٹوٹے سکہ کا راز (Part 2/4)",
+   "moral": "سچائی اور ایمانداری ہمیشہ دل کو سکون دیتی ہے",
+   "names": [
+    "حسن",
+    "دادی"
+   ],
+   "place": "Kamal Chowk - a bustling roadside tea dhaba on a dusty highway",
+   "genre": "test of honesty: someone finds money or a valuable thing and chooses honesty",
+   "setting": "small roadside tea dhaba on a highway",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
+    "make_meta": "sent to Make (Accepted)"
+   }
   }
  ],
  "neurons": {
@@ -1453,7 +1474,7 @@
   "2026-12-22": 3920,
   "2026-12-23": 7440,
   "2026-12-24": 7040,
-  "2026-12-25": 2880
+  "2026-12-25": 4160
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1463,13 +1484,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 71,
+ "video_no": 72,
  "active_series": {
   "id": "7fb0e350",
   "title": "ٹوٹے سکہ کا راز",
   "title_roman": "Toote Sekka Ka Raaz",
   "parts": 4,
-  "next_part": 2,
+  "next_part": 3,
   "place": "Kamal Chowk - a bustling roadside tea dhaba on a dusty highway",
   "outline": "",
   "characters": [
@@ -1508,6 +1529,15 @@
     "pitch": 0.94,
     "lang": "ur",
     "gemini": "Kore"
+   },
+   "c1": {
+    "engine": "edge",
+    "voice": "ur-PK-AsadNeural",
+    "pitch_hz": 0,
+    "speed": 1.001,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Puck"
    }
   },
   "genre": "test of honesty: someone finds money or a valuable thing and chooses honesty",
@@ -1515,7 +1545,8 @@
   "era": "timeless fairy-tale world",
   "style": "cinematic photorealistic film still, soft natural daylight, muted earthy tones",
   "summaries": [
-   "Hasan finds a broken coin with a mysterious note at his roadside tea stall and faces a moral dilemma, while a mysterious figure appears."
+   "Hasan finds a broken coin with a mysterious note at his roadside tea stall and faces a moral dilemma, while a mysterious figure appears.",
+   "Hasan faces the mysterious figure demanding the broken coin, while Dadi warns him; tension builds as the coin slips."
   ],
   "refs": {
    "c1": "series/7fb0e350/c1.jpg",
