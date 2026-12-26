@@ -1530,6 +1530,27 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
    }
+  },
+  {
+   "date": "2026-12-26T08:04+00:00",
+   "title": "رات کا ہسپتال اور جادوئی صندوق (Part 2/6)",
+   "moral": "سچائی اور ہمت سے اندھیرے کو بھی شکست دی جا سکتی ہے",
+   "names": [
+    "فاطمہ",
+    "عمران"
+   ],
+   "place": "Noor Hospital Night Wing - dimly lit corridors, flickering lights",
+   "genre": "magical moral fable: a magical object or creature tests a kind person and a greedy person",
+   "setting": "government hospital at night",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
+    "make_meta": "sent to Make (Accepted)"
+   }
   }
  ],
  "neurons": {
@@ -1539,7 +1560,7 @@
   "2026-12-23": 7440,
   "2026-12-24": 7040,
   "2026-12-25": 6880,
-  "2026-12-26": 800
+  "2026-12-26": 1760
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1549,13 +1570,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 75,
+ "video_no": 76,
  "active_series": {
   "id": "14f22968",
   "title": "رات کا ہسپتال اور جادوئی صندوق",
   "title_roman": "Raat Ke Hospital Ka Jadui Sandook",
   "parts": 6,
-  "next_part": 2,
+  "next_part": 3,
   "place": "Noor Hospital Night Wing - dimly lit corridors, flickering lights",
   "outline": [
    "Part 1: جادوئی صندوق کی پہلی آزمائش؛ نیک دل فاطمہ اور لالچی عمران کی خواہشیں، ایک خطرناک سایا ظاہر ہوتا ہے۔",
@@ -1592,6 +1613,24 @@
     "pitch": 1.0,
     "lang": "ur",
     "gemini": "Kore"
+   },
+   "c1": {
+    "engine": "edge",
+    "voice": "ur-PK-UzmaNeural",
+    "pitch_hz": 6,
+    "speed": 1.013,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Kore"
+   },
+   "c2": {
+    "engine": "edge",
+    "voice": "ur-PK-AsadNeural",
+    "pitch_hz": 0,
+    "speed": 0.98,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Puck"
    }
   },
   "genre": "magical moral fable: a magical object or creature tests a kind person and a greedy person",
@@ -1599,7 +1638,8 @@
   "era": "present day",
   "style": "cinematic photorealistic film still, warm golden light, rich colors, South Asian setting",
   "summaries": [
-   "In a night‑shift hospital, a magical box tests a kind nurse and a greedy visitor; the nurse's pure wish lights the box while the greedy man's wish releases dark smoke, ending with a looming threat."
+   "In a night‑shift hospital, a magical box tests a kind nurse and a greedy visitor; the nurse's pure wish lights the box while the greedy man's wish releases dark smoke, ending with a looming threat.",
+   "Fatima discovers a hidden room with a magical book revealing the shadow’s origin; tension rises as the shadow spreads."
   ],
   "refs": {
    "c1": "series/14f22968/c1.jpg",
