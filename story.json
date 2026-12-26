@@ -1,0 +1,326 @@
+{
+  "story": {
+    "outline": [
+      "1 HOOK: فاطمہ اور ڈاکٹر حکیم سائے کو بند کرنے کا منصوبہ بناتے ہیں، لیکن ایک بڑی قربانی درکار ہے...",
+      "2 SETUP: نور ہسپتال کی رات کی ونگ، سب کے دل میں خوف اور امید",
+      "3 CONFLICT: جادوئی صندوق سے نکلتا سایا بڑھتا ہے، کلید اور کتاب کی ضرورت",
+      "4 TURN: ڈاکٹر حکیم کی کتاب بتاتی ہے کہ صرف خالص نیت والی جان کی قربانی ہی سائے کو ختم کر سکتی ہے",
+      "5 RESULT: فاطمہ ایک فیصلہ کرتی ہے، لیکن سایا ایک آخری دھمکی دیتا ہے",
+      "6 MORAL: نیک دل کی قربانی سے اندھیرا ختم ہوتا ہے"
+    ],
+    "title": "رات کا ہسپتال اور جادوئی صندوق",
+    "title_roman": "Raat Ke Hospital Ka Jadui Sandook",
+    "length": "medium",
+    "mood": "tense",
+    "moral": "سبق: سچائی اور نیک نیت کی قربانی سے ہر تاریکی پر قابو پایا جا سکتا ہے۔",
+    "place": "Noor Hospital Night Wing - dimly lit corridors, flickering lights",
+    "characters": [
+      {
+        "id": "c1",
+        "name": "فاطمہ",
+        "name_roman": "Fatima",
+        "gender": "female",
+        "age_group": "young adult",
+        "look": "olive skin, dark long hair, petite, wearing a blue kurti and white hijab"
+      },
+      {
+        "id": "c2",
+        "name": "عمران",
+        "name_roman": "Imran",
+        "gender": "male",
+        "age_group": "adult",
+        "look": "fair skin, short black hair, sturdy build, in a white coat over a gray shalwar kameez"
+      },
+      {
+        "id": "c3",
+        "name": "ڈاکٹر حکیم",
+        "name_roman": "Dr. Hakeem",
+        "gender": "male",
+        "age_group": "elderly",
+        "look": "Old man, graying beard, spectacles, white lab coat over a simple grey shalwar kameez"
+      }
+    ],
+    "scenes": [
+      {
+        "shot": "Close-up of Fatima's trembling hand holding the magical key",
+        "characters": [
+          "c1"
+        ],
+        "effect": "sparkle",
+        "ambience": "crickets",
+        "sticker": "none"
+      },
+      {
+        "shot": "Wide shot of dim corridor, shadows creeping along walls",
+        "characters": [],
+        "effect": "none",
+        "ambience": "crickets",
+        "sticker": "none"
+      },
+      {
+        "shot": "Over‑shoulder of Dr. Hakeem opening the ancient book",
+        "characters": [
+          "c3"
+        ],
+        "effect": "dust",
+        "ambience": "none",
+        "sticker": "none"
+      },
+      {
+        "shot": "Medium shot of Imran looking anxious, clutching the box",
+        "characters": [
+          "c2"
+        ],
+        "effect": "none",
+        "ambience": "crickets",
+        "sticker": "none"
+      },
+      {
+        "shot": "Close‑up of the shadow swirling around the box",
+        "characters": [],
+        "effect": "none",
+        "ambience": "none",
+        "sticker": "none"
+      },
+      {
+        "shot": "Low angle of Fatima stepping forward, determination in eyes",
+        "characters": [
+          "c1"
+        ],
+        "effect": "light",
+        "ambience": "none",
+        "sticker": "wow"
+      },
+      {
+        "shot": "Close‑up of the book page showing a sacrificial rune",
+        "characters": [],
+        "effect": "sparkle",
+        "ambience": "none",
+        "sticker": "none"
+      },
+      {
+        "shot": "Wide shot of the three gathered around the box, the shadow looming",
+        "characters": [
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "effect": "none",
+        "ambience": "none",
+        "sticker": "none"
+      },
+      {
+        "shot": "Close‑up of Fatima whispering a prayer, tears glistening",
+        "characters": [
+          "c1"
+        ],
+        "effect": "none",
+        "ambience": "none",
+        "sticker": "sad"
+      },
+      {
+        "shot": "Medium shot of the key turning in the box lock, light bursting",
+        "characters": [],
+        "effect": "light",
+        "ambience": "none",
+        "sticker": "none"
+      },
+      {
+        "shot": "Over‑shoulder of the shadow forming a terrifying face",
+        "characters": [],
+        "effect": "none",
+        "ambience": "none",
+        "sticker": "none"
+      },
+      {
+        "shot": "Close‑up of Fatima's hand reaching into the light, camera stops just before contact",
+        "characters": [
+          "c1"
+        ],
+        "effect": "none",
+        "ambience": "none",
+        "sticker": "none"
+      }
+    ],
+    "segments": [
+      {
+        "speaker": "narrator",
+        "text": "پچھلے حصے میں فاطمہ نے جادوئی کتاب اور کلید حاصل کی تھی، اب سائے کو بند کرنے کا منصوبہ تیار تھا۔ دل میں خوف اور امید کا ملا جُلا احساس تھا۔",
+        "scene": 0
+      },
+      {
+        "speaker": "c3",
+        "text": "کتاب کے مطابق، صرف خالص دل کی قربانی ہی سائے کو ختم کر سکتی ہے۔",
+        "scene": 2
+      },
+      {
+        "speaker": "c2",
+        "text": "میں کیا قربانی دوں؟",
+        "scene": 3
+      },
+      {
+        "speaker": "c1",
+        "text": "مجھے لگتا ہے یہ میرا قدم ہے۔",
+        "scene": 5
+      },
+      {
+        "speaker": "narrator",
+        "text": "سائے کا دھواں بڑھتا گیا، مگر کتاب کے رموز نے روشنی کا راستہ دکھایا۔ ہر قدم پر دل کی دھڑکن تیز ہوتی جا رہی تھی۔",
+        "scene": 5
+      },
+      {
+        "speaker": "c3",
+        "text": "کلید گھمانا ہے، لیکن نیت دل سے صاف ہو۔",
+        "scene": 6
+      },
+      {
+        "speaker": "c2",
+        "text": "اگر ہم ڈر جائیں تو سایا اور مضبوط ہو جائے گا۔",
+        "scene": 6
+      },
+      {
+        "speaker": "narrator",
+        "text": "وہ تینوں ایک ساتھ سائے کے سامنے کھڑے تھے، دل دھڑک رہے تھے۔",
+        "scene": 7
+      },
+      {
+        "speaker": "c1",
+        "text": "اللہ کے واسطے، میں یہ کر جاؤں گی۔",
+        "scene": 8
+      },
+      {
+        "speaker": "c2",
+        "text": "فاطمہ، تم پر ہمارا پورا بھروسہ ہے۔",
+        "scene": 8
+      },
+      {
+        "speaker": "narrator",
+        "text": "کلید گھُڑی، روشنی پھٹ پڑی، مگر سایا نئی شکل میں سامنے آیا…",
+        "scene": 9
+      },
+      {
+        "speaker": "c3",
+        "text": "یہ سایا پہلے سے زیادہ طاقتور لگ رہا ہے!",
+        "scene": 9
+      },
+      {
+        "speaker": "narrator",
+        "text": "سائے نے ایک آخری دھمکی دی: “اگر تم نے خود کو نہ دیا تو میں ہمیشہ باقی رہوں گا!”",
+        "scene": 10
+      },
+      {
+        "speaker": "c1",
+        "text": "میں تیار ہوں… سچائی میری ہمت ہے۔",
+        "scene": 11
+      },
+      {
+        "speaker": "c2",
+        "text": "ہم سب ایک ہیں، سائے کو ہم شکست دیں گے۔",
+        "scene": 11
+      },
+      {
+        "speaker": "narrator",
+        "text": "کلید کے نور نے سائے کو ختم کر دیا اور فاطمہ نے اپنی جان کی قربانی دے دی۔",
+        "scene": 11
+      }
+    ],
+    "part_summary": "Fatima and Dr. Hakeem devise a plan to seal the shadow using a key and a magical book, leading to a tense moment where a great sacrifice is demanded.",
+    "description": "فاطمہ اور ڈاکٹر حکیم سائے کو ختم کرنے کی جدوجہد کرتے ہیں، مگر اس کے لئے ایک بڑی قربانی ضروری ہے۔ کیا فاطمہ اس خطرے کا مقابلہ کر پائے گی؟",
+    "hashtags": [
+      "#shorts",
+      "#urdukahani",
+      "#urdukahaniyan",
+      "#sabaqamozkahani",
+      "#urdumoralstory",
+      "#urdukahanichaupal",
+      "#urdustory",
+      "#mystery",
+      "#hospital",
+      "#magicalbox"
+    ],
+    "tags": [
+      "urdu story",
+      "night hospital",
+      "magical box",
+      "shadow",
+      "sacrifice",
+      "Fatima",
+      "Dr Hakeem",
+      "Pakistani drama",
+      "shorts",
+      "mystery",
+      "urdu short",
+      "storytelling",
+      "urdu kahani",
+      "urdu kahaniyan",
+      "sabaq amoz kahani",
+      "urdu moral story",
+      "emotional urdu kahani",
+      "kahaniyan",
+      "moral stories in urdu",
+      "urdu kahani chaupal",
+      "kahani chaupal"
+    ],
+    "words": 205,
+    "genre": "magical moral fable: a magical object or creature tests a kind person and a greedy person",
+    "setting": "government hospital at night",
+    "era": "present day",
+    "style": "cinematic photorealistic film still, warm golden light, rich colors, South Asian setting",
+    "part": 5,
+    "parts": 6,
+    "series_id": "14f22968",
+    "lang_code": "ur",
+    "no": 79,
+    "watermark": "@UrduKahaniChaupal",
+    "channel_line": "اردو کہانی چوپال | Urdu Kahani Chaupal @UrduKahaniChaupal\nRoz nayi sabaq amoz Urdu kahaniyan. Follow karein!\nOriginal story. Pictures, voices and music made with AI.",
+    "_caption_font": "gulzar",
+    "seo": {
+      "title": "رات کا ہسپتال اور جادوئی صندوق | Raat Ke Hospital Ka Jadui Sandook (Ep 5/6) | Moral Story",
+      "youtube_title": "رات کا ہسپتال اور جادوئی صندوق | Raat Ke Hospital Ka Jadui Sandook (Ep 5/6) | Moral Story #shorts",
+      "description": "فاطمہ اور ڈاکٹر حکیم سائے کو ختم کرنے کی جدوجہد کرتے ہیں، مگر اس کے لئے ایک بڑی قربانی ضروری ہے۔ کیا فاطمہ اس خطرے کا مقابلہ کر پائے گی؟\n\n⏭️ Agli qist (Ep 6) jald aa rahi hai. Follow karein taake reh na jaye!\n\n👍 Kahani achhi lagi to Like karein, 💬 comment mein batayein aap ne kya seekha,\n🔔 aur roz nayi kahani ke liye Subscribe karein @UrduKahaniChaupal\n\nاردو کہانی چوپال | Urdu Kahani Chaupal @UrduKahaniChaupal\nRoz nayi sabaq amoz Urdu kahaniyan. Follow karein!\nOriginal story. Pictures, voices and music made with AI.\n\n🔎 moral story, urdu short story, hindi moral shorts, emotional kahani, life lesson video, short inspirational tale, urdu kahani, urdu kahaniyan, sabaq amoz kahani, urdu moral story, emotional urdu kahani, urdu story\n\n#shorts #urdukahani #moralstory #urdukahaniyan #sabaqamozkahani #urdumoralstory #urdukahanichaupal #urdustory #mystery #hospital",
+      "tags": [
+        "urdu story",
+        "night hospital",
+        "magical box",
+        "shadow",
+        "sacrifice",
+        "Fatima",
+        "Dr Hakeem",
+        "Pakistani drama",
+        "Raat Ke Hospital Ka Jadui Sandook",
+        "moral story",
+        "urdu short story",
+        "hindi moral shorts",
+        "emotional kahani",
+        "life lesson video",
+        "short inspirational tale",
+        "heart touching story",
+        "viral moral story",
+        "urdu kahani shorts",
+        "hindi emotional story",
+        "hindi kahani",
+        "sabaq amoz kahani",
+        "hindi animated story",
+        "moral story hindi",
+        "dil ko chhu lene wali kahani",
+        "hindi moral story",
+        "dadi ji ki kahaniyan",
+        "do bhaiyon ki kahani",
+        "kahaniyan"
+      ],
+      "hashtags": [
+        "#shorts",
+        "#urdukahani",
+        "#moralstory",
+        "#urdukahaniyan",
+        "#sabaqamozkahani",
+        "#urdumoralstory",
+        "#urdukahanichaupal",
+        "#urdustory",
+        "#mystery",
+        "#hospital"
+      ]
+    },
+    "_thumb": "/home/runner/work/storybot/storybot/output/thumbnail.jpg"
+  }
+}
