@@ -1510,16 +1510,36 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
    }
+  },
+  {
+   "date": "2026-12-26T04:45+00:00",
+   "title": "رات کا ہسپتال اور جادوئی صندوق (Part 1/6)",
+   "moral": "سبق: سچائی کا دل ہر جادو سے آگے جاتا ہے",
+   "names": [
+    "فاطمہ",
+    "عمران"
+   ],
+   "place": "Noor Hospital Night Wing - dimly lit corridors, flickering lights",
+   "genre": "magical moral fable: a magical object or creature tests a kind person and a greedy person",
+   "setting": "government hospital at night",
+   "voices": [
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "make_meta": "sent to Make (Accepted)",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
+   }
   }
  ],
  "neurons": {
-  "2026-12-19": 3040,
   "2026-12-20": 3840,
   "2026-12-21": 4960,
   "2026-12-22": 3920,
   "2026-12-23": 7440,
   "2026-12-24": 7040,
-  "2026-12-25": 6880
+  "2026-12-25": 6880,
+  "2026-12-26": 800
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1529,5 +1549,61 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 74
+ "video_no": 75,
+ "active_series": {
+  "id": "14f22968",
+  "title": "رات کا ہسپتال اور جادوئی صندوق",
+  "title_roman": "Raat Ke Hospital Ka Jadui Sandook",
+  "parts": 6,
+  "next_part": 2,
+  "place": "Noor Hospital Night Wing - dimly lit corridors, flickering lights",
+  "outline": [
+   "Part 1: جادوئی صندوق کی پہلی آزمائش؛ نیک دل فاطمہ اور لالچی عمران کی خواہشیں، ایک خطرناک سایا ظاہر ہوتا ہے۔",
+   "Part 2: سائے کی حقیقت سامنے آتی ہے؛ فاطمہ اس کے راز کو کھولنے کے لیے ہسپتال کے خفیہ کمرے کی تلاش کرتی ہے۔",
+   "Part 3: عمران اپنے لالچ کی وجہ سے مزید مشکلات میں پھنس جاتا ہے اور ایک بھاری فیصلہ کرنا پڑتا ہے۔",
+   "Part 4: فاطمہ کو ایک بوڑھے ڈاکٹر سے مدد ملتی ہے جو جادوئی کتاب کے بارے میں بتاتا ہے۔",
+   "Part 5: دونوں مل کر سائے کو بند کرنے کا منصوبہ بناتے ہیں، لیکن ایک بڑی قربانی درکار ہوتی ہے۔",
+   "Part 6: سائے کا خاتمہ اور حقیقی انعام؛ سچائی اور نیکی کی جیت، اور سب کو سچائی کا سبق ملتا ہے۔"
+  ],
+  "characters": [
+   {
+    "id": "c1",
+    "name": "فاطمہ",
+    "name_roman": "Fatima",
+    "gender": "female",
+    "age_group": "young adult",
+    "look": "olive skin, dark long hair, petite, wearing a blue kurti and white hijab"
+   },
+   {
+    "id": "c2",
+    "name": "عمران",
+    "name_roman": "Imran",
+    "gender": "male",
+    "age_group": "adult",
+    "look": "fair skin, short black hair, sturdy build, in a white coat over a gray shalwar kameez"
+   }
+  ],
+  "cast": {
+   "narrator": {
+    "engine": "edge",
+    "voice": "ur-PK-UzmaNeural",
+    "pitch_hz": -4,
+    "speed": 0.931,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Kore"
+   }
+  },
+  "genre": "magical moral fable: a magical object or creature tests a kind person and a greedy person",
+  "setting": "government hospital at night",
+  "era": "present day",
+  "style": "cinematic photorealistic film still, warm golden light, rich colors, South Asian setting",
+  "summaries": [
+   "In a night‑shift hospital, a magical box tests a kind nurse and a greedy visitor; the nurse's pure wish lights the box while the greedy man's wish releases dark smoke, ending with a looming threat."
+  ],
+  "refs": {
+   "c1": "series/14f22968/c1.jpg",
+   "c2": "series/14f22968/c2.jpg"
+  }
+ }
 }
