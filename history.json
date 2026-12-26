@@ -1572,6 +1572,28 @@
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
     "make_meta": "sent to Make (Accepted)"
    }
+  },
+  {
+   "date": "2026-12-26T13:32+00:00",
+   "title": "رات کا ہسپتال اور جادوئی صندوق (Part 4/6)",
+   "moral": "سبق: سچ کی تلاش میں مدد لینا طاقت بن جاتا ہے",
+   "names": [
+    "فاطمہ",
+    "عمران",
+    "ڈاکٹر حکیم"
+   ],
+   "place": "Noor Hospital Night Wing - dimly lit corridors, flickering lights",
+   "genre": "magical moral fable: a magical object or creature tests a kind person and a greedy person",
+   "setting": "government hospital at night",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
+    "make_meta": "sent to Make (Accepted)"
+   }
   }
  ],
  "neurons": {
@@ -1581,7 +1603,7 @@
   "2026-12-23": 7440,
   "2026-12-24": 7040,
   "2026-12-25": 6880,
-  "2026-12-26": 1760
+  "2026-12-26": 2560
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1591,13 +1613,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 77,
+ "video_no": 78,
  "active_series": {
   "id": "14f22968",
   "title": "رات کا ہسپتال اور جادوئی صندوق",
   "title_roman": "Raat Ke Hospital Ka Jadui Sandook",
   "parts": 6,
-  "next_part": 4,
+  "next_part": 5,
   "place": "Noor Hospital Night Wing - dimly lit corridors, flickering lights",
   "outline": [
    "Part 1: جادوئی صندوق کی پہلی آزمائش؛ نیک دل فاطمہ اور لالچی عمران کی خواہشیں، ایک خطرناک سایا ظاہر ہوتا ہے۔",
@@ -1623,6 +1645,14 @@
     "gender": "male",
     "age_group": "adult",
     "look": "fair skin, short black hair, sturdy build, in a white coat over a gray shalwar kameez"
+   },
+   {
+    "id": "c3",
+    "name": "ڈاکٹر حکیم",
+    "name_roman": "Dr. Hakeem",
+    "gender": "male",
+    "age_group": "elderly",
+    "look": "Old man, graying beard, spectacles, white lab coat over a simple grey shalwar kameez"
    }
   ],
   "cast": {
@@ -1652,6 +1682,15 @@
     "pitch": 1.0,
     "lang": "ur",
     "gemini": "Puck"
+   },
+   "c3": {
+    "engine": "edge",
+    "voice": "ur-PK-AsadNeural",
+    "pitch_hz": -18,
+    "speed": 0.897,
+    "pitch": 0.94,
+    "lang": "ur",
+    "gemini": "Puck"
    }
   },
   "genre": "magical moral fable: a magical object or creature tests a kind person and a greedy person",
@@ -1661,11 +1700,13 @@
   "summaries": [
    "In a night‑shift hospital, a magical box tests a kind nurse and a greedy visitor; the nurse's pure wish lights the box while the greedy man's wish releases dark smoke, ending with a looming threat.",
    "Fatima discovers a hidden room with a magical book revealing the shadow’s origin; tension rises as the shadow spreads.",
-   "Imran faces a deadly choice as the shadow grows stronger; he must sacrifice his greed to close the darkness."
+   "Imran faces a deadly choice as the shadow grows stronger; he must sacrifice his greed to close the darkness.",
+   "Fatima meets an elderly doctor who gives her a magical book and key, revealing the shadow's true source, but the darkness looms larger."
   ],
   "refs": {
    "c1": "series/14f22968/c1.jpg",
-   "c2": "series/14f22968/c2.jpg"
+   "c2": "series/14f22968/c2.jpg",
+   "c3": "series/14f22968/c3.jpg"
   }
  }
 }
