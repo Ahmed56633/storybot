@@ -32,17 +32,10 @@ jobs:
           from storybot import kokoro_ur, voice
           cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
           story = json.load(open("/tmp/preview/story.json", encoding="utf-8"))["story"]
-          real = kokoro_ur.to_devanagari
-          def spy(*a, **k):
-              out = real(*a, **k)
-              for i in range(0, len(out), 4):
-                  print("::notice title=hindi::" + json.dumps(dict(enumerate(out[i:i + 4], i)), ensure_ascii=False))
-              return out
-          kokoro_ur.to_devanagari = spy
           ask = kokoro_ur.ask_json
           def ask_spy(*a, **k):
               got = ask(*a, **k)
-              tee("RAW " + json.dumps(got, ensure_ascii=False)[:700])
+              tee("RAW " + json.dumps(got, ensure_ascii=False)[:3000])
               return got
           kokoro_ur.ask_json = ask_spy
           cast = voice.cast_voices(story, set(), cfg=cfg, last_narrator="hm_psi")

@@ -326,12 +326,12 @@ def _speak_kokoro_urdu(story, cast, cfg):
     video would otherwise pass the Reels limit."""
     from . import kokoro_ur
     segs = story["segments"]
-    hindi = kokoro_ur.to_devanagari([s["text"] for s in segs], story["characters"], cfg)
+    says = kokoro_ur.plan([s["text"] for s in segs], story["characters"], cfg)
     limit = cfg.get("voice", {}).get("max_seconds", 86)
     pace = 1.0
     for _ in range(2):
         out = []
-        for seg, line in zip(segs, hindi):
+        for seg, line in zip(segs, says):
             spec = cast[seg["speaker"]]
             audio, words = kokoro_ur.speak(seg["text"], line, spec["voice"], spec["speed"] * pace)
             out.append((audio, words or _spread(seg["text"], 0.0, len(audio) / SR)))
