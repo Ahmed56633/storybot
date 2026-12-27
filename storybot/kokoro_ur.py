@@ -168,5 +168,6 @@ def speak(text, says, voice, speed):
         lead = max(loud[0] - int(0.03 * sr), 0)
         audio = audio[lead:loud[-1] + int(0.08 * sr)]
         if words:
-            words = [{**w, "start": max(w["start"] - lead / sr, 0.0), "end": w["end"] - lead / sr} for w in words]
+            words = [{**w, "start": float(max(w["start"] - lead / sr, 0.0)),
+                      "end": float(min(w["end"] - lead / sr, len(audio) / sr))} for w in words]
     return audio, words
