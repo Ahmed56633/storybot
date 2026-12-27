@@ -81,6 +81,10 @@ def recent_voices(history, n=12):
     return set(out)
 
 
+def last_narrator(history):
+    return next((s["narrator"] for s in reversed(_singles(history)) if s.get("narrator")), None)
+
+
 def add(history, story, cast, results, ref_images):
     part, parts = story.get("part", 1), story.get("parts", 1)
     if story.get("no"):
@@ -93,6 +97,7 @@ def add(history, story, cast, results, ref_images):
         "place": story.get("place", ""),
         "genre": story.get("genre"), "setting": story.get("setting"),
         "voices": sorted({p for v in cast.values() for p in v["voice"].split(",")}),
+        "narrator": cast["narrator"]["voice"],
         "uploads": results,
     })
 

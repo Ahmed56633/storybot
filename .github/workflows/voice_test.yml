@@ -1,0 +1,42 @@
+name: Voice test (temporary)
+on:
+  push:
+    branches: [claude/project-thread-tlleto]
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg espeak-ng
+      - run: pip install -q -r requirements.txt
+      - run: git clone -q --depth 1 -b preview "https://github.com/${{ github.repository }}" /tmp/preview
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, time, yaml
+          from storybot import kokoro_ur, voice
+          cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
+          story = json.load(open("/tmp/preview/story.json", encoding="utf-8"))["story"]
+          real = kokoro_ur.to_devanagari
+          def spy(*a, **k):
+              out = real(*a, **k)
+              for i in range(0, len(out), 4):
+                  print("::notice title=hindi::" + json.dumps(dict(enumerate(out[i:i + 4], i)), ensure_ascii=False))
+              return out
+          kokoro_ur.to_devanagari = spy
+          cast = voice.cast_voices(story, set(), cfg=cfg, last_narrator="hm_psi")
+          t = time.time()
+          words, segs = voice.make_voice(story, cast, cfg, "/tmp/v.wav")
+          print(f"::notice title=result::{ {k: (v['voice'], v['pitch']) for k, v in cast.items()} } "
+                f"{segs[-1]['end']:.1f}s of voice, {len(words)} words, made in {time.time() - t:.0f}s")
+          PY

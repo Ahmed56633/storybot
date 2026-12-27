@@ -57,6 +57,12 @@ jobs:
           path: ~/.cache/huggingface
           key: hf-models-v2
 
+      - name: Cache AI models (story voices)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro-onnx
+          key: kokoro-onnx-v1.1
+
       - name: Make and upload the short
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

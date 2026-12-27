@@ -6,6 +6,9 @@ scipy>=1.11
 soundfile>=0.12
 opencv-python-headless>=4.9
 edge-tts>=7.0
+kokoro-onnx>=0.7.0,<0.8
+misaki==0.9.4
+espeakng-loader>=0.2.4
 transformers>=4.45
 google-api-python-client>=2.120
 google-auth>=2.28
