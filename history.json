@@ -1682,6 +1682,29 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
    }
+  },
+  {
+   "date": "2026-12-27T07:58+00:00",
+   "title": "چائے کی دکان پر ایک قدم، بڑا راز (Part 3/3)",
+   "moral": "نیکی کا پھل دلوں کو جوڑ کر سب کو ایک ساتھ لاتا ہے",
+   "names": [
+    "احسن",
+    "سمیہ",
+    "راشد",
+    "علی"
+   ],
+   "place": "Kamal Chowk – dusty roadside tea dhaba with flickering lanterns",
+   "genre": "kindness rewarded: a small act of kindness comes back in an unexpected, emotional way",
+   "setting": "small roadside tea dhaba on a highway",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
+    "make_meta": "sent to Make (Accepted)"
+   }
   }
  ],
  "neurons": {
@@ -1691,7 +1714,7 @@
   "2026-12-24": 7040,
   "2026-12-25": 6880,
   "2026-12-26": 5920,
-  "2026-12-27": 800
+  "2026-12-27": 1760
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1701,95 +1724,5 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 82,
- "active_series": {
-  "id": "be469f30",
-  "title": "چائے کی دکان پر ایک قدم، بڑا راز",
-  "title_roman": "Chai ki Dukan par Chhota Qadam, Bada Raaz",
-  "parts": 3,
-  "next_part": 3,
-  "place": "Kamal Chowk – dusty roadside tea dhaba with flickering lanterns",
-  "outline": [
-   "Part 1: ایک سادہ چائے کی دکان پر چھوٹا قدم، مگر اس کے نتیجے میں مسافر کی خفیہ شناخت سامنے آتی ہے اور دھابے پر ایک غیر متوقع تحفہ کا اعلان ہوتا ہے۔",
-   "Part 2: تحفے کی اصل حقیقت سامنے آتی ہے؛ وہ ایک اسکول کے فنڈ کے لئے ہے، اور دھابے کے مالک کو اپنی مدد سے گاؤں کے بچوں کی تعلیم کا موقع ملتا ہے۔",
-   "Part 3: سب کے ساتھ مل کر ایک نیا آغاز ہوتا ہے، اور نیکی کا پھل دلوں کو جوڑ کر سب کو ایک ساتھ لاتا ہے۔"
-  ],
-  "characters": [
-   {
-    "id": "c1",
-    "name": "احسن",
-    "name_roman": "Ahsan",
-    "gender": "male",
-    "age_group": "young adult",
-    "look": "medium skin, short black hair, lean, wearing simple kurta and white shalwar"
-   },
-   {
-    "id": "c2",
-    "name": "سمیہ",
-    "name_roman": "Sameeah",
-    "gender": "female",
-    "age_group": "child",
-    "look": "fair skin, braids, chubby, in bright pink frock with dupatta"
-   },
-   {
-    "id": "c3",
-    "name": "راشد",
-    "name_roman": "Rashid",
-    "gender": "male",
-    "age_group": "adult",
-    "look": "tan skin, beard, wearing grey jacket over kurta, tired eyes"
-   }
-  ],
-  "cast": {
-   "narrator": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": -4,
-    "speed": 0.932,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Puck"
-   },
-   "c2": {
-    "engine": "edge",
-    "voice": "ur-PK-UzmaNeural",
-    "pitch_hz": 18,
-    "speed": 1.068,
-    "pitch": 1.18,
-    "lang": "ur",
-    "gemini": "Kore"
-   },
-   "c3": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": 8,
-    "speed": 0.985,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Puck"
-   },
-   "c1": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": 18,
-    "speed": 0.983,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Puck"
-   }
-  },
-  "genre": "kindness rewarded: a small act of kindness comes back in an unexpected, emotional way",
-  "setting": "small roadside tea dhaba on a highway",
-  "era": "present day",
-  "style": "cinematic photorealistic film still, warm golden light, rich colors, South Asian setting",
-  "summaries": [
-   "A child’s small act of returning lost money at a roadside tea dhaba reveals the traveler’s hidden identity, leading to an unexpected gift that arrives just as a mysterious van pulls up.",
-   "The mysterious gift reveals a school fund, prompting Ahsan and Rashid to use the dhaba to help village children, while a new sealed box hints at another secret."
-  ],
-  "refs": {
-   "c2": "series/be469f30/c2.jpg",
-   "c1": "series/be469f30/c1.jpg",
-   "c3": "series/be469f30/c3.jpg"
-  }
- }
+ "video_no": 83
 }
