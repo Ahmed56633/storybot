@@ -1725,6 +1725,26 @@
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
     "make_meta": "sent to Make (Accepted)"
    }
+  },
+  {
+   "date": "2026-12-27T13:31+00:00",
+   "title": "غرور کا زوال اور بچھو کی نئی ریت (Part 2/5)",
+   "moral": "سبق: سچی طاقت مل جل کر کی جاتی ہے",
+   "names": [
+    "نعمان",
+    "حسن"
+   ],
+   "place": "Gulshanpur Farm – expansive fields, a mud‑lined well, roaming buffaloes",
+   "genre": "pride before a fall: an arrogant rich person loses everything and is helped by the one they mocked",
+   "setting": "farm with buffaloes and a well",
+   "voices": [
+    "ur-PK-AsadNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
+    "make_meta": "sent to Make (Accepted)"
+   }
   }
  ],
  "neurons": {
@@ -1734,7 +1754,7 @@
   "2026-12-24": 7040,
   "2026-12-25": 6880,
   "2026-12-26": 5920,
-  "2026-12-27": 2560
+  "2026-12-27": 3520
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1744,13 +1764,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 84,
+ "video_no": 85,
  "active_series": {
   "id": "8b00f318",
   "title": "غرور کا زوال اور بچھو کی نئی ریت",
   "title_roman": "Ghor ka Zawal aur Bichho ki Naya Reet",
   "parts": 5,
-  "next_part": 2,
+  "next_part": 3,
   "place": "Gulshanpur Farm – expansive fields, a mud‑lined well, roaming buffaloes",
   "outline": "Part 1: نعمان کی غرور اور اس کی بیداری کے لئے طوفان۔ Part 2: گاؤں کی پرانی رات کی روایت سامنے آتی ہے، سب مل کر ایک خاص روشنی جلانے لگتے ہیں۔ Part 3: نئی روایت کے تحت گاؤں کے لوگ ایک ساتھ مل کر بھینسوں کو بچاتے ہیں اور ایک پراسرار خزانہ ملتا ہے۔ Part 4: نعمان اپنی سچی تبدیلی دکھاتا ہے، گاؤں کی مدد سے اس کی کھیتوں میں دوبارہ خوشحالی آتی ہے۔ Part 5: جشن کی رات، تمام گاؤں کی روح ایک ساتھ، اور نعمان سیکھتا ہے کہ اصل دولت دل کی عاجزی ہے۔",
   "characters": [
@@ -1805,7 +1825,8 @@
   "era": "present day",
   "style": "cinematic photorealistic film still, soft natural daylight, muted earthy tones",
   "summaries": [
-   "In this episode, arrogant landlord Noman ridicules farmhand Hassan's old well ritual, then a flood threatens his livestock, forcing him to seek Hassan's help."
+   "In this episode, arrogant landlord Noman ridicules farmhand Hassan's old well ritual, then a flood threatens his livestock, forcing him to seek Hassan's help.",
+   "The villagers revive an old night ritual, light a circle of lanterns, and uncover a hidden chest, hinting at a deeper secret."
   ],
   "refs": {
    "c1": "series/8b00f318/c1.jpg",
