@@ -1811,6 +1811,28 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
    }
+  },
+  {
+   "date": "2026-12-27T21:41+00:00",
+   "title": "سچائی کا انعام (Part 1/2)",
+   "moral": "سبق: سچائی چھوٹے قدم سے بھی بڑے انعام کی راہ کھولتی ہے",
+   "names": [
+    "فائزہ",
+    "ڈاکٹر اسلم",
+    "احمد"
+   ],
+   "place": "Noor Hospital Night Wing - dimly lit corridors, occasional flickering lights",
+   "genre": "kindness rewarded: a small act of kindness comes back in an unexpected, emotional way",
+   "setting": "government hospital at night",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "make_meta": "sent to Make (Accepted)",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
+   }
   }
  ],
  "neurons": {
@@ -1820,7 +1842,7 @@
   "2026-12-24": 7040,
   "2026-12-25": 6880,
   "2026-12-26": 5920,
-  "2026-12-27": 6640
+  "2026-12-27": 7760
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1830,5 +1852,90 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 88
+ "video_no": 89,
+ "active_series": {
+  "id": "1a7f3c9a",
+  "title": "سچائی کا انعام",
+  "title_roman": "Sachai Ka Inaam",
+  "parts": 2,
+  "next_part": 2,
+  "place": "Noor Hospital Night Wing - dimly lit corridors, occasional flickering lights",
+  "outline": "",
+  "characters": [
+   {
+    "id": "c1",
+    "name": "فائزہ",
+    "name_roman": "Faiza",
+    "gender": "female",
+    "age_group": "young adult",
+    "look": "light brown skin, dark wavy hair in a neat bun, slender, wearing a pale blue nurse uniform with a stethoscope"
+   },
+   {
+    "id": "c2",
+    "name": "ڈاکٹر اسلم",
+    "name_roman": "Dr. Aslam",
+    "gender": "male",
+    "age_group": "adult",
+    "look": "fair skin, short black hair, medium build, white coat over a simple kurta"
+   },
+   {
+    "id": "c3",
+    "name": "احمد",
+    "name_roman": "Ahmed",
+    "gender": "male",
+    "age_group": "child",
+    "look": "tan skin, short messy hair, wearing a small green shirt"
+   }
+  ],
+  "cast": {
+   "narrator": {
+    "engine": "edge",
+    "voice": "ur-PK-UzmaNeural",
+    "pitch_hz": -4,
+    "speed": 0.94,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Kore"
+   },
+   "c3": {
+    "engine": "edge",
+    "voice": "ur-PK-UzmaNeural",
+    "pitch_hz": 6,
+    "speed": 1.052,
+    "pitch": 1.18,
+    "lang": "ur",
+    "gemini": "Puck"
+   },
+   "c2": {
+    "engine": "edge",
+    "voice": "ur-PK-AsadNeural",
+    "pitch_hz": 0,
+    "speed": 0.978,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Puck"
+   },
+   "c1": {
+    "engine": "edge",
+    "voice": "ur-PK-UzmaNeural",
+    "pitch_hz": 18,
+    "speed": 1.017,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Kore"
+   }
+  },
+  "genre": "kindness rewarded: a small act of kindness comes back in an unexpected, emotional way",
+  "setting": "government hospital at night",
+  "era": "present day",
+  "style": "cinematic photorealistic film still, dramatic lighting, deep shadows, emotional mood",
+  "summaries": [
+   "In a night shift at Noor Hospital, nurse Faiza chooses honesty over covering a mistake, revealing a hidden truth that rewards her unexpectedly. The episode ends with a cliffhanger about the true value of her reward."
+  ],
+  "refs": {
+   "c1": "series/1a7f3c9a/c1.jpg",
+   "c3": "series/1a7f3c9a/c3.jpg",
+   "c2": "series/1a7f3c9a/c2.jpg"
+  }
+ }
 }
