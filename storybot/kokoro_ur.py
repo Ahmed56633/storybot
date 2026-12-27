@@ -1,11 +1,10 @@
 """Urdu stories in Kokoro-82M's Hindi voices (open model, Apache 2.0, runs inside GitHub, no key needed).
 
 Kokoro has no Urdu, but spoken Urdu and Hindi share their sounds. Each Urdu word gets its sounds from:
-  1. words that are written the same but said differently (اس = is / us): the free text AI picks by meaning
-  2. the character names: the AI writes them as they are said
-  3. urdu_sounds.txt, a list of everyday story words
-  4. the Urdu dictionary of espeak-ng, for everything else
-If the AI is not available, steps 1 and 2 use the most common saying, so this never needs the AI to work.
+  1. words that are written the same but said differently (میں = mein / main): simple rules pick one
+  2. urdu_sounds.txt, a list of everyday story words and common names
+  3. for the other character names: the free text AI writes them as they are said
+  4. the Urdu dictionary of espeak-ng, for everything else (also for the names when no AI answers)
 """
 import hashlib
 import json
@@ -24,22 +23,15 @@ FILES = {  # this export also reports when every sound is spoken, so the subtitl
     "voices-v1.0.bin": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
 }
 
-# written the same, said differently: the first saying is used when the AI gives no answer
-CHOICES = {
-    "اس": {"us": "उस", "is": "इस"}, "ان": {"un": "उन", "in": "इन"}, "اسے": {"use": "उसे", "ise": "इसे"},
-    "اسی": {"usi": "उसी", "isi": "इसी"}, "انہیں": {"unhein": "उन्हें", "inhein": "इन्हें"},
-    "انھیں": {"unhein": "उन्हें", "inhein": "इन्हें"},
-    "میں": {"mein": "में", "main": "मैं"}, "کیا": {"kiya": "किया", "kya": "क्या"},
-}
-ASK = """Some Urdu words are written the same but said differently. In these story lines such words carry a
-number, like اس[3]. For every number choose the right saying from the meaning:
-  اس us (that/he/she) or is (this) - ان un (those/they) or in (these) - اسے use or ise - اسی usi or isi
-  انہیں unhein or inhein - میں mein (in, inside) or main (I) - کیا kiya (did) or kya (what, or a question)
-In storytelling about someone, us/un/use/unhein is usual.
-Also write every character name in Devanagari exactly as Pakistanis say it.
-Return ONLY JSON: {"words": {"1": "us", "2": "main", ...}, "names": {"urdu name": "devanagari", ...}}
+# written the same, said differently: (usual, other)
+DOUBLE = {"اس": ("उस", "इस"), "ان": ("उन", "इन"), "میں": ("में", "मैं"), "کیا": ("किया", "क्या")}
+BEFORE_I = {"کہ", "اگر", "جب", "تو", "لیکن", "مگر", "کیونکہ", "پھر", "اب", "ہاں", "نہیں", "آج"}  # "... main"
+AFTER_IS = {"لیے", "لئے", "بار", "دفعہ"}                                                       # "is liye"
 
-"""
+ASK = """Write these names from an Urdu story in Devanagari, exactly as Pakistanis say them. "roman" is a hint.
+Return ONLY JSON: {"names": {"urdu name": "devanagari", ...}}
+
+NAMES: """
 
 _EDGES = re.compile(r"^[^\w]+|[^\w]+$")
 _MARKS = str.maketrans({"۔": ".", "،": ",", "؟": "?", "؛": ",", "…": ",", "ي": "ی", "ك": "ک"})
@@ -60,48 +52,46 @@ def _common_words():
     with open(os.path.join(os.path.dirname(__file__), "urdu_sounds.txt"), encoding="utf-8") as f:
         for line in f:
             if not line.startswith("#"):
-                table.update(pair.split("=") for pair in line.split())
+                table.update((_core(u), hindi) for u, hindi in (pair.split("=") for pair in line.split()))
     return table
+
+
+def _double(words, k):
+    """Which saying of a double word fits here."""
+    word = _core(words[k])
+    before = words[k - 1].translate(_MARKS) if k else "."
+    starts = not re.search(r"\w$", before)  # first word, or right after a mark such as a comma
+    if word == "میں":
+        other = starts or _core(before) in BEFORE_I
+    elif word == "کیا":
+        rest = next((w for w in words[k:] if re.search(r"[؟?۔!]", w)), "")
+        other = starts or bool(re.search(r"[؟?]", rest))
+    else:
+        other = k + 1 < len(words) and _core(words[k + 1]) in AFTER_IS
+    return DOUBLE[word][1 if other else 0]
 
 
 def plan(texts, characters, cfg):
     """For every line, the Devanagari saying of each word, or None where espeak's Urdu should decide."""
     table = _common_words()
-    lines, marked, asked = [], [], {}
-    for text in texts:
-        words = _words(text)
-        shown = []
-        for k, w in enumerate(words):
-            if _core(w) in CHOICES:
-                asked[str(len(asked) + 1)] = (len(lines), k, _core(w))
-                w = f"{w}[{len(asked)}]"
-            shown.append(w)
-        lines.append([table.get(_core(w)) for w in words])
-        marked.append(" ".join(shown))
     # names as single words ("Noman Ali" is two), with the Latin spelling the story already has as a hint
     names = {_core(n): r for c in characters
              for n, r in zip(_words(c.get("name", "")), _words(c.get("name_roman", "")) + [""] * 5)}
-    answer = {}
-    if asked or names:
+    names = {n: r for n, r in names.items() if n not in table}
+    if names:
         try:
-            answer = ask_json(ASK + "NAMES: " + json.dumps(names, ensure_ascii=False) +
-                              "\n\nLINES:\n" + "\n".join(marked), cfg, rounds=1)
+            said = ask_json(ASK + json.dumps(names, ensure_ascii=False), cfg, rounds=1).get("names") or {}
+            for n, v in said.items():
+                v = str(v).strip().replace("ॉ", "ो")
+                if _core(n) in names and re.fullmatch(r"[\u0900-\u097F]+", v):
+                    table[_core(n)] = v
         except Exception as e:  # noqa: BLE001
-            print(f"  word sounds: AI skipped ({str(e)[:100]}), using the usual ones")
-    picks = answer.get("words") if isinstance(answer.get("words"), dict) else {}
-    for n, (i, k, word) in asked.items():
-        options = CHOICES[word]
-        pick = options.get(str(picks.get(n, "")).strip().lower())
-        if not pick and word == "کیا" and (k == 0 or "؟" in texts[i]):
-            pick = options["kya"]
-        lines[i][k] = pick or next(iter(options.values()))
-    said = answer.get("names") if isinstance(answer.get("names"), dict) else {}
-    said = {_core(k): str(v).strip() for k, v in said.items()}
-    said = {k: v for k, v in said.items() if k in names and re.fullmatch(r"[\u0900-\u097F]+", v)}
-    for i, text in enumerate(texts):
-        for k, w in enumerate(_words(text)):
-            lines[i][k] = said.get(_core(w)) or lines[i][k]
-    print(f"  word sounds: {len(picks)}/{len(asked)} choices and {len(said)}/{len(names)} names by AI")
+            print(f"  names: AI skipped ({str(e)[:100]}), espeak says them")
+    lines = []
+    for text in texts:
+        words = _words(text)
+        lines.append([_double(words, k) if _core(w) in DOUBLE else table.get(_core(w))
+                      for k, w in enumerate(words)])
     return lines
 
 
