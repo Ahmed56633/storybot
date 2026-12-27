@@ -1660,16 +1660,38 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
    }
+  },
+  {
+   "date": "2026-12-27T04:48+00:00",
+   "title": "چائے کی دکان پر ایک قدم، بڑا راز (Part 2/3)",
+   "moral": "سبق: چھوٹا قدم بھی بڑے بدلاؤ کا سبب بن سکتا ہے",
+   "names": [
+    "احسن",
+    "سمیہ",
+    "راشد"
+   ],
+   "place": "Kamal Chowk – dusty roadside tea dhaba with flickering lanterns",
+   "genre": "kindness rewarded: a small act of kindness comes back in an unexpected, emotional way",
+   "setting": "small roadside tea dhaba on a highway",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "make_meta": "sent to Make (Accepted)",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
+   }
   }
  ],
  "neurons": {
-  "2026-12-20": 3840,
   "2026-12-21": 4960,
   "2026-12-22": 3920,
   "2026-12-23": 7440,
   "2026-12-24": 7040,
   "2026-12-25": 6880,
-  "2026-12-26": 5920
+  "2026-12-26": 5920,
+  "2026-12-27": 800
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1679,13 +1701,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 81,
+ "video_no": 82,
  "active_series": {
   "id": "be469f30",
   "title": "چائے کی دکان پر ایک قدم، بڑا راز",
   "title_roman": "Chai ki Dukan par Chhota Qadam, Bada Raaz",
   "parts": 3,
-  "next_part": 2,
+  "next_part": 3,
   "place": "Kamal Chowk – dusty roadside tea dhaba with flickering lanterns",
   "outline": [
    "Part 1: ایک سادہ چائے کی دکان پر چھوٹا قدم، مگر اس کے نتیجے میں مسافر کی خفیہ شناخت سامنے آتی ہے اور دھابے پر ایک غیر متوقع تحفہ کا اعلان ہوتا ہے۔",
@@ -1761,7 +1783,8 @@
   "era": "present day",
   "style": "cinematic photorealistic film still, warm golden light, rich colors, South Asian setting",
   "summaries": [
-   "A child’s small act of returning lost money at a roadside tea dhaba reveals the traveler’s hidden identity, leading to an unexpected gift that arrives just as a mysterious van pulls up."
+   "A child’s small act of returning lost money at a roadside tea dhaba reveals the traveler’s hidden identity, leading to an unexpected gift that arrives just as a mysterious van pulls up.",
+   "The mysterious gift reveals a school fund, prompting Ahsan and Rashid to use the dhaba to help village children, while a new sealed box hints at another secret."
   ],
   "refs": {
    "c2": "series/be469f30/c2.jpg",
