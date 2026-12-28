@@ -1971,6 +1971,25 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
    }
+  },
+  {
+   "date": "2026-12-28T21:48+00:00",
+   "title": "حیدر کا عزم اور کامیابی (Part 1/4)",
+   "moral": "سبق: محنت سے ہر دروازہ کھل جاتا ہے",
+   "names": [
+    "حیدر"
+   ],
+   "place": "Daryapur – a small town school courtyard surrounded by mango trees",
+   "genre": "rags to riches: a poor child or worker rises through hard work and patience",
+   "setting": "school in a small town",
+   "voices": [
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
+    "make_meta": "sent to Make (Accepted)"
+   }
   }
  ],
  "neurons": {
@@ -1980,7 +1999,7 @@
   "2026-12-25": 6880,
   "2026-12-26": 5920,
   "2026-12-27": 7760,
-  "2026-12-28": 5600
+  "2026-12-28": 6480
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1990,5 +2009,54 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 95
+ "video_no": 96,
+ "active_series": {
+  "id": "2a80b1cd",
+  "title": "حیدر کا عزم اور کامیابی",
+  "title_roman": "Haider ki Umeed aur Imtihan",
+  "parts": 4,
+  "next_part": 2,
+  "place": "Daryapur – a small town school courtyard surrounded by mango trees",
+  "outline": "",
+  "characters": [
+   {
+    "id": "c1",
+    "name": "حیدر",
+    "name_roman": "Haider",
+    "gender": "male",
+    "age_group": "child",
+    "look": "boy, light brown skin, short black hair, thin build, wearing worn-out khaki school uniform and a patched cap"
+   }
+  ],
+  "cast": {
+   "narrator": {
+    "engine": "edge",
+    "voice": "ur-PK-UzmaNeural",
+    "pitch_hz": -4,
+    "speed": 0.963,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Kore"
+   },
+   "c1": {
+    "engine": "edge",
+    "voice": "ur-PK-UzmaNeural",
+    "pitch_hz": 6,
+    "speed": 1.051,
+    "pitch": 1.18,
+    "lang": "ur",
+    "gemini": "Puck"
+   }
+  },
+  "genre": "rags to riches: a poor child or worker rises through hard work and patience",
+  "setting": "school in a small town",
+  "era": "timeless fairy-tale world",
+  "style": "colorful Bollywood fantasy CGI style, magical glow, high detail",
+  "summaries": [
+   "Haider, a poor schoolboy, sneaks into the empty school at night to study old exam papers, wins a village scholarship contest, and discovers a mysterious sealed envelope."
+  ],
+  "refs": {
+   "c1": "series/2a80b1cd/c1.jpg"
+  }
+ }
 }
