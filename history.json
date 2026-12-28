@@ -1947,6 +1947,30 @@
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
     "make_meta": "sent to Make (Accepted)"
    }
+  },
+  {
+   "date": "2026-12-28T19:56+00:00",
+   "title": "جادی صندوق اور سچائی کا امتحان (Part 5/5)",
+   "moral": "سبق: سچائی کی روشنی ہر جال کو توڑ دیتی ہے",
+   "names": [
+    "دانیہ",
+    "عارف",
+    "جادوئی صندوق",
+    "محسن",
+    "پلاٹ فارم گارڈ"
+   ],
+   "place": "Shahbaz Railway Station - bustling platform with old brick arches and moving crowds",
+   "genre": "magical moral fable: a magical object or creature tests a kind person and a greedy person",
+   "setting": "railway station and a long train journey",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "make_meta": "sent to Make (Accepted)",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
+   }
   }
  ],
  "neurons": {
@@ -1956,7 +1980,7 @@
   "2026-12-25": 6880,
   "2026-12-26": 5920,
   "2026-12-27": 7760,
-  "2026-12-28": 4240
+  "2026-12-28": 5600
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1966,110 +1990,5 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 94,
- "active_series": {
-  "id": "e891122a",
-  "title": "جادی صندوق اور سچائی کا امتحان",
-  "title_roman": "Jadi Sandook aur Do Dilon ka Imtihan",
-  "parts": 5,
-  "next_part": 5,
-  "place": "Shahbaz Railway Station - bustling platform with old brick arches and moving crowds",
-  "outline": "",
-  "characters": [
-   {
-    "id": "c1",
-    "name": "دانیہ",
-    "name_roman": "Dania",
-    "gender": "female",
-    "age_group": "young adult",
-    "look": "olive skin, long dark hair in braid, slender, wearing modest green shalwar kameez"
-   },
-   {
-    "id": "c2",
-    "name": "عارف",
-    "name_roman": "Aref",
-    "gender": "male",
-    "age_group": "young adult",
-    "look": "fair skin, short black hair, stout, wearing plain white kurta and jeans"
-   },
-   {
-    "id": "c3",
-    "name": "جادوئی صندوق",
-    "name_roman": "Magic Box",
-    "gender": "none",
-    "age_group": "none",
-    "look": "ancient wooden box with glowing runes, no visible text"
-   },
-   {
-    "id": "c4",
-    "name": "محسن",
-    "name_roman": "Mohsin",
-    "gender": "male",
-    "age_group": "adult",
-    "look": "tanned, beard, railway uniform, stern expression"
-   },
-   {
-    "id": "c5",
-    "name": "پلاٹ فارم گارڈ",
-    "name_roman": "Platform Guard",
-    "gender": "male",
-    "age_group": "adult",
-    "look": "dark uniform, badge, vigilant eyes"
-   }
-  ],
-  "cast": {
-   "narrator": {
-    "engine": "edge",
-    "voice": "ur-PK-UzmaNeural",
-    "pitch_hz": -4,
-    "speed": 0.947,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Kore"
-   },
-   "c2": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": 0,
-    "speed": 0.983,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Puck"
-   },
-   "c1": {
-    "engine": "edge",
-    "voice": "ur-PK-UzmaNeural",
-    "pitch_hz": 6,
-    "speed": 1.001,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Kore"
-   },
-   "c4": {
-    "engine": "edge",
-    "voice": "ur-PK-AsadNeural",
-    "pitch_hz": -10,
-    "speed": 0.97,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Puck"
-   }
-  },
-  "genre": "magical moral fable: a magical object or creature tests a kind person and a greedy person",
-  "setting": "railway station and a long train journey",
-  "era": "present day",
-  "style": "cinematic photorealistic film still, soft natural daylight, muted earthy tones",
-  "summaries": [
-   "Dania honestly opens a magical box at the railway station and receives gold, while greedy Aref's deceit leaves him empty‑handed, ending on a cliffhanger as the train approaches.",
-   "Dania finds a map inside the magical box as the train rushes; Aref tries to seize it, and a platform guard intervenes, leaving the outcome uncertain.",
-   "Dania discovers a ticket that reveals a glowing path inside the magic box while Aref's greed fails, ending with a cliffhanger as she steps toward the light.",
-   "Dania discovers a hidden key inside the magic box and tries to use it, while Aref's greed triggers a guard's warning. The box slams shut, leaving everyone in suspense."
-  ],
-  "refs": {
-   "c3": "series/e891122a/c3.jpg",
-   "c1": "series/e891122a/c1.jpg",
-   "c2": "series/e891122a/c2.jpg",
-   "c4": "series/e891122a/c4.jpg"
-  }
- }
+ "video_no": 95
 }
