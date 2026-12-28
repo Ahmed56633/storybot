@@ -1900,6 +1900,29 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
    }
+  },
+  {
+   "date": "2026-12-28T16:03+00:00",
+   "title": "جادی صندوق اور سچائی کا امتحان (Part 3/5)",
+   "moral": "سبق: سچائی اور ایمانداری ہی اصل انعام ہے",
+   "names": [
+    "دانیہ",
+    "عارف",
+    "جادوئی صندوق",
+    "محسن"
+   ],
+   "place": "Shahbaz Railway Station - bustling platform with old brick arches and moving crowds",
+   "genre": "magical moral fable: a magical object or creature tests a kind person and a greedy person",
+   "setting": "railway station and a long train journey",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "make_meta": "sent to Make (Accepted)",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
+   }
   }
  ],
  "neurons": {
@@ -1909,7 +1932,7 @@
   "2026-12-25": 6880,
   "2026-12-26": 5920,
   "2026-12-27": 7760,
-  "2026-12-28": 2000
+  "2026-12-28": 3280
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1919,13 +1942,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 92,
+ "video_no": 93,
  "active_series": {
   "id": "e891122a",
   "title": "جادی صندوق اور سچائی کا امتحان",
   "title_roman": "Jadi Sandook aur Do Dilon ka Imtihan",
   "parts": 5,
-  "next_part": 3,
+  "next_part": 4,
   "place": "Shahbaz Railway Station - bustling platform with old brick arches and moving crowds",
   "outline": "",
   "characters": [
@@ -2006,7 +2029,8 @@
   "style": "cinematic photorealistic film still, soft natural daylight, muted earthy tones",
   "summaries": [
    "Dania honestly opens a magical box at the railway station and receives gold, while greedy Aref's deceit leaves him empty‑handed, ending on a cliffhanger as the train approaches.",
-   "Dania finds a map inside the magical box as the train rushes; Aref tries to seize it, and a platform guard intervenes, leaving the outcome uncertain."
+   "Dania finds a map inside the magical box as the train rushes; Aref tries to seize it, and a platform guard intervenes, leaving the outcome uncertain.",
+   "Dania discovers a ticket that reveals a glowing path inside the magic box while Aref's greed fails, ending with a cliffhanger as she steps toward the light."
   ],
   "refs": {
    "c3": "series/e891122a/c3.jpg",
