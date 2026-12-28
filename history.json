@@ -1877,6 +1877,29 @@
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
     "make_meta": "sent to Make (Accepted)"
    }
+  },
+  {
+   "date": "2026-12-28T13:49+00:00",
+   "title": "جادی صندوق اور سچائی کا امتحان (Part 2/5)",
+   "moral": "سچائی ہمیشہ راستہ دکھاتی ہے",
+   "names": [
+    "دانیہ",
+    "عارف",
+    "جادوئی صندوق",
+    "محسن"
+   ],
+   "place": "Shahbaz Railway Station - bustling platform with old brick arches and moving crowds",
+   "genre": "magical moral fable: a magical object or creature tests a kind person and a greedy person",
+   "setting": "railway station and a long train journey",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "make_meta": "sent to Make (Accepted)",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
+   }
   }
  ],
  "neurons": {
@@ -1886,7 +1909,7 @@
   "2026-12-25": 6880,
   "2026-12-26": 5920,
   "2026-12-27": 7760,
-  "2026-12-28": 880
+  "2026-12-28": 2000
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -1896,13 +1919,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 91,
+ "video_no": 92,
  "active_series": {
   "id": "e891122a",
   "title": "جادی صندوق اور سچائی کا امتحان",
   "title_roman": "Jadi Sandook aur Do Dilon ka Imtihan",
   "parts": 5,
-  "next_part": 2,
+  "next_part": 3,
   "place": "Shahbaz Railway Station - bustling platform with old brick arches and moving crowds",
   "outline": "",
   "characters": [
@@ -1929,6 +1952,14 @@
     "gender": "none",
     "age_group": "none",
     "look": "ancient wooden box with glowing runes, no visible text"
+   },
+   {
+    "id": "c4",
+    "name": "محسن",
+    "name_roman": "Mohsin",
+    "gender": "male",
+    "age_group": "adult",
+    "look": "tanned, beard, railway uniform, stern expression"
    }
   ],
   "cast": {
@@ -1958,6 +1989,15 @@
     "pitch": 1.0,
     "lang": "ur",
     "gemini": "Kore"
+   },
+   "c4": {
+    "engine": "edge",
+    "voice": "ur-PK-AsadNeural",
+    "pitch_hz": -10,
+    "speed": 0.97,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Puck"
    }
   },
   "genre": "magical moral fable: a magical object or creature tests a kind person and a greedy person",
@@ -1965,12 +2005,14 @@
   "era": "present day",
   "style": "cinematic photorealistic film still, soft natural daylight, muted earthy tones",
   "summaries": [
-   "Dania honestly opens a magical box at the railway station and receives gold, while greedy Aref's deceit leaves him empty‑handed, ending on a cliffhanger as the train approaches."
+   "Dania honestly opens a magical box at the railway station and receives gold, while greedy Aref's deceit leaves him empty‑handed, ending on a cliffhanger as the train approaches.",
+   "Dania finds a map inside the magical box as the train rushes; Aref tries to seize it, and a platform guard intervenes, leaving the outcome uncertain."
   ],
   "refs": {
    "c3": "series/e891122a/c3.jpg",
    "c1": "series/e891122a/c1.jpg",
-   "c2": "series/e891122a/c2.jpg"
+   "c2": "series/e891122a/c2.jpg",
+   "c4": "series/e891122a/c4.jpg"
   }
  }
 }
