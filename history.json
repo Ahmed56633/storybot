@@ -2087,6 +2087,28 @@
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
     "make_meta": "sent to Make (Accepted)"
    }
+  },
+  {
+   "date": "2026-12-29T17:55+00:00",
+   "title": "رسیاں اور بہنوں کا عزم (Part 3/6)",
+   "moral": "سبق: سچائی کے لیے ڈٹے رہنا ہی حقیقی طاقت ہے",
+   "names": [
+    "امان",
+    "سائرہ",
+    "راشد"
+   ],
+   "place": "Mansoor Heights, cramped modern apartment with narrow hallway and tiny balcony",
+   "genre": "rags to riches: a poor child or worker rises through hard work and patience",
+   "setting": "modern apartment in Karachi",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "make_meta": "sent to Make (Accepted)",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
+   }
   }
  ],
  "neurons": {
@@ -2096,7 +2118,7 @@
   "2026-12-26": 5920,
   "2026-12-27": 7760,
   "2026-12-28": 6480,
-  "2026-12-29": 3920
+  "2026-12-29": 4880
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -2106,13 +2128,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 101,
+ "video_no": 102,
  "active_series": {
   "id": "14701af5",
   "title": "رسیاں اور بہنوں کا عزم",
   "title_roman": "Rusi Ki Sachai Aur Behan Ka Azm",
   "parts": 6,
-  "next_part": 3,
+  "next_part": 4,
   "place": "Mansoor Heights, cramped modern apartment with narrow hallway and tiny balcony",
   "outline": "",
   "characters": [
@@ -2131,6 +2153,14 @@
     "gender": "female",
     "age_group": "child",
     "look": "girl, medium brown skin, long braids, modest pink shalwar kameez, shy smile"
+   },
+   {
+    "id": "c3",
+    "name": "راشد",
+    "name_roman": "Rashid",
+    "gender": "male",
+    "age_group": "teen",
+    "look": "olive skin, shaggy hair, lean, wearing a hoodie and sneakers"
    }
   ],
   "cast": {
@@ -2160,6 +2190,15 @@
     "pitch": 1.18,
     "lang": "ur",
     "gemini": "Kore"
+   },
+   "c3": {
+    "engine": "edge",
+    "voice": "ur-PK-AsadNeural",
+    "pitch_hz": 8,
+    "speed": 1.038,
+    "pitch": 1.07,
+    "lang": "ur",
+    "gemini": "Puck"
    }
   },
   "genre": "rags to riches: a poor child or worker rises through hard work and patience",
@@ -2168,11 +2207,13 @@
   "style": "cinematic photorealistic film still, warm golden light, rich colors, South Asian setting",
   "summaries": [
    "Aman repairs an old ladder, lands a freelance job, and together with his sister Saira exposes a deceitful restaurant owner, ending on a hopeful note.",
-   "Aman and Saira discover a mysterious package with a secret photo, and a knock reveals an envelope that could change everything."
+   "Aman and Saira discover a mysterious package with a secret photo, and a knock reveals an envelope that could change everything.",
+   "Aman and Saira discover a threatening envelope and a mysterious photo; a stranger knocks, offering help but deepening the mystery."
   ],
   "refs": {
    "c2": "series/14701af5/c2.jpg",
-   "c1": "series/14701af5/c1.jpg"
+   "c1": "series/14701af5/c1.jpg",
+   "c3": "series/14701af5/c3.jpg"
   }
  }
 }
