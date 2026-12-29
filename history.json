@@ -2067,6 +2067,26 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
    }
+  },
+  {
+   "date": "2026-12-29T15:58+00:00",
+   "title": "رسیاں اور بہنوں کا عزم (Part 2/6)",
+   "moral": "سچا عزم ہر رکاوٹ توڑتا ہے",
+   "names": [
+    "امان",
+    "سائرہ"
+   ],
+   "place": "Mansoor Heights, cramped modern apartment with narrow hallway and tiny balcony",
+   "genre": "rags to riches: a poor child or worker rises through hard work and patience",
+   "setting": "modern apartment in Karachi",
+   "voices": [
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
+    "make_meta": "sent to Make (Accepted)"
+   }
   }
  ],
  "neurons": {
@@ -2076,7 +2096,7 @@
   "2026-12-26": 5920,
   "2026-12-27": 7760,
   "2026-12-28": 6480,
-  "2026-12-29": 2480
+  "2026-12-29": 3920
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -2086,13 +2106,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 100,
+ "video_no": 101,
  "active_series": {
   "id": "14701af5",
   "title": "رسیاں اور بہنوں کا عزم",
   "title_roman": "Rusi Ki Sachai Aur Behan Ka Azm",
   "parts": 6,
-  "next_part": 2,
+  "next_part": 3,
   "place": "Mansoor Heights, cramped modern apartment with narrow hallway and tiny balcony",
   "outline": "",
   "characters": [
@@ -2147,7 +2167,8 @@
   "era": "timeless fairy-tale world",
   "style": "cinematic photorealistic film still, warm golden light, rich colors, South Asian setting",
   "summaries": [
-   "Aman repairs an old ladder, lands a freelance job, and together with his sister Saira exposes a deceitful restaurant owner, ending on a hopeful note."
+   "Aman repairs an old ladder, lands a freelance job, and together with his sister Saira exposes a deceitful restaurant owner, ending on a hopeful note.",
+   "Aman and Saira discover a mysterious package with a secret photo, and a knock reveals an envelope that could change everything."
   ],
   "refs": {
    "c2": "series/14701af5/c2.jpg",
