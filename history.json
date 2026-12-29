@@ -2132,6 +2132,30 @@
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
     "make_meta": "sent to Make (Accepted)"
    }
+  },
+  {
+   "date": "2026-12-29T21:51+00:00",
+   "title": "رسیاں اور بہنوں کا عزم (Part 5/6)",
+   "moral": "ایک ساتھ مل کر ہر مشکل آسان ہو جاتی ہے",
+   "names": [
+    "امان",
+    "سائرہ",
+    "راشد",
+    "آصف",
+    "زہرہ"
+   ],
+   "place": "Mansoor Heights, cramped modern apartment with narrow hallway and tiny balcony",
+   "genre": "rags to riches: a poor child or worker rises through hard work and patience",
+   "setting": "modern apartment in Karachi",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
+    "make_meta": "sent to Make (Accepted)"
+   }
   }
  ],
  "neurons": {
@@ -2141,7 +2165,7 @@
   "2026-12-26": 5920,
   "2026-12-27": 7760,
   "2026-12-28": 6480,
-  "2026-12-29": 6320
+  "2026-12-29": 7840
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -2151,13 +2175,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 103,
+ "video_no": 104,
  "active_series": {
   "id": "14701af5",
   "title": "رسیاں اور بہنوں کا عزم",
   "title_roman": "Rusi Ki Sachai Aur Behan Ka Azm",
   "parts": 6,
-  "next_part": 5,
+  "next_part": 6,
   "place": "Mansoor Heights, cramped modern apartment with narrow hallway and tiny balcony",
   "outline": "",
   "characters": [
@@ -2192,6 +2216,14 @@
     "gender": "male",
     "age_group": "young adult",
     "look": "tanned, short beard, wearing plain shirt and jeans"
+   },
+   {
+    "id": "c5",
+    "name": "زہرہ",
+    "name_roman": "Zahra",
+    "gender": "female",
+    "age_group": "young adult",
+    "look": "medium skin, long curly hair, wearing a blue kurti and jeans"
    }
   ],
   "cast": {
@@ -2239,6 +2271,15 @@
     "pitch": 1.0,
     "lang": "ur",
     "gemini": "Puck"
+   },
+   "c5": {
+    "engine": "edge",
+    "voice": "ur-PK-UzmaNeural",
+    "pitch_hz": -12,
+    "speed": 1.009,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Kore"
    }
   },
   "genre": "rags to riches: a poor child or worker rises through hard work and patience",
@@ -2249,13 +2290,15 @@
    "Aman repairs an old ladder, lands a freelance job, and together with his sister Saira exposes a deceitful restaurant owner, ending on a hopeful note.",
    "Aman and Saira discover a mysterious package with a secret photo, and a knock reveals an envelope that could change everything.",
    "Aman and Saira discover a threatening envelope and a mysterious photo; a stranger knocks, offering help but deepening the mystery.",
-   "Aman and Saira find a threatening envelope; a stranger named Asif appears offering help, revealing a hidden door that suddenly shuts, leaving the siblings trapped with the mystery."
+   "Aman and Saira find a threatening envelope; a stranger named Asif appears offering help, revealing a hidden door that suddenly shuts, leaving the siblings trapped with the mystery.",
+   "Aman, Saira, Asif and new ally Zahra uncover a hidden cavity behind the locked door, opening a glowing box that hints at a deeper mystery."
   ],
   "refs": {
    "c2": "series/14701af5/c2.jpg",
    "c1": "series/14701af5/c1.jpg",
    "c3": "series/14701af5/c3.jpg",
-   "c4": "series/14701af5/c4.jpg"
+   "c4": "series/14701af5/c4.jpg",
+   "c5": "series/14701af5/c5.jpg"
   }
  }
 }
