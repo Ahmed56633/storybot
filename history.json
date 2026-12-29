@@ -2009,6 +2009,25 @@
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
     "make_meta": "sent to Make (Accepted)"
    }
+  },
+  {
+   "date": "2026-12-29T08:15+00:00",
+   "title": "حیدر کا عزم اور کامیابی (Part 3/4)",
+   "moral": "سبق: سچی محنت اور لگن کبھی بھی چھپی نہیں رہتی",
+   "names": [
+    "حیدر"
+   ],
+   "place": "Daryapur – a small town school courtyard surrounded by mango trees",
+   "genre": "rags to riches: a poor child or worker rises through hard work and patience",
+   "setting": "school in a small town",
+   "voices": [
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "make_meta": "sent to Make (Accepted)",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
+   }
   }
  ],
  "neurons": {
@@ -2018,7 +2037,7 @@
   "2026-12-26": 5920,
   "2026-12-27": 7760,
   "2026-12-28": 6480,
-  "2026-12-29": 480
+  "2026-12-29": 1520
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -2028,13 +2047,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 97,
+ "video_no": 98,
  "active_series": {
   "id": "2a80b1cd",
   "title": "حیدر کا عزم اور کامیابی",
   "title_roman": "Haider ki Umeed aur Imtihan",
   "parts": 4,
-  "next_part": 3,
+  "next_part": 4,
   "place": "Daryapur – a small town school courtyard surrounded by mango trees",
   "outline": "",
   "characters": [
@@ -2073,7 +2092,8 @@
   "style": "colorful Bollywood fantasy CGI style, magical glow, high detail",
   "summaries": [
    "Haider, a poor schoolboy, sneaks into the empty school at night to study old exam papers, wins a village scholarship contest, and discovers a mysterious sealed envelope.",
-   "Haider discovers a mysterious envelope that leads him to a hidden room and a blank book, setting the stage for a deeper mystery."
+   "Haider discovers a mysterious envelope that leads him to a hidden room and a blank book, setting the stage for a deeper mystery.",
+   "Haider finds a hidden key in the blank book, opens a locked box, follows a map to a buried chest, and discovers his long‑lost scholarship certificate."
   ],
   "refs": {
    "c1": "series/2a80b1cd/c1.jpg"
