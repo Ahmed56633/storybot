@@ -2180,6 +2180,28 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
    }
+  },
+  {
+   "date": "2026-12-30T10:51+00:00",
+   "title": "برف کے دیس میں چھوٹے دل کا بڑا راز (Part 1/2)",
+   "moral": "سبق: بزرگوں کی قدر کریں تو دل خوشی سے جھومے",
+   "names": [
+    "ارم",
+    "دادی مونا",
+    "سردار سلیم"
+   ],
+   "place": "Snowpeak Village – a serene mountain hamlet surrounded by white peaks",
+   "genre": "children and grandparents: children teach selfish adults a lesson about respecting elders",
+   "setting": "mountain village in the north with snow peaks",
+   "voices": [
+    "ur-PK-AsadNeural",
+    "ur-PK-UzmaNeural"
+   ],
+   "uploads": {
+    "approval": "auto",
+    "make_meta": "sent to Make (Accepted)",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
+   }
   }
  ],
  "neurons": {
@@ -2189,7 +2211,7 @@
   "2026-12-27": 7760,
   "2026-12-28": 6480,
   "2026-12-29": 7840,
-  "2026-12-30": 0
+  "2026-12-30": 800
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -2199,5 +2221,90 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 105
+ "video_no": 106,
+ "active_series": {
+  "id": "615a436e",
+  "title": "برف کے دیس میں چھوٹے دل کا بڑا راز",
+  "title_roman": "Barf ke des mein chhote dil ka bada raaz",
+  "parts": 2,
+  "next_part": 2,
+  "place": "Snowpeak Village – a serene mountain hamlet surrounded by white peaks",
+  "outline": "",
+  "characters": [
+   {
+    "id": "c1",
+    "name": "ارم",
+    "name_roman": "Aram",
+    "gender": "female",
+    "age_group": "child",
+    "look": "round face, light skin, dark braid, slender, wearing bright shalwar kameez with a knitted cap"
+   },
+   {
+    "id": "c2",
+    "name": "دادی مونا",
+    "name_roman": "Dadi Mona",
+    "gender": "female",
+    "age_group": "elderly",
+    "look": "wrinkled face, fair skin, white hair in a bun, plump, wearing a long woolen dupatta over a kurti"
+   },
+   {
+    "id": "c3",
+    "name": "سردار سلیم",
+    "name_roman": "Sardar Saleem",
+    "gender": "male",
+    "age_group": "adult",
+    "look": "stern face, tanned skin, short beard, sturdy build, wearing a dark sherwani with a turban"
+   }
+  ],
+  "cast": {
+   "narrator": {
+    "engine": "edge",
+    "voice": "ur-PK-AsadNeural",
+    "pitch_hz": -4,
+    "speed": 0.935,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Puck"
+   },
+   "c2": {
+    "engine": "edge",
+    "voice": "ur-PK-UzmaNeural",
+    "pitch_hz": -18,
+    "speed": 0.911,
+    "pitch": 0.94,
+    "lang": "ur",
+    "gemini": "Kore"
+   },
+   "c3": {
+    "engine": "edge",
+    "voice": "ur-PK-AsadNeural",
+    "pitch_hz": 8,
+    "speed": 0.991,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Puck"
+   },
+   "c1": {
+    "engine": "edge",
+    "voice": "ur-PK-UzmaNeural",
+    "pitch_hz": 18,
+    "speed": 1.038,
+    "pitch": 1.18,
+    "lang": "ur",
+    "gemini": "Kore"
+   }
+  },
+  "genre": "children and grandparents: children teach selfish adults a lesson about respecting elders",
+  "setting": "mountain village in the north with snow peaks",
+  "era": "old times of kings and queens",
+  "style": "glossy 3D animated movie style, vibrant colors, soft lighting, Pixar-like characters",
+  "summaries": [
+   "Aram tricks the selfish elder Saleem with a hidden stone, exposing his secret and forcing him to apologize."
+  ],
+  "refs": {
+   "c1": "series/615a436e/c1.jpg",
+   "c2": "series/615a436e/c2.jpg",
+   "c3": "series/615a436e/c3.jpg"
+  }
+ }
 }
