@@ -2275,6 +2275,31 @@
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
     "make_meta": "sent to Make (Accepted)"
    }
+  },
+  {
+   "date": "2026-12-30T20:04+00:00",
+   "title": "دفتر میں دادا کا سبق (Part 3/6)",
+   "moral": "سبق: سچائی چھپی نہیں رہتی، اگر دل صاف ہو تو آواز بھی پہنچ جاتی ہے",
+   "names": [
+    "نازک",
+    "ابو رحمت",
+    "اسامہ",
+    "سارا"
+   ],
+   "place": "SkyRise Tower, a glass‑clad skyscraper with bustling office floors",
+   "genre": "children and grandparents: children teach selfish adults a lesson about respecting elders",
+   "setting": "big corporate office tower in a modern city",
+   "voices": [
+    "hf_alpha",
+    "hf_beta",
+    "hm_psi"
+   ],
+   "narrator": "hm_psi",
+   "uploads": {
+    "approval": "auto",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
+    "make_meta": "sent to Make (Accepted)"
+   }
   }
  ],
  "neurons": {
@@ -2284,7 +2309,7 @@
   "2026-12-27": 7760,
   "2026-12-28": 6480,
   "2026-12-29": 7840,
-  "2026-12-30": 4240
+  "2026-12-30": 5360
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -2294,13 +2319,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 109,
+ "video_no": 110,
  "active_series": {
   "id": "6adf4007",
   "title": "دفتر میں دادا کا سبق",
   "title_roman": "Daftar Mein Dada Ka Sabak",
   "parts": 6,
-  "next_part": 3,
+  "next_part": 4,
   "place": "SkyRise Tower, a glass‑clad skyscraper with bustling office floors",
   "outline": "",
   "characters": [
@@ -2430,7 +2455,8 @@
   "style": "cinematic photorealistic film still, warm golden light, rich colors, South Asian setting",
   "summaries": [
    "Nazuk confronts a selfish manager who disrespects her grandfather; her sister finds an old proverb that makes the manager realize his mistake and apologize.",
-   "Nazuk's confrontation escalates when the manager reveals a secret letter, and a hidden recording exposes the truth, leading to a tense cliffhanger."
+   "Nazuk's confrontation escalates when the manager reveals a secret letter, and a hidden recording exposes the truth, leading to a tense cliffhanger.",
+   "Nazuk's hidden recording reveals a secret voice; the manager's old letter and a photograph expose his past, ending with a sudden blackout."
   ],
   "refs": {
    "c1": "series/6adf4007/c1.jpg",
