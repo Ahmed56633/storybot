@@ -2225,6 +2225,31 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
    }
+  },
+  {
+   "date": "2026-12-30T16:01+00:00",
+   "title": "دفتر میں دادا کا سبق (Part 1/6)",
+   "moral": "سبق: بزرگوں کی قدر کریں تو دل خوشی سے جھومے",
+   "names": [
+    "نازک",
+    "ابو رحمت",
+    "اسامہ",
+    "سارا"
+   ],
+   "place": "SkyRise Tower, a glass‑clad skyscraper with bustling office floors",
+   "genre": "children and grandparents: children teach selfish adults a lesson about respecting elders",
+   "setting": "big corporate office tower in a modern city",
+   "voices": [
+    "hf_alpha",
+    "hf_beta",
+    "hm_psi"
+   ],
+   "narrator": "hm_psi",
+   "uploads": {
+    "approval": "auto",
+    "make_meta": "sent to Make (Accepted)",
+    "tiktok": "FAILED: Expecting value: line 1 column 1 (char 0)"
+   }
   }
  ],
  "neurons": {
@@ -2234,7 +2259,7 @@
   "2026-12-27": 7760,
   "2026-12-28": 6480,
   "2026-12-29": 7840,
-  "2026-12-30": 1760
+  "2026-12-30": 3040
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -2244,5 +2269,148 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 107
+ "video_no": 108,
+ "active_series": {
+  "id": "6adf4007",
+  "title": "دفتر میں دادا کا سبق",
+  "title_roman": "Daftar Mein Dada Ka Sabak",
+  "parts": 6,
+  "next_part": 2,
+  "place": "SkyRise Tower, a glass‑clad skyscraper with bustling office floors",
+  "outline": "",
+  "characters": [
+   {
+    "id": "c1",
+    "name": "نازک",
+    "name_roman": "Nazuk",
+    "gender": "female",
+    "age_group": "child",
+    "look": "light skin, long dark hair, ponytail, petite, wearing a pastel school uniform with modest skirt"
+   },
+   {
+    "id": "c2",
+    "name": "ابو رحمت",
+    "name_roman": "Abu Rahmat",
+    "gender": "male",
+    "age_group": "elderly",
+    "look": "fair skin, white beard, thin frame, wearing a simple white kurta and shawl"
+   },
+   {
+    "id": "c3",
+    "name": "اسامہ",
+    "name_roman": "Usama",
+    "gender": "male",
+    "age_group": "adult",
+    "look": "medium skin, short black hair, sharp suit, confident posture"
+   },
+   {
+    "id": "c4",
+    "name": "سارا",
+    "name_roman": "Sara",
+    "gender": "female",
+    "age_group": "child",
+    "look": "tan skin, braids, bright eyes, wearing a yellow dress with a small backpack"
+   }
+  ],
+  "cast": {
+   "narrator": {
+    "engine": "kokoro_ur",
+    "voice": "hm_psi",
+    "speed": 0.95,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Kore",
+    "backup": {
+     "engine": "edge",
+     "voice": "ur-PK-UzmaNeural",
+     "pitch_hz": -4,
+     "speed": 0.968,
+     "pitch": 1.0,
+     "lang": "ur",
+     "gemini": "Kore"
+    }
+   },
+   "c1": {
+    "engine": "kokoro_ur",
+    "voice": "hf_alpha",
+    "speed": 1.05,
+    "pitch": 1.18,
+    "lang": "ur",
+    "gemini": "Kore",
+    "backup": {
+     "engine": "edge",
+     "voice": "ur-PK-UzmaNeural",
+     "pitch_hz": 18,
+     "speed": 1.053,
+     "pitch": 1.18,
+     "lang": "ur",
+     "gemini": "Kore"
+    }
+   },
+   "c3": {
+    "engine": "kokoro_ur",
+    "voice": "hm_psi",
+    "speed": 0.98,
+    "pitch": 1.07,
+    "lang": "ur",
+    "gemini": "Puck",
+    "backup": {
+     "engine": "edge",
+     "voice": "ur-PK-AsadNeural",
+     "pitch_hz": 0,
+     "speed": 0.99,
+     "pitch": 1.0,
+     "lang": "ur",
+     "gemini": "Puck"
+    }
+   },
+   "c4": {
+    "engine": "kokoro_ur",
+    "voice": "hf_beta",
+    "speed": 1.05,
+    "pitch": 1.18,
+    "lang": "ur",
+    "gemini": "Kore",
+    "backup": {
+     "engine": "edge",
+     "voice": "ur-PK-UzmaNeural",
+     "pitch_hz": 26,
+     "speed": 1.04,
+     "pitch": 1.18,
+     "lang": "ur",
+     "gemini": "Kore"
+    }
+   },
+   "c2": {
+    "engine": "kokoro_ur",
+    "voice": "hm_psi",
+    "speed": 0.9,
+    "pitch": 0.94,
+    "lang": "ur",
+    "gemini": "Puck",
+    "backup": {
+     "engine": "edge",
+     "voice": "ur-PK-AsadNeural",
+     "pitch_hz": -18,
+     "speed": 0.893,
+     "pitch": 0.94,
+     "lang": "ur",
+     "gemini": "Puck"
+    }
+   }
+  },
+  "genre": "children and grandparents: children teach selfish adults a lesson about respecting elders",
+  "setting": "big corporate office tower in a modern city",
+  "era": "present day",
+  "style": "cinematic photorealistic film still, warm golden light, rich colors, South Asian setting",
+  "summaries": [
+   "Nazuk confronts a selfish manager who disrespects her grandfather; her sister finds an old proverb that makes the manager realize his mistake and apologize."
+  ],
+  "refs": {
+   "c1": "series/6adf4007/c1.jpg",
+   "c3": "series/6adf4007/c3.jpg",
+   "c2": "series/6adf4007/c2.jpg",
+   "c4": "series/6adf4007/c4.jpg"
+  }
+ }
 }
