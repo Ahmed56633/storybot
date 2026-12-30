@@ -125,7 +125,7 @@ def main():
 
         series = history.get("active_series") if story.get("part", 1) > 1 else None
         cast = cast_voices(story, hist.recent_voices(history), fixed=series["cast"] if series else None,
-                           language=lang)
+                           language=lang, cfg=cfg, last_narrator=hist.last_narrator(history))
         try:
             print("2/5 Making pictures...")
             start_refs = {}

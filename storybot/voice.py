@@ -1,7 +1,9 @@
 """Voices: a different narrator and a different voice for every character, every story.
 
-URDU: Microsoft Edge neural voices (free): 2 Pakistani + 2 Indian Urdu voices; each character
-      also gets its own pitch and speed, so no two characters sound the same.
+URDU, in order (config voice.urdu_engine):
+  1. Kokoro-82M Hindi voices (see kokoro_ur.py). The narrator changes with every new story.
+  2. Microsoft Edge neural voices (free, Pakistani) - for the whole video if Kokoro cannot do it.
+Each character also gets its own pitch and speed, so no two characters sound the same.
 ENGLISH, in order:
   1. Kokoro-82M  (open model, Apache 2.0 licence = free for commercial use, runs inside GitHub,
                   no outside service that can shut down; 28 English voices + voice blending)
@@ -114,9 +116,48 @@ def _cast_urdu(story, fixed=None):
     return cast
 
 
-def cast_voices(story, history_recent, fixed=None, language="urdu"):
+def _next_voice(voices, last):
+    """The narrator voices take turns, story by story."""
+    return voices[(voices.index(last) + 1) % len(voices)] if last in voices else voices[0]
+
+
+def _cast_kokoro_urdu(story, voices, last_narrator, fixed=None):
+    """Hindi Kokoro voices for the Urdu story. Every entry keeps its Edge voice as "backup"."""
+    backup = _cast_urdu(story, {k: v["backup"] for k, v in (fixed or {}).items()})
+    cast = dict(fixed or {})
+    looks = {c["id"]: c for c in story["characters"]}
+    by_gender = {"male": [v for v in voices if v[1] == "m"] or voices,
+                 "female": [v for v in voices if v[1] == "f"] or voices}
+    taken = [(c["voice"], c["pitch"]) for c in cast.values()]
+    for spk, spare in backup.items():
+        if spk in cast:
+            continue
+        if spk == "narrator":
+            voice, speed, pitch = _next_voice(voices, last_narrator), 0.95, 1.0
+        else:
+            c = looks[spk]
+            gender = "female" if c.get("gender", "").lower().startswith("f") else "male"
+            age = c.get("age_group", "adult").lower()
+            pool = by_gender["female" if age == "child" else gender]
+            voice = min(pool, key=lambda v: sum(t[0] == v for t in taken))
+            speed, base = AGE_STYLE.get(age, (1.0, 1.0))
+            # the same voice again: a clearly higher or lower tone
+            steps = [base * k for k in (1.0, 1.07, 0.93, 1.14, 0.87)]
+            pitch = next((p for p in steps if all(v != voice or abs(p - q) >= 0.05 for v, q in taken)), base)
+        taken.append((voice, pitch))
+        cast[spk] = {"engine": "kokoro_ur", "voice": voice, "speed": speed, "pitch": round(pitch, 3),
+                     "lang": "ur", "gemini": spare["gemini"], "backup": spare}
+    return cast
+
+
+def cast_voices(story, history_recent, fixed=None, language="urdu", cfg=None, last_narrator=None):
     if language.lower() == "urdu":
-        return _cast_urdu(story, fixed)
+        vc = (cfg or {}).get("voice", {})
+        # a story that began with the Edge voices keeps them until its last episode
+        began_edge = any(c.get("engine") == "edge" for c in (fixed or {}).values())
+        if vc.get("urdu_engine") == "kokoro" and vc.get("urdu_voices") and not began_edge:
+            return _cast_kokoro_urdu(story, vc["urdu_voices"], last_narrator, fixed)
+        return _cast_urdu(story, {k: v.get("backup", v) for k, v in (fixed or {}).items()})
     """Returns {speaker_id: {voice, lang, speed, pitch, gemini}} for narrator + every speaking character."""
     cast = dict(fixed or {})
     used = {p for c in cast.values() for p in c["voice"].split(",")}
@@ -280,8 +321,37 @@ def _write(path, audio):
 
 # ---------------- whole story ----------------
 
+def _speak_kokoro_urdu(story, cast, cfg):
+    """All segments in the Kokoro Hindi voices: [(audio, words)]. A slow voice is sped up a little when the
+    video would otherwise pass the Reels limit."""
+    from . import kokoro_ur
+    segs = story["segments"]
+    says = kokoro_ur.plan([s["text"] for s in segs], story["characters"], cfg)
+    limit = cfg.get("voice", {}).get("max_seconds", 86)
+    pace = 1.0
+    for _ in range(2):
+        out = []
+        for seg, line in zip(segs, says):
+            spec = cast[seg["speaker"]]
+            audio, words = kokoro_ur.speak(seg["text"], line, spec["voice"], spec["speed"] * pace)
+            out.append((audio, words or _spread(seg["text"], 0.0, len(audio) / SR)))
+        total = sum(len(a) for a, _ in out) / SR + 0.4 * len(out)
+        if total <= limit or pace > 1.0:
+            break
+        pace = min(total / limit, 1.15)
+        print(f"  {total:.0f}s of voice is too long, reading {pace:.2f}x faster")
+    return out
+
+
 def make_voice(story, cast, cfg, out_path):
     """Speaks every segment with its speaker's voice. Returns (words, segment_times)."""
+    ready = None
+    if any(c.get("engine") == "kokoro_ur" for c in cast.values()):
+        try:
+            ready = _speak_kokoro_urdu(story, cast, cfg)
+        except Exception as e:  # noqa: BLE001  (a video in the old voice is better than no video)
+            print(f"  Kokoro Urdu failed ({str(e)[:160]}), using the Edge voices for this video")
+            cast = {k: v.get("backup", v) for k, v in cast.items()}
     audio_parts, words, seg_times = [], [], []
     t = 0.25
     audio_parts.append(np.zeros(int(SR * 0.25), dtype=np.float32))
@@ -289,7 +359,10 @@ def make_voice(story, cast, cfg, out_path):
     prev = None
     for i, seg in enumerate(story["segments"]):
         spec = cast[seg["speaker"]]
-        if spec.get("engine") == "edge":
+        if ready:
+            audio, w = ready[i]
+            engine_used.add("Kokoro Urdu")
+        elif spec.get("engine") == "edge":
             audio, w = None, None
             for attempt in range(3):
                 try:

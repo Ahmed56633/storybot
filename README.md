@@ -6,7 +6,7 @@ Har run mein bot khud:
 3. **Tasveerein:** Cloudflare FLUX.2 (free, 10,000 neurons/din). Pehli tasveer ko reference bana kar characters ki shakal ek jaisi rakhi jati hai. Bot roz ka free hisaab khud rakhta hai taake 4 videos limit mein rahein.
 4. **3D motion:** free open model (Depth Anything V2) se har tasveer mein aage/peeche ka andaza, phir camera 3D andaaz mein chalta hai. Har tasveer se 2–3 shots (door se, chehre par zoom, pan/tilt).
 5. **Effects:** barish, barf, dhool, jaadu ki chamak, chingariyan, dhund, roshni — kahani ke har scene ke hisaab se, saath whoosh aur mahaul ki awaazein.
-6. **Urdu awaazein:** Microsoft ki 4 free Urdu voices (2 Pakistani, 2 Indian), har character ki alag pitch/speed.
+6. **Urdu awaazein:** Kokoro-82M ki 3 awaazein (Psi, Alpha, Beta), sunane wala har nayi kahani mein badalta hai, har character ki alag pitch/speed. Kokoro na chale to Microsoft ki free Urdu voices.
 7. **Music:** har video ke liye code khud naya music banata hai (copyright ka koi khatra nahi).
 8. **Urdu captions** khoobsurat Nastaliq font mein, bolne wale ka naam, title aur "qist" badge.
 9. **Upload:** YouTube, Facebook, Instagram (AI label ke saath).

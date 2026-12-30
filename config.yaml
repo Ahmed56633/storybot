@@ -118,6 +118,9 @@ llm:
   gemini_models: [gemini-flash-latest]
 
 voice:
+  urdu_engine: kokoro                          # kokoro = the owner's 3 chosen voices; edge = old Microsoft voices
+  urdu_voices: [hm_psi, hf_alpha, hf_beta]     # owner's choice (27 Dec): the narrator takes turns, story by story
+  max_seconds: 86                              # voice longer than this is read up to 15% faster (Reels limit 90 s)
   gemini_tts_models: [gemini-2.5-flash-preview-tts]
 
 graph_version: v23.0
