@@ -2326,16 +2326,42 @@
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
     "make_meta": "sent to Make (Accepted)"
    }
+  },
+  {
+   "date": "2026-12-31T04:58+00:00",
+   "title": "دفتر میں دادا کا سبق (Part 5/6)",
+   "moral": "سچائی کے راستے پر ڈٹے رہنا ہی اصل طاقت ہے",
+   "names": [
+    "نازک",
+    "ابو رحمت",
+    "اسامہ",
+    "سارا",
+    "علی"
+   ],
+   "place": "SkyRise Tower, a glass‑clad skyscraper with bustling office floors",
+   "genre": "children and grandparents: children teach selfish adults a lesson about respecting elders",
+   "setting": "big corporate office tower in a modern city",
+   "voices": [
+    "hf_alpha",
+    "hf_beta",
+    "hm_psi"
+   ],
+   "narrator": "hm_psi",
+   "uploads": {
+    "approval": "auto",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
+    "make_meta": "sent to Make (Accepted)"
+   }
   }
  ],
  "neurons": {
-  "2026-12-24": 7040,
   "2026-12-25": 6880,
   "2026-12-26": 5920,
   "2026-12-27": 7760,
   "2026-12-28": 6480,
   "2026-12-29": 7840,
-  "2026-12-30": 6880
+  "2026-12-30": 6880,
+  "2026-12-31": 800
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -2345,13 +2371,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 111,
+ "video_no": 112,
  "active_series": {
   "id": "6adf4007",
   "title": "دفتر میں دادا کا سبق",
   "title_roman": "Daftar Mein Dada Ka Sabak",
   "parts": 6,
-  "next_part": 5,
+  "next_part": 6,
   "place": "SkyRise Tower, a glass‑clad skyscraper with bustling office floors",
   "outline": "",
   "characters": [
@@ -2508,7 +2534,8 @@
    "Nazuk confronts a selfish manager who disrespects her grandfather; her sister finds an old proverb that makes the manager realize his mistake and apologize.",
    "Nazuk's confrontation escalates when the manager reveals a secret letter, and a hidden recording exposes the truth, leading to a tense cliffhanger.",
    "Nazuk's hidden recording reveals a secret voice; the manager's old letter and a photograph expose his past, ending with a sudden blackout.",
-   "Nazuk and friends find Abu Rahmat's diary exposing the manager's past, a blackout returns and a mysterious new audio clue appears."
+   "Nazuk and friends find Abu Rahmat's diary exposing the manager's past, a blackout returns and a mysterious new audio clue appears.",
+   "Nazuk and friends discover a secret audio revealing the manager's confession, then a blackout traps them inside."
   ],
   "refs": {
    "c1": "series/6adf4007/c1.jpg",
