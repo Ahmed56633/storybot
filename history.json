@@ -2442,6 +2442,29 @@
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
     "make_meta": "sent to Make (Accepted)"
    }
+  },
+  {
+   "date": "2026-12-31T17:49+00:00",
+   "title": "نور کے جنگل کا خاندانی راز (Part 1/6)",
+   "moral": "سبق: سچی وفاداری ہی خاندان کو بچاتی ہے۔",
+   "names": [
+    "سارہ",
+    "زینب",
+    "نازیب"
+   ],
+   "place": "Noor-e-Jungle – a mystical forest filled with glowing plants, misty pathways and ancient trees",
+   "genre": "family drama: saas-bahu, sons and parents, siblings, an inheritance test, a secret in the family",
+   "setting": "magical forest with glowing plants",
+   "voices": [
+    "hf_alpha",
+    "hf_beta"
+   ],
+   "narrator": "hf_beta",
+   "uploads": {
+    "approval": "auto",
+    "make_meta": "sent to Make (Accepted)",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
+   }
   }
  ],
  "neurons": {
@@ -2451,7 +2474,7 @@
   "2026-12-28": 6480,
   "2026-12-29": 7840,
   "2026-12-30": 6880,
-  "2026-12-31": 3040
+  "2026-12-31": 4000
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -2461,5 +2484,122 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 116
+ "video_no": 117,
+ "active_series": {
+  "id": "22fd7f9c",
+  "title": "نور کے جنگل کا خاندانی راز",
+  "title_roman": "Noor Ke Jungle Ka Khandani Raaz",
+  "parts": 6,
+  "next_part": 2,
+  "place": "Noor-e-Jungle – a mystical forest filled with glowing plants, misty pathways and ancient trees",
+  "outline": "",
+  "characters": [
+   {
+    "id": "c1",
+    "name": "سارہ",
+    "name_roman": "Sarah",
+    "gender": "female",
+    "age_group": "young adult",
+    "look": "olive skin, long dark hair, slender, wearing a modest green kurti and dupatta"
+   },
+   {
+    "id": "c2",
+    "name": "زینب",
+    "name_roman": "Zainab",
+    "gender": "female",
+    "age_group": "young adult",
+    "look": "fair skin, curly black hair, medium build, wearing a blue shalwar kameez with embroidered cuffs"
+   },
+   {
+    "id": "c3",
+    "name": "نازیب",
+    "name_roman": "Nazib",
+    "gender": "female",
+    "age_group": "adult",
+    "look": "medium complexion, short gray hair, sturdy, wearing a simple maroon saree"
+   }
+  ],
+  "cast": {
+   "narrator": {
+    "engine": "kokoro_ur",
+    "voice": "hf_beta",
+    "speed": 0.95,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Puck",
+    "backup": {
+     "engine": "edge",
+     "voice": "ur-PK-AsadNeural",
+     "pitch_hz": -4,
+     "speed": 0.958,
+     "pitch": 1.0,
+     "lang": "ur",
+     "gemini": "Puck"
+    }
+   },
+   "c1": {
+    "engine": "kokoro_ur",
+    "voice": "hf_alpha",
+    "speed": 1.0,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Kore",
+    "backup": {
+     "engine": "edge",
+     "voice": "ur-PK-UzmaNeural",
+     "pitch_hz": 0,
+     "speed": 1.005,
+     "pitch": 1.0,
+     "lang": "ur",
+     "gemini": "Kore"
+    }
+   },
+   "c3": {
+    "engine": "kokoro_ur",
+    "voice": "hf_alpha",
+    "speed": 0.98,
+    "pitch": 1.07,
+    "lang": "ur",
+    "gemini": "Kore",
+    "backup": {
+     "engine": "edge",
+     "voice": "ur-PK-UzmaNeural",
+     "pitch_hz": -10,
+     "speed": 0.992,
+     "pitch": 1.0,
+     "lang": "ur",
+     "gemini": "Kore"
+    }
+   },
+   "c2": {
+    "engine": "kokoro_ur",
+    "voice": "hf_beta",
+    "speed": 1.0,
+    "pitch": 1.07,
+    "lang": "ur",
+    "gemini": "Kore",
+    "backup": {
+     "engine": "edge",
+     "voice": "ur-PK-UzmaNeural",
+     "pitch_hz": 12,
+     "speed": 1.004,
+     "pitch": 1.0,
+     "lang": "ur",
+     "gemini": "Kore"
+    }
+   }
+  },
+  "genre": "family drama: saas-bahu, sons and parents, siblings, an inheritance test, a secret in the family",
+  "setting": "magical forest with glowing plants",
+  "era": "present day",
+  "style": "colorful Bollywood fantasy CGI style, magical glow, high detail",
+  "summaries": [
+   "Sarah and Zainab enter the glowing forest to find their father's hidden inheritance; a magical chest reveals a diary that tests their loyalty, ending with a shocking betrayal."
+  ],
+  "refs": {
+   "c3": "series/22fd7f9c/c3.jpg",
+   "c1": "series/22fd7f9c/c1.jpg",
+   "c2": "series/22fd7f9c/c2.jpg"
+  }
+ }
 }
