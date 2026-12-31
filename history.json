@@ -2465,6 +2465,29 @@
     "make_meta": "sent to Make (Accepted)",
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired."
    }
+  },
+  {
+   "date": "2026-12-31T22:44+00:00",
+   "title": "نور کے جنگل کا خاندانی راز (Part 2/6)",
+   "moral": "سبق: سچائی ہمیشہ دل کی روشنی بن کر سامنے آتی ہے۔",
+   "names": [
+    "سارہ",
+    "زینب",
+    "نازیب",
+    "علی"
+   ],
+   "place": "Noor-e-Jungle – a mystical forest filled with glowing plants, misty pathways and ancient trees",
+   "genre": "family drama: saas-bahu, sons and parents, siblings, an inheritance test, a secret in the family",
+   "setting": "magical forest with glowing plants",
+   "voices": [
+    "hf_alpha",
+    "hf_beta",
+    "hm_psi"
+   ],
+   "narrator": "hf_beta",
+   "uploads": {
+    "approval": "timeout"
+   }
   }
  ],
  "neurons": {
@@ -2474,7 +2497,7 @@
   "2026-12-28": 6480,
   "2026-12-29": 7840,
   "2026-12-30": 6880,
-  "2026-12-31": 4000
+  "2026-12-31": 5440
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -2484,13 +2507,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 117,
+ "video_no": 118,
  "active_series": {
   "id": "22fd7f9c",
   "title": "نور کے جنگل کا خاندانی راز",
   "title_roman": "Noor Ke Jungle Ka Khandani Raaz",
   "parts": 6,
-  "next_part": 2,
+  "next_part": 3,
   "place": "Noor-e-Jungle – a mystical forest filled with glowing plants, misty pathways and ancient trees",
   "outline": "",
   "characters": [
@@ -2517,6 +2540,14 @@
     "gender": "female",
     "age_group": "adult",
     "look": "medium complexion, short gray hair, sturdy, wearing a simple maroon saree"
+   },
+   {
+    "id": "c4",
+    "name": "علی",
+    "name_roman": "Ali",
+    "gender": "male",
+    "age_group": "young adult",
+    "look": "tanned skin, short black hair, simple shirt and jeans"
    }
   ],
   "cast": {
@@ -2587,6 +2618,23 @@
      "lang": "ur",
      "gemini": "Kore"
     }
+   },
+   "c4": {
+    "engine": "kokoro_ur",
+    "voice": "hm_psi",
+    "speed": 1.0,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Puck",
+    "backup": {
+     "engine": "edge",
+     "voice": "ur-PK-AsadNeural",
+     "pitch_hz": 6,
+     "speed": 0.993,
+     "pitch": 1.0,
+     "lang": "ur",
+     "gemini": "Puck"
+    }
    }
   },
   "genre": "family drama: saas-bahu, sons and parents, siblings, an inheritance test, a secret in the family",
@@ -2594,12 +2642,14 @@
   "era": "present day",
   "style": "colorful Bollywood fantasy CGI style, magical glow, high detail",
   "summaries": [
-   "Sarah and Zainab enter the glowing forest to find their father's hidden inheritance; a magical chest reveals a diary that tests their loyalty, ending with a shocking betrayal."
+   "Sarah and Zainab enter the glowing forest to find their father's hidden inheritance; a magical chest reveals a diary that tests their loyalty, ending with a shocking betrayal.",
+   "Sarah discovers a hidden doorway after the diary test, and Nazib appears as the guardian, while Zainab's betrayal is revealed."
   ],
   "refs": {
    "c3": "series/22fd7f9c/c3.jpg",
    "c1": "series/22fd7f9c/c1.jpg",
-   "c2": "series/22fd7f9c/c2.jpg"
+   "c2": "series/22fd7f9c/c2.jpg",
+   "c4": "series/22fd7f9c/c4.jpg"
   }
  }
 }
