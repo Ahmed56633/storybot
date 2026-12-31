@@ -2352,6 +2352,33 @@
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
     "make_meta": "sent to Make (Accepted)"
    }
+  },
+  {
+   "date": "2026-12-31T08:28+00:00",
+   "title": "دفتر میں دادا کا سبق (Part 6/6)",
+   "moral": "سبق: سچائی ہمیشہ روشنی لاتی ہے",
+   "names": [
+    "نازک",
+    "ابو رحمت",
+    "اسامہ",
+    "سارا",
+    "علی",
+    "منیجر"
+   ],
+   "place": "SkyRise Tower, a glass‑clad skyscraper with bustling office floors",
+   "genre": "children and grandparents: children teach selfish adults a lesson about respecting elders",
+   "setting": "big corporate office tower in a modern city",
+   "voices": [
+    "hf_alpha",
+    "hf_beta",
+    "hm_psi"
+   ],
+   "narrator": "hm_psi",
+   "uploads": {
+    "approval": "auto",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
+    "make_meta": "sent to Make (Accepted)"
+   }
   }
  ],
  "neurons": {
@@ -2371,178 +2398,5 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 112,
- "active_series": {
-  "id": "6adf4007",
-  "title": "دفتر میں دادا کا سبق",
-  "title_roman": "Daftar Mein Dada Ka Sabak",
-  "parts": 6,
-  "next_part": 6,
-  "place": "SkyRise Tower, a glass‑clad skyscraper with bustling office floors",
-  "outline": "",
-  "characters": [
-   {
-    "id": "c1",
-    "name": "نازک",
-    "name_roman": "Nazuk",
-    "gender": "female",
-    "age_group": "child",
-    "look": "light skin, long dark hair, ponytail, petite, wearing a pastel school uniform with modest skirt"
-   },
-   {
-    "id": "c2",
-    "name": "ابو رحمت",
-    "name_roman": "Abu Rahmat",
-    "gender": "male",
-    "age_group": "elderly",
-    "look": "fair skin, white beard, thin frame, wearing a simple white kurta and shawl"
-   },
-   {
-    "id": "c3",
-    "name": "اسامہ",
-    "name_roman": "Usama",
-    "gender": "male",
-    "age_group": "adult",
-    "look": "medium skin, short black hair, sharp suit, confident posture"
-   },
-   {
-    "id": "c4",
-    "name": "سارا",
-    "name_roman": "Sara",
-    "gender": "female",
-    "age_group": "child",
-    "look": "tan skin, braids, bright eyes, wearing a yellow dress with a small backpack"
-   },
-   {
-    "id": "c5",
-    "name": "علی",
-    "name_roman": "Ali",
-    "gender": "male",
-    "age_group": "young adult",
-    "look": "tall, fair skin, crew cut, casual blazer and jeans"
-   }
-  ],
-  "cast": {
-   "narrator": {
-    "engine": "kokoro_ur",
-    "voice": "hm_psi",
-    "speed": 0.95,
-    "pitch": 1.0,
-    "lang": "ur",
-    "gemini": "Kore",
-    "backup": {
-     "engine": "edge",
-     "voice": "ur-PK-UzmaNeural",
-     "pitch_hz": -4,
-     "speed": 0.968,
-     "pitch": 1.0,
-     "lang": "ur",
-     "gemini": "Kore"
-    }
-   },
-   "c1": {
-    "engine": "kokoro_ur",
-    "voice": "hf_alpha",
-    "speed": 1.05,
-    "pitch": 1.18,
-    "lang": "ur",
-    "gemini": "Kore",
-    "backup": {
-     "engine": "edge",
-     "voice": "ur-PK-UzmaNeural",
-     "pitch_hz": 18,
-     "speed": 1.053,
-     "pitch": 1.18,
-     "lang": "ur",
-     "gemini": "Kore"
-    }
-   },
-   "c3": {
-    "engine": "kokoro_ur",
-    "voice": "hm_psi",
-    "speed": 0.98,
-    "pitch": 1.07,
-    "lang": "ur",
-    "gemini": "Puck",
-    "backup": {
-     "engine": "edge",
-     "voice": "ur-PK-AsadNeural",
-     "pitch_hz": 0,
-     "speed": 0.99,
-     "pitch": 1.0,
-     "lang": "ur",
-     "gemini": "Puck"
-    }
-   },
-   "c4": {
-    "engine": "kokoro_ur",
-    "voice": "hf_beta",
-    "speed": 1.05,
-    "pitch": 1.18,
-    "lang": "ur",
-    "gemini": "Kore",
-    "backup": {
-     "engine": "edge",
-     "voice": "ur-PK-UzmaNeural",
-     "pitch_hz": 26,
-     "speed": 1.04,
-     "pitch": 1.18,
-     "lang": "ur",
-     "gemini": "Kore"
-    }
-   },
-   "c2": {
-    "engine": "kokoro_ur",
-    "voice": "hm_psi",
-    "speed": 0.9,
-    "pitch": 0.94,
-    "lang": "ur",
-    "gemini": "Puck",
-    "backup": {
-     "engine": "edge",
-     "voice": "ur-PK-AsadNeural",
-     "pitch_hz": -18,
-     "speed": 0.893,
-     "pitch": 0.94,
-     "lang": "ur",
-     "gemini": "Puck"
-    }
-   },
-   "c5": {
-    "engine": "kokoro_ur",
-    "voice": "hm_psi",
-    "speed": 1.0,
-    "pitch": 1.14,
-    "lang": "ur",
-    "gemini": "Puck",
-    "backup": {
-     "engine": "edge",
-     "voice": "ur-PK-AsadNeural",
-     "pitch_hz": 12,
-     "speed": 1.007,
-     "pitch": 1.0,
-     "lang": "ur",
-     "gemini": "Puck"
-    }
-   }
-  },
-  "genre": "children and grandparents: children teach selfish adults a lesson about respecting elders",
-  "setting": "big corporate office tower in a modern city",
-  "era": "present day",
-  "style": "cinematic photorealistic film still, warm golden light, rich colors, South Asian setting",
-  "summaries": [
-   "Nazuk confronts a selfish manager who disrespects her grandfather; her sister finds an old proverb that makes the manager realize his mistake and apologize.",
-   "Nazuk's confrontation escalates when the manager reveals a secret letter, and a hidden recording exposes the truth, leading to a tense cliffhanger.",
-   "Nazuk's hidden recording reveals a secret voice; the manager's old letter and a photograph expose his past, ending with a sudden blackout.",
-   "Nazuk and friends find Abu Rahmat's diary exposing the manager's past, a blackout returns and a mysterious new audio clue appears.",
-   "Nazuk and friends discover a secret audio revealing the manager's confession, then a blackout traps them inside."
-  ],
-  "refs": {
-   "c1": "series/6adf4007/c1.jpg",
-   "c3": "series/6adf4007/c3.jpg",
-   "c2": "series/6adf4007/c2.jpg",
-   "c4": "series/6adf4007/c4.jpg",
-   "c5": "series/6adf4007/c5.jpg"
-  }
- }
+ "video_no": 113
 }
