@@ -2379,6 +2379,27 @@
     "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
     "make_meta": "sent to Make (Accepted)"
    }
+  },
+  {
+   "date": "2026-12-31T11:05+00:00",
+   "title": "جنگل کے چمکتے راز کی پہیلی (Part 1/3)",
+   "moral": "سبق: سب کچھ ظاہری نہیں ہوتا۔ حقیقی خزانہ دل کی بصیرت ہے۔",
+   "names": [
+    "عمران"
+   ],
+   "place": "نوران جنگل – glowing plants, misty light",
+   "genre": "hidden identity: a person everyone looked down on turns out to be rich, powerful or important",
+   "setting": "magical forest with glowing plants",
+   "voices": [
+    "hf_alpha",
+    "hm_psi"
+   ],
+   "narrator": "hf_alpha",
+   "uploads": {
+    "approval": "auto",
+    "tiktok": "FAILED: TikTok token error: invalid_grant Refresh token is invalid or expired.",
+    "make_meta": "sent to Make (Accepted)"
+   }
   }
  ],
  "neurons": {
@@ -2398,5 +2419,70 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 113
+ "video_no": 114,
+ "active_series": {
+  "id": "91b66451",
+  "title": "جنگل کے چمکتے راز کی پہیلی",
+  "title_roman": "Jungle Ke Chamakte Raaz Ki Pheli",
+  "parts": 3,
+  "next_part": 2,
+  "place": "نوران جنگل – glowing plants, misty light",
+  "outline": "",
+  "characters": [
+   {
+    "id": "c1",
+    "name": "عمران",
+    "name_roman": "Imran",
+    "gender": "male",
+    "age_group": "adult",
+    "look": "short dark hair, fair skin, broad shoulders, wearing a simple green kurta"
+   }
+  ],
+  "cast": {
+   "narrator": {
+    "engine": "kokoro_ur",
+    "voice": "hf_alpha",
+    "speed": 0.95,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Puck",
+    "backup": {
+     "engine": "edge",
+     "voice": "ur-PK-AsadNeural",
+     "pitch_hz": -4,
+     "speed": 0.963,
+     "pitch": 1.0,
+     "lang": "ur",
+     "gemini": "Puck"
+    }
+   },
+   "c1": {
+    "engine": "kokoro_ur",
+    "voice": "hm_psi",
+    "speed": 0.98,
+    "pitch": 1.0,
+    "lang": "ur",
+    "gemini": "Puck",
+    "backup": {
+     "engine": "edge",
+     "voice": "ur-PK-AsadNeural",
+     "pitch_hz": 8,
+     "speed": 0.981,
+     "pitch": 1.0,
+     "lang": "ur",
+     "gemini": "Puck"
+    }
+   }
+  },
+  "genre": "hidden identity: a person everyone looked down on turns out to be rich, powerful or important",
+  "setting": "magical forest with glowing plants",
+  "era": "present day",
+  "style": "cinematic photorealistic film still, dramatic lighting, deep shadows, emotional mood",
+  "summaries": [
+   "Imran discovers a hidden gate in a glowing forest, finds a golden chain and enters a hidden room where a powerful man reveals himself, leaving Imran stunned."
+  ],
+  "refs": {
+   "c1": "series/91b66451/c1.jpg"
+  }
+ }
 }
