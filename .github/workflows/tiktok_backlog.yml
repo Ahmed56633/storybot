@@ -5,6 +5,9 @@ on:
       count:
         description: "How many of the latest videos"
         default: "4"
+      runs:
+        description: "Only these StoryBot run numbers, e.g. 146 or 145,146 (empty = use the count)"
+        default: ""
       platforms:
         description: "make_meta = Facebook + Instagram, tiktok = TikTok"
         default: "make_meta,tiktok"
@@ -25,6 +28,7 @@ jobs:
       - run: python tiktok_backlog.py
         env:
           COUNT: ${{ inputs.count }}
+          RUNS: ${{ inputs.runs }}
           PLATFORMS: ${{ inputs.platforms }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}

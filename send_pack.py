@@ -19,12 +19,25 @@ REPO = os.environ["GITHUB_REPOSITORY"]
 GH = {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "Accept": "application/vnd.github+json"}
 
 
-def latest_artifacts(count):
+def _artifacts():
     r = requests.get(f"https://api.github.com/repos/{REPO}/actions/artifacts?per_page=100", headers=GH, timeout=60)
     r.raise_for_status()
     arts = [a for a in r.json()["artifacts"] if a["name"].startswith("short-") and not a["expired"]]
     arts.sort(key=lambda a: a["created_at"], reverse=True)
-    return list(reversed(arts[:count]))  # oldest first = posting order
+    return arts
+
+
+def latest_artifacts(count):
+    return list(reversed(_artifacts()[:count]))  # oldest first = posting order
+
+
+def artifacts_for_runs(runs):
+    """The videos of exactly these StoryBot run numbers, in the given order. Stops if one is gone."""
+    found = {a["name"]: a for a in _artifacts()}
+    missing = [r for r in runs if f"short-{r}" not in found]
+    if missing:
+        raise SystemExit(f"No saved video for run(s): {', '.join(missing)}. Nothing was posted.")
+    return [found[f"short-{r}"] for r in runs]
 
 
 def unpack(art, into):

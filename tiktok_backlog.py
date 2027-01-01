@@ -10,7 +10,7 @@ import time
 
 import yaml
 
-from send_pack import latest_artifacts, unpack
+from send_pack import artifacts_for_runs, latest_artifacts, unpack
 from storybot import approval
 from storybot.uploaders import make_meta, tiktok
 
@@ -23,8 +23,10 @@ def main():
     cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
     if cfg.get("tiktok_mode") != "ask":
         cfg["tiktok_mode"], cfg["tiktok_privacy"] = "direct", "SELF_ONLY"
+    runs = [r.strip() for r in (os.environ.get("RUNS") or "").split(",") if r.strip()]
+    arts = artifacts_for_runs(runs) if runs else latest_artifacts(count)
     done, short = [], []
-    for n, art in enumerate(latest_artifacts(count), 1):
+    for n, art in enumerate(arts, 1):
         work = tempfile.mkdtemp()
         try:
             files = unpack(art, work)
