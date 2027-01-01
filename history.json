@@ -2488,16 +2488,39 @@
    "uploads": {
     "approval": "timeout"
    }
+  },
+  {
+   "date": "2027-01-01T07:51+00:00",
+   "title": "نور کے جنگل کا خاندانی راز (Part 3/6)",
+   "moral": "سبق: سچائی اور ایمان کے بغیر خاندان کے راز کبھی کھلتے نہیں",
+   "names": [
+    "سارہ",
+    "زینب",
+    "نازیب",
+    "علی"
+   ],
+   "place": "Noor-e-Jungle – a mystical forest filled with glowing plants, misty pathways and ancient trees",
+   "genre": "family drama: saas-bahu, sons and parents, siblings, an inheritance test, a secret in the family",
+   "setting": "magical forest with glowing plants",
+   "voices": [
+    "hf_alpha",
+    "hf_beta",
+    "hm_psi"
+   ],
+   "narrator": "hf_beta",
+   "uploads": {
+    "approval": "timeout"
+   }
   }
  ],
  "neurons": {
-  "2026-12-25": 6880,
   "2026-12-26": 5920,
   "2026-12-27": 7760,
   "2026-12-28": 6480,
   "2026-12-29": 7840,
   "2026-12-30": 6880,
-  "2026-12-31": 5440
+  "2026-12-31": 5440,
+  "2027-01-01": 800
  },
  "owner_notes": [
   "Awaz Bhe Agr aise mil jaati to Maza aa jata",
@@ -2507,13 +2530,13 @@
   "Kise platform pe",
   "Submit kr diya Hai Form"
  ],
- "video_no": 118,
+ "video_no": 119,
  "active_series": {
   "id": "22fd7f9c",
   "title": "نور کے جنگل کا خاندانی راز",
   "title_roman": "Noor Ke Jungle Ka Khandani Raaz",
   "parts": 6,
-  "next_part": 3,
+  "next_part": 4,
   "place": "Noor-e-Jungle – a mystical forest filled with glowing plants, misty pathways and ancient trees",
   "outline": "",
   "characters": [
@@ -2643,7 +2666,8 @@
   "style": "colorful Bollywood fantasy CGI style, magical glow, high detail",
   "summaries": [
    "Sarah and Zainab enter the glowing forest to find their father's hidden inheritance; a magical chest reveals a diary that tests their loyalty, ending with a shocking betrayal.",
-   "Sarah discovers a hidden doorway after the diary test, and Nazib appears as the guardian, while Zainab's betrayal is revealed."
+   "Sarah discovers a hidden doorway after the diary test, and Nazib appears as the guardian, while Zainab's betrayal is revealed.",
+   "Sarah confronts Nazib, discovers a hidden doorway, and a mysterious figure emerges, hinting at a deeper family secret."
   ],
   "refs": {
    "c3": "series/22fd7f9c/c3.jpg",
