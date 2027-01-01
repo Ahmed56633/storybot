@@ -1,0 +1,291 @@
+{
+  "story": {
+    "outline": [
+      "1 HOOK: سارہ کے ہونٹوں پر خون کا دھبہ ہے—کیا وہ اپنے والد کی دھوکہ دہی کو روک پائے گی؟",
+      "2 SETUP: نور کے جنگل کے گہرے حصے میں، سارہ اور علی راز کی جستجو کرتے ہیں",
+      "3 CONFLICT: نازیب اچانک آتا ہے اور سارہ پر جھوٹا الزام لگاتا ہے",
+      "4 TURN: ایک پرانا پتھر روشن ہو کر خاندانی رشتہ کا حقیقی نقش دکھاتا ہے",
+      "5 RESULT: سارہ سچائی جان جاتی ہے، لیکن ایک اور خطرہ سامنے آتا ہے",
+      "6 MORAL: سچائی کی روشنی میں ہر راز واضح ہو جاتا ہے"
+    ],
+    "title": "نور کے جنگل کا خاندانی راز",
+    "title_roman": "Noor Ke Jungle Ka Khandani Raaz",
+    "length": "short",
+    "mood": "mysterious",
+    "moral": "سبق: سچائی ہمیشہ چھپے ہوئے رازوں کو بے نقاب کر دیتی ہے۔",
+    "place": "Noor-e-Jungle – a mystical forest filled with glowing plants, misty pathways and ancient trees",
+    "characters": [
+      {
+        "id": "c1",
+        "name": "سارہ",
+        "name_roman": "Sarah",
+        "gender": "female",
+        "age_group": "young adult",
+        "look": "olive skin, long dark hair, slender, wearing a modest green kurti and dupatta"
+      },
+      {
+        "id": "c2",
+        "name": "زینب",
+        "name_roman": "Zainab",
+        "gender": "female",
+        "age_group": "young adult",
+        "look": "fair skin, curly black hair, medium build, wearing a blue shalwar kameez with embroidered cuffs"
+      },
+      {
+        "id": "c3",
+        "name": "نازیب",
+        "name_roman": "Nazib",
+        "gender": "female",
+        "age_group": "adult",
+        "look": "medium complexion, short gray hair, sturdy, wearing a simple maroon saree"
+      },
+      {
+        "id": "c4",
+        "name": "علی",
+        "name_roman": "Ali",
+        "gender": "male",
+        "age_group": "young adult",
+        "look": "tanned skin, short black hair, simple shirt and jeans"
+      }
+    ],
+    "scenes": [
+      {
+        "shot": "Close-up of Sarah's trembling hand holding a glowing stone",
+        "characters": [
+          "c1"
+        ],
+        "effect": "sparkle",
+        "ambience": "none",
+        "sticker": "none"
+      },
+      {
+        "shot": "Wide shot of misty forest path, Ali appears from behind a tree",
+        "characters": [
+          "c4"
+        ],
+        "effect": "none",
+        "ambience": "birds",
+        "sticker": "none"
+      },
+      {
+        "shot": "Over‑the‑shoulder of Sarah as Nazib steps into a beam of light",
+        "characters": [
+          "c3"
+        ],
+        "effect": "light",
+        "ambience": "none",
+        "sticker": "none"
+      },
+      {
+        "shot": "Close-up on Nazib's angry face accusing Sarah",
+        "characters": [
+          "c3"
+        ],
+        "effect": "none",
+        "ambience": "none",
+        "sticker": "angry"
+      },
+      {
+        "shot": "Medium shot of Sarah shaking her head, tears in eyes",
+        "characters": [
+          "c1"
+        ],
+        "effect": "none",
+        "ambience": "none",
+        "sticker": "sad"
+      },
+      {
+        "shot": "Low angle on an ancient stone that suddenly glows",
+        "characters": [],
+        "effect": "sparkle",
+        "ambience": "none",
+        "sticker": "wow"
+      },
+      {
+        "shot": "Close-up of the glowing pattern revealing a family tree",
+        "characters": [],
+        "effect": "none",
+        "ambience": "none",
+        "sticker": "none"
+      },
+      {
+        "shot": "Ali reaches out to touch the stone, his hand trembling",
+        "characters": [
+          "c4"
+        ],
+        "effect": "none",
+        "ambience": "none",
+        "sticker": "none"
+      },
+      {
+        "shot": "Wide shot of the forest darkening as a shadow moves behind trees",
+        "characters": [],
+        "effect": "dust",
+        "ambience": "wind",
+        "sticker": "none"
+      },
+      {
+        "shot": "Close-up of Sarah's face turning from fear to resolve",
+        "characters": [
+          "c1"
+        ],
+        "effect": "none",
+        "ambience": "none",
+        "sticker": "none"
+      }
+    ],
+    "segments": [
+      {
+        "speaker": "narrator",
+        "text": "سارہ کے ہونٹوں پر خون کا دھبہ تھا—کیا وہ اپنے والد کی دھوکہ دہی کو روک سکے گی؟ دل کی دھڑکن تیز، خوف اور عزم کے بیچ وہ کھڑی تھی۔",
+        "scene": 0
+      },
+      {
+        "speaker": "c4",
+        "text": "علی: میں تمہارے ساتھ ہوں، سارہ۔ ہر قدم پر تمہیں ساتھ دوں گا۔",
+        "scene": 1
+      },
+      {
+        "speaker": "narrator",
+        "text": "جنگل کی ہلکی ہوا میں نا زیب کی آواز گونجی اور وہ اچانک سامنے آئی، سارہ پر جھوٹا الزام لگاتے ہوئے۔",
+        "scene": 2
+      },
+      {
+        "speaker": "c3",
+        "text": "نازیب: یہ سب تم نے میرے بغیر کیا!",
+        "scene": 3
+      },
+      {
+        "speaker": "c1",
+        "text": "سارہ: یہ سچ نہیں ہو سکتا! میرا دل دھڑک رہا ہے، مگر مجھے سچ ثابت کرنا ہے۔",
+        "scene": 4
+      },
+      {
+        "speaker": "narrator",
+        "text": "پتھر پر روشنی پھوٹ پڑی اور خاندانی رشتے کا نقش سامنے آیا، ہر لکیر میں پرانی یادیں جھلک رہی تھیں۔",
+        "scene": 5
+      },
+      {
+        "speaker": "narrator",
+        "text": "نقش نے سچائی دکھائی—والد کی اصل میراث ایک اور جگہ چھپی ہوئی تھی، جس کے لیے انہیں خطرے کا سامنا کرنا پڑے گا۔",
+        "scene": 6
+      },
+      {
+        "speaker": "c4",
+        "text": "علی: ہمیں ابھی اس سمت جانا ہوگا، اس نقش کی طرف۔",
+        "scene": 7
+      },
+      {
+        "speaker": "narrator",
+        "text": "جنگل کے سائے میں نیا خطرہ چھپا تھا، پرندوں کی چیخیں دور تک گونج رہی تھیں۔",
+        "scene": 8
+      },
+      {
+        "speaker": "narrator",
+        "text": "سارہ نے عزم کے ساتھ کہا، \"میں سچ جان لوں گی!\" اس کی آواز میں حوصلہ اور جرات تھی۔",
+        "scene": 9
+      },
+      {
+        "speaker": "c2",
+        "text": "علی: اگر ہم ساتھ ہیں تو کوئی بھی راستہ مشکل نہیں۔",
+        "scene": 9
+      },
+      {
+        "speaker": "narrator",
+        "text": "دستے کی ہر سانس میں امید کی کرن جھلک رہی تھی، اور پتھر کی روشنی ان کے راستے کو واضح کر رہی تھی۔",
+        "scene": 9
+      }
+    ],
+    "part_summary": "Sarah discovers a glowing stone that reveals the true family inheritance, exposing Nazib's lies, while a new looming danger appears.",
+    "description": "سارہ اور علی خاندانی راز کی پردے داری میں قدم رکھتے ہیں۔ سچائی کے سفر میں خطرات، شک و شبہ اور ہمت کی آزمائش—کیا وہ سچائی تک پہنچ پائیں گے؟",
+    "hashtags": [
+      "#shorts",
+      "#urdukahani",
+      "#urdukahaniyan",
+      "#sabaqamozkahani",
+      "#urdumoralstory",
+      "#urdukahanichaupal",
+      "#urdustory",
+      "#mystery",
+      "#familysecret"
+    ],
+    "tags": [
+      "Noor-e-Jungle",
+      "Urdu story",
+      "family secret",
+      "mystery",
+      "glowing forest",
+      "Sarah",
+      "Ali",
+      "Nazib",
+      "short story",
+      "YouTube Shorts",
+      "urdu kahani",
+      "urdu kahaniyan",
+      "sabaq amoz kahani",
+      "urdu moral story",
+      "emotional urdu kahani",
+      "urdu story",
+      "kahaniyan",
+      "moral stories in urdu",
+      "urdu kahani chaupal",
+      "kahani chaupal"
+    ],
+    "words": 212,
+    "genre": "family drama: saas-bahu, sons and parents, siblings, an inheritance test, a secret in the family",
+    "setting": "magical forest with glowing plants",
+    "era": "present day",
+    "style": "colorful Bollywood fantasy CGI style, magical glow, high detail",
+    "part": 4,
+    "parts": 6,
+    "series_id": "22fd7f9c",
+    "lang_code": "ur",
+    "no": 120,
+    "watermark": "@UrduKahaniChaupal",
+    "channel_line": "اردو کہانی چوپال | Urdu Kahani Chaupal @UrduKahaniChaupal\nRoz nayi sabaq amoz Urdu kahaniyan. Follow karein!\nOriginal story. Pictures, voices and music made with AI.",
+    "_caption_font": "lateef",
+    "seo": {
+      "title": "نور کے جنگل کا خاندانی راز | Noor Ke Jungle Ka Khandani Raaz (Ep 4/6) | Moral Story",
+      "youtube_title": "نور کے جنگل کا خاندانی راز | Noor Ke Jungle Ka Khandani Raaz (Ep 4/6) | Moral Story #shorts",
+      "description": "سارہ اور علی خاندانی راز کی پردے داری میں قدم رکھتے ہیں۔ سچائی کے سفر میں خطرات، شک و شبہ اور ہمت کی آزمائش—کیا وہ سچائی تک پہنچ پائیں گے؟\n\n⏭️ Agli qist (Ep 5) jald aa rahi hai. Follow karein taake reh na jaye!\n\n👍 Kahani achhi lagi to Like karein, 💬 comment mein batayein aap ne kya seekha,\n🔔 aur roz nayi kahani ke liye Subscribe karein @UrduKahaniChaupal\n\nاردو کہانی چوپال | Urdu Kahani Chaupal @UrduKahaniChaupal\nRoz nayi sabaq amoz Urdu kahaniyan. Follow karein!\nOriginal story. Pictures, voices and music made with AI.\n\n🔎 moral story, urdu short story, urdu kahani, urdu kahaniyan, sabaq amoz kahani, urdu moral story, emotional urdu kahani, urdu story\n\n#shorts #urdukahani #moralstory #urdukahaniyan #sabaqamozkahani #urdumoralstory #urdukahanichaupal #urdustory #mystery #familysecret",
+      "tags": [
+        "Noor-e-Jungle",
+        "Urdu story",
+        "family secret",
+        "mystery",
+        "glowing forest",
+        "Sarah",
+        "Ali",
+        "Nazib",
+        "Noor Ke Jungle Ka Khandani Raaz",
+        "moral story",
+        "urdu short story",
+        "hindi kahani",
+        "urdu kahani",
+        "urdu kahaniyan",
+        "sabaq amoz kahani",
+        "urdu moral story",
+        "emotional urdu kahani",
+        "kahaniyan",
+        "moral stories in urdu",
+        "urdu kahani chaupal",
+        "kahani chaupal",
+        "short story",
+        "YouTube Shorts"
+      ],
+      "hashtags": [
+        "#shorts",
+        "#urdukahani",
+        "#moralstory",
+        "#urdukahaniyan",
+        "#sabaqamozkahani",
+        "#urdumoralstory",
+        "#urdukahanichaupal",
+        "#urdustory",
+        "#mystery",
+        "#familysecret"
+      ]
+    },
+    "_thumb": "/home/runner/work/storybot/storybot/output/thumbnail.jpg"
+  }
+}
